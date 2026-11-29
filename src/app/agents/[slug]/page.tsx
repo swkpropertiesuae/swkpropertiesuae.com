@@ -16,13 +16,13 @@ import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/mot
 const AGENT_COMMUNITIES: Record<string, string[]> = {
   "mohammad-haseeb": ["Downtown Dubai", "Dubai Hills Estate", "Dubai South", "Palm Jumeirah"],
   "mohammed-islam": ["Dubai Islands", "Downtown Dubai", "Yas Island", "Al Marjan Island"],
-  "issaadi-chahrazed": ["Palm Jumeirah", "Dubai Marina", "Downtown Dubai", "Business Bay"],
+  "issaadi-chahrazed": ["Dubai", "Abu Dhabi", "Sharjah", "Ras Al Khaimah"],
   "talha-shabbir": ["Dubai Creek Harbour", "Dubai Hills Estate", "MBR City", "Dubai South"],
   "fareed-choudhary": ["Dubai Hills Estate", "Masaar Sharjah", "JVC", "Business Bay"],
   saifullah: ["Dubai South", "Al Jaddaf", "Dubailand", "Business Bay"],
   "mohammad-umar": ["Dubailand", "Dubai Islands", "Al Furjan", "Umm Al Quwain"],
   "sanket-katariya": ["JVC", "DLRC", "Dubai Silicon Oasis", "Dubai South"],
-  "mohd-shahid-khan": ["Sheikh Zayed Road", "Downtown Dubai", "Business Bay"],
+  "mohd-shahid-khan": ["Al Barsha", "Bur Dubai", "Al Karama", "Al Hamriyah"],
 };
 
 export function generateStaticParams() {
@@ -68,6 +68,25 @@ export default async function AgentProfilePage({
   return (
     <div className="bg-transparent">
       <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "RealEstateAgent",
+          "@id": `${SITE.url}/agents/${member.slug}#agent`,
+          name: member.name,
+          jobTitle: member.role,
+          url: `${SITE.url}/agents/${member.slug}`,
+          image: `${SITE.url}${member.photo}`,
+          telephone: member.phoneDisplay,
+          knowsLanguage: member.allLanguages,
+          areaServed: areas,
+          parentOrganization: { "@id": `${SITE.url}/#organization` },
+          ...(member.brn
+            ? { identifier: { "@type": "PropertyValue", name: "RERA BRN", value: member.brn } }
+            : {}),
+          ...(member.bayutUrl ? { sameAs: [member.bayutUrl] } : {}),
+        }}
+      />
+      <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
           { name: "Advisors", path: "/agents" },
@@ -98,6 +117,14 @@ export default async function AgentProfilePage({
               <>
                 <span className="text-[#cfcfcf]">·</span>
                 <span>RERA BRN {member.brn}</span>
+              </>
+            ) : null}
+            {member.bayutUrl ? (
+              <>
+                <span className="text-[#cfcfcf]">·</span>
+                <a href={member.bayutUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#121212]">
+                  Bayut TruBroker profile
+                </a>
               </>
             ) : null}
           </>

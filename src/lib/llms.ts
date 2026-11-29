@@ -1,4 +1,4 @@
-import { SITE, faqs, team } from "@/lib/swk"
+import { SITE, TEAM_LANGUAGES_ALL, faqs, team } from "@/lib/swk"
 import { communityGuides } from "@/lib/communities"
 import { developers, projects } from "@/lib/developers"
 import { servicePages } from "@/lib/services"
@@ -21,7 +21,7 @@ const FACTS = [
   `- Hours: ${SITE.hours.full}`,
   `- Coverage: Dubai, Abu Dhabi, Sharjah, Ras Al Khaimah and Umm Al Quwain`,
   `- Services: off-plan advisory, secondary ready sales, handover transfers, residential leasing, Grade-A commercial spaces, property management, mortgage introductions, 10-Year UAE Golden Visa guidance`,
-  `- Languages: English, Arabic, Hindi, Bengali, Urdu, Punjabi, Pashto, Marathi, French`,
+  `- Languages: ${TEAM_LANGUAGES_ALL.join(", ")}`,
   `- Primary buyer brokerage fee on direct developer off-plan releases: 0% (all properties and prices depend on developers and current market conditions; see ${u("/terms")})`,
 ]
 

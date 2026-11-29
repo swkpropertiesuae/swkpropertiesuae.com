@@ -104,19 +104,17 @@ export const communities = communitiesJson.map((c) => {
 
 const TEAM_LANGUAGES: Record<string, string[]> = {
   "mohammad-haseeb": ["English", "Urdu", "Hindi", "Punjabi"],
-  "mohammed-islam": ["English", "Bengali", "Hindi", "Urdu"],
+  "mohammed-islam": ["English", "Bengali", "Punjabi", "Urdu", "Hindi"],
   "talha-shabbir": ["English", "Urdu", "Punjabi"],
   "fareed-choudhary": ["English", "Urdu", "Hindi"],
-  "issaadi-chahrazed": ["English", "French", "Arabic"],
+  "issaadi-chahrazed": ["English", "Arabic", "French", "Dutch", "Turkish"],
   saifullah: ["English", "Urdu", "Hindi", "Pashto"],
   "mohammad-umar": ["English", "Urdu", "Hindi"],
   "sanket-katariya": ["English", "Hindi", "Marathi"],
-  "mohd-shahid-khan": ["English", "Hindi", "Urdu"],
+  "mohd-shahid-khan": ["English", "Urdu", "Hindi", "Malayalam", "Arabic"],
 };
 
-const TEAM_ADDON_LANGUAGES: Record<string, string[]> = {
-  "mohammed-islam": ["Arabic"],
-};
+const TEAM_ADDON_LANGUAGES: Record<string, string[]> = {};
 
 type RawTeamMember = (typeof teamJson)[number] & {
   phone?: string;
@@ -124,6 +122,7 @@ type RawTeamMember = (typeof teamJson)[number] & {
   whatsappUrl?: string;
   languages?: string[];
   addonLanguages?: string[];
+  bayutUrl?: string;
 };
 
 export const team = (teamJson as RawTeamMember[]).map((m) => {
@@ -202,6 +201,23 @@ export function deskContact(desk: Desk) {
         whatsappUrl: SITE.whatsappUrl,
       };
 }
+
+/** Every language the advisory team speaks, English first (drives schema, llms.txt and page copy). */
+export const TEAM_LANGUAGES_ALL: string[] = Array.from(
+  new Set(["English", "Arabic", ...team.flatMap((m) => [...m.languages, ...m.addonLanguages])])
+);
+
+const LANGUAGE_CODES: Record<string, string> = {
+  English: "en", Arabic: "ar", Hindi: "hi", Bengali: "bn", Urdu: "ur", Punjabi: "pa", Pashto: "ps",
+  Marathi: "mr", French: "fr", Dutch: "nl", Turkish: "tr", Malayalam: "ml",
+};
+
+/** ISO 639-1 codes for TEAM_LANGUAGES_ALL (languages without a mapped code are skipped). */
+export const TEAM_LANGUAGE_CODES: string[] = TEAM_LANGUAGES_ALL.map((l) => LANGUAGE_CODES[l]).filter(Boolean);
+
+/** "A, B, C and D" */
+export const teamLanguagesSentence = (sep = ", ", last = " and ") =>
+  TEAM_LANGUAGES_ALL.slice(0, -1).join(sep) + last + TEAM_LANGUAGES_ALL[TEAM_LANGUAGES_ALL.length - 1];
 
 export function getTeamMember(slug: string) {
   return team.find((m) => m.slug === slug);

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { SITE } from "@/lib/swk"
+import { SITE, TEAM_LANGUAGES_ALL, TEAM_LANGUAGE_CODES, getTeamMember } from "@/lib/swk"
 
 export const SITE_URL = "https://www.swkpropertiesuae.com"
 export const OG_DEFAULT = "/og-default.jpg"
@@ -249,7 +249,7 @@ export const organizationLd = {
     { "@type": "City", name: "Umm Al Quwain" },
     { "@type": "Country", name: "United Arab Emirates" },
   ],
-  knowsLanguage: ["en", "ar", "hi", "bn", "ur", "pa", "ps", "mr", "fr"],
+  knowsLanguage: TEAM_LANGUAGE_CODES,
   sameAs: Object.values(SITE.socials).filter(Boolean),
   hasMap: `https://www.google.com/maps?q=${SITE.geo.lat},${SITE.geo.lng}`,
   slogan: SITE.tagline,
@@ -272,7 +272,7 @@ export const organizationLd = {
       contactType: "sales",
       name: "Sales Desk: off-plan, secondary, handover & mortgages",
       areaServed: "AE",
-      availableLanguage: ["English", "Arabic", "Hindi", "Bengali", "Urdu", "Punjabi", "Pashto", "Marathi", "French"],
+      availableLanguage: TEAM_LANGUAGES_ALL,
     },
     {
       "@type": "ContactPoint",
@@ -280,14 +280,14 @@ export const organizationLd = {
       contactType: "customer service",
       name: "General & Leasing Desk: rentals, landlords, management & general enquiries",
       areaServed: "AE",
-      availableLanguage: ["English", "Arabic", "Hindi", "Bengali", "Urdu", "Punjabi", "Pashto", "Marathi", "French"],
+      availableLanguage: TEAM_LANGUAGES_ALL,
     },
     {
       "@type": "ContactPoint",
       telephone: SITE.ukAdvisoryPhone,
       contactType: "sales",
       areaServed: ["GB", "AE"],
-      availableLanguage: ["English", "Hindi", "Bengali", "Urdu", "Arabic"],
+      availableLanguage: getTeamMember("mohammed-islam")?.languages ?? ["English"],
     },
   ],
 }
