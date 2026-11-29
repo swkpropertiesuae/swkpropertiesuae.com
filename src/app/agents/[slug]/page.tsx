@@ -68,6 +68,25 @@ export default async function AgentProfilePage({
   return (
     <div className="bg-transparent">
       <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "RealEstateAgent",
+          "@id": `${SITE.url}/agents/${member.slug}#agent`,
+          name: member.name,
+          jobTitle: member.role,
+          url: `${SITE.url}/agents/${member.slug}`,
+          image: `${SITE.url}${member.photo}`,
+          telephone: member.phoneDisplay,
+          knowsLanguage: member.allLanguages,
+          areaServed: areas,
+          parentOrganization: { "@id": `${SITE.url}/#organization` },
+          ...(member.brn
+            ? { identifier: { "@type": "PropertyValue", name: "RERA BRN", value: member.brn } }
+            : {}),
+          ...(member.bayutUrl ? { sameAs: [member.bayutUrl] } : {}),
+        }}
+      />
+      <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
           { name: "Advisors", path: "/agents" },
@@ -98,6 +117,14 @@ export default async function AgentProfilePage({
               <>
                 <span className="text-[#cfcfcf]">·</span>
                 <span>RERA BRN {member.brn}</span>
+              </>
+            ) : null}
+            {member.bayutUrl ? (
+              <>
+                <span className="text-[#cfcfcf]">·</span>
+                <a href={member.bayutUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#121212]">
+                  Bayut TruBroker profile
+                </a>
               </>
             ) : null}
           </>

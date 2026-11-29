@@ -144,7 +144,7 @@ export default function CalculatorsPage() {
     ].join("\n");
 
     return {
-      whatsappHref: `${SITE.whatsappUrl}?text=${encodeURIComponent(summaryText)}`,
+      whatsappHref: `${SITE.salesWhatsappUrl}?text=${encodeURIComponent(summaryText)}`,
       emailHref: `mailto:${SITE.email}?subject=${encodeURIComponent(
         `UAE Mortgage Quote Request — AED ${price.toLocaleString("en-US")} Property`
       )}&body=${encodeURIComponent(summaryText)}`,
@@ -186,7 +186,7 @@ export default function CalculatorsPage() {
     ].join("\n");
 
     return {
-      whatsappHref: `${SITE.whatsappUrl}?text=${encodeURIComponent(summaryText)}`,
+      whatsappHref: `${SITE.salesWhatsappUrl}?text=${encodeURIComponent(summaryText)}`,
       emailHref: `mailto:${SITE.email}?subject=${encodeURIComponent(
         `Dubai DLD Cost Sheet Request — AED ${dldPrice.toLocaleString("en-US")}`
       )}&body=${encodeURIComponent(summaryText)}`,

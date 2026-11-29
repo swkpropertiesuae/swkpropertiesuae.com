@@ -1,5 +1,5 @@
 import listingsExpandedJson from "@/data/listings-expanded.json";
-import { getTeamMember, SITE } from "@/lib/swk";
+import { getTeamMember, SITE, deskContact, deskForPurpose } from "@/lib/swk";
 
 export type ListingPurpose = "buy" | "rent" | "off-plan";
 export type ListingStatus = "available" | "reserved" | "rented" | "sold";
@@ -127,7 +127,7 @@ const RAW_LISTINGS: PropertyListing[] = [
     agentName: "Mohammed Islam (Rex)",
     agentRole: "Assistant Director · UK & Dubai Advisory",
     agentPhone: "+447704302019",
-    agentLanguages: ["English", "Hindi", "Bangladeshi", "Urdu", "Arabic (Add-on)"],
+    agentLanguages: ["English", "Bengali", "Hindi", "Urdu", "Punjabi", "Arabic (Add-on)"],
     lastChecked: "2026-11-25",
     listedAt: "2026-11-25",
     lat: 25.0598,
@@ -202,7 +202,7 @@ const RAW_LISTINGS: PropertyListing[] = [
     agentName: "Mohammed Islam (Rex)",
     agentRole: "Assistant Director · UK & Dubai Advisory",
     agentPhone: "+447704302019",
-    agentLanguages: ["English", "Hindi", "Bangladeshi", "Urdu", "Arabic (Add-on)"],
+    agentLanguages: ["English", "Bengali", "Hindi", "Urdu", "Punjabi", "Arabic (Add-on)"],
     lastChecked: "2026-11-25",
     listedAt: "2026-11-25",
     lat: 25.0912,
@@ -277,7 +277,7 @@ const RAW_LISTINGS: PropertyListing[] = [
     agentName: "Mohammed Islam (Rex)",
     agentRole: "Assistant Director · UK & Dubai Advisory",
     agentPhone: "+447704302019",
-    agentLanguages: ["English", "Hindi", "Bangladeshi", "Urdu", "Arabic (Add-on)"],
+    agentLanguages: ["English", "Bengali", "Hindi", "Urdu", "Punjabi", "Arabic (Add-on)"],
     lastChecked: "2026-11-25",
     listedAt: "2026-11-25",
     lat: 24.8896,
@@ -1487,7 +1487,14 @@ const RAW_LISTINGS: PropertyListing[] = [
   ...(listingsExpandedJson as PropertyListing[]),
 ];
 
-function hydrateAndSanitizeListing(item: PropertyListing): PropertyListing {
+/**
+ * Listings whose agent is not on the public team (for example the owner's own portal listings) are
+ * handled by Mohammad Haseeb. Rentals then route to the general & leasing desk number below.
+ */
+const FALLBACK_AGENT_SLUG = "mohammad-haseeb";
+
+function hydrateAndSanitizeListing(raw: PropertyListing): PropertyListing {
+  const item = getTeamMember(raw.agentSlug) ? raw : { ...raw, agentSlug: FALLBACK_AGENT_SLUG };
   const member = getTeamMember(item.agentSlug);
   const verified = item.dld?.permitVerified === true;
 
@@ -1510,7 +1517,9 @@ function hydrateAndSanitizeListing(item: PropertyListing): PropertyListing {
     badge,
     agentName: member?.name ?? item.agentName,
     agentRole: member?.role ?? item.agentRole,
-    agentPhone: member?.phoneRaw ?? SITE.phoneRaw,
+    // Agents with a direct line (Rex) keep it; everyone else routes to the desk that owns the deal:
+    // sale and off-plan to the sales desk, rentals to the general & leasing desk.
+    agentPhone: member?.directPhone ? member.phoneRaw : deskContact(deskForPurpose(item.purpose)).phoneRaw,
     agentLanguages,
     dld: verified
       ? item.dld

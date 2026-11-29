@@ -76,7 +76,14 @@ export function Faq({
               <SectionEyebrow>{eyebrow}</SectionEyebrow>
               <SplitHeading primary={primary} muted={muted} className="mt-5" />
               <p className="mt-6 max-w-md text-[15px] leading-[1.62] text-[#334155]">
-                Every answer is grounded in Dubai Land Department (DLD) &amp; RERA procedures. Need building-specific guidance? Call our Sheikh Zayed Road desk on{" "}
+                Every answer is grounded in Dubai Land Department (DLD) &amp; RERA procedures. Need building-specific guidance? Call our Sales Desk (off-plan, secondary, handover &amp; mortgages) on{" "}
+                <a
+                  href={`tel:${SITE.salesPhoneRaw}`}
+                  className="font-semibold text-[#121212] underline underline-offset-4 transition-colors hover:text-[#0e9f6e]"
+                >
+                  {SITE.salesPhone}
+                </a>{" "}
+                or our Leasing &amp; General Desk on{" "}
                 <a
                   href={`tel:${SITE.phoneRaw}`}
                   className="font-semibold text-[#121212] underline underline-offset-4 transition-colors hover:text-[#0e9f6e]"

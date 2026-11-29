@@ -96,8 +96,8 @@ export function AvenloHero() {
           </h1>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <BracketLink href="/contact" variant="light" size="lg">
-              Work With Us
+            <BracketLink href="/properties" variant="light" size="lg">
+              Find a Property
             </BracketLink>
             <Link
               href="/off-plan"
@@ -787,7 +787,7 @@ export function DubaiDeveloperPulse() {
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                     <a
-                      href={`${SITE.whatsappUrl}?text=${encodeURIComponent(hp.whatsappText)}`}
+                      href={`${SITE.salesWhatsappUrl}?text=${encodeURIComponent(hp.whatsappText)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0e9f6e]/30 bg-[#0e9f6e]/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white"

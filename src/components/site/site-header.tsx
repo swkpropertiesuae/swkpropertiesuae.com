@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Heart, Menu, X } from "lucide-react";
 import { CURRENCY_RATES, type CurrencyCode, usePrefs } from "@/lib/prefs";
-import { SITE } from "@/lib/swk";
+import { SITE, deskContact } from "@/lib/swk";
 import { BracketLink } from "@/components/avenlo/bracket-button";
 
 const PROPERTIES_MENU = [
@@ -524,12 +524,21 @@ export function SiteHeader() {
                 <span>{shortlistCount}</span>
               </button>
             </div>
-            <a
-              href={`tel:${SITE.phoneRaw}`}
-              className="text-xs font-medium text-[#121212] underline underline-offset-4"
-            >
-              {SITE.phone}
-            </a>
+            <div className="flex flex-col items-end gap-1 text-right">
+              {(["sales", "general"] as const).map((k) => {
+                const d = deskContact(k);
+                return (
+                  <a
+                    key={k}
+                    href={`tel:${d.phoneRaw}`}
+                    className="text-xs font-medium text-[#121212] underline underline-offset-4"
+                  >
+                    <span className="font-normal text-[#525252] no-underline">{k === "sales" ? "Sales" : "Leasing & general"}: </span>
+                    {d.phone}
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </div>
       ) : null}

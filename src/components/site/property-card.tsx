@@ -213,7 +213,7 @@ export function PropertyCard({
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <a
-              href={`https://wa.me/${SITE.phoneRaw.replace("+", "")}?text=${waMessage}`}
+              href={`https://wa.me/${(listing.agentPhone || SITE.phoneRaw).replace("+", "")}?text=${waMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>

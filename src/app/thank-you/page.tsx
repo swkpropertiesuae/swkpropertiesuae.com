@@ -72,11 +72,17 @@ export default async function ThankYouPage({
           <div>
             <p className="font-medium text-[#121212]">Direct Desk</p>
             <p className="mt-1 leading-relaxed">
-              Call{" "}
+              Sales (off-plan, secondary, handover, mortgages):{" "}
+              <a href={`tel:${SITE.salesPhoneRaw}`} className="font-medium text-[#121212] underline">
+                {SITE.salesPhone}
+              </a>
+              <br />
+              Leasing &amp; general:{" "}
               <a href={`tel:${SITE.phoneTel}`} className="font-medium text-[#121212] underline">
                 {SITE.phone}
-              </a>{" "}
-              quoting <span className="font-mono">{referenceId}</span>.
+              </a>
+              <br />
+              Please quote <span className="font-mono">{referenceId}</span>.
             </p>
           </div>
         </div>

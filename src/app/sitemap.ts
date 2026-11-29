@@ -5,7 +5,7 @@ import { developers, projects } from "@/lib/developers"
 import { services } from "@/lib/services"
 import { listings, isPermitVerified } from "@/lib/listings"
 import { GUIDES } from "@/lib/guides"
-import { blogIndex } from "@/lib/blog-index"
+import { blogIndex, INDEX_INSIGHTS_ARCHIVE } from "@/lib/blog-index"
 import { offPlanAreas } from "@/lib/areas"
 
 const SITE_EPOCH = new Date("2026-11-25T00:00:00Z")
@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
-    ...blogIndex.map((b) => ({
+    ...(INDEX_INSIGHTS_ARCHIVE ? blogIndex : []).map((b) => ({
       url: `${base}/insights/${b.slug}`,
       lastModified: new Date(b.updated || b.date),
       changeFrequency: "monthly" as const,

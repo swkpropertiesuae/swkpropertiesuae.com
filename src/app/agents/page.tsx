@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { SITE, team } from "@/lib/swk";
+import { SITE, team, teamLanguagesSentence } from "@/lib/swk";
 import { buildMeta, breadcrumbLd, itemListLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
@@ -34,7 +34,7 @@ export default function AgentsPage() {
         eyebrow={`THE TEAM · RERA ORN ${SITE.reraOrn}`}
         title="The people you will"
         italic="actually deal with"
-        lead="Every enquiry goes straight to the specialist covering your target Dubai community, developer, or transaction type—speaking English, Hindi, Bangladeshi, Urdu, Arabic, Punjabi, Pashto, Marathi, and French."
+        lead={`Every enquiry goes straight to the specialist covering your target Dubai community, developer, or transaction type—speaking ${teamLanguagesSentence(", ", ", and ")}.`}
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Advisors" },

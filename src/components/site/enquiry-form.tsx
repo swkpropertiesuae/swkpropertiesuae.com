@@ -4,7 +4,9 @@ import React, { useId, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Phone } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
-import { SITE } from "@/lib/swk";
+import { usePathname } from "next/navigation";
+import { deskContact, deskForContext, SITE } from "@/lib/swk";
+import { resolveDesk } from "@/lib/use-desk";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { BracketButton } from "@/components/avenlo/bracket-button";
 
@@ -97,6 +99,8 @@ export function EnquiryForm({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [inquiryType, setInquiryType] = useState<EnquiryContextType>(context);
+  const pageDesk = resolveDesk(usePathname());
+  const desk = deskContact(deskForContext(inquiryType, pageDesk));
   const [preferredContact, setPreferredContact] = useState<"WhatsApp" | "Phone" | "Email">("WhatsApp");
   const [message, setMessage] = useState(
     subject ? `Enquiry regarding: ${subject}` : ""
@@ -180,7 +184,7 @@ export function EnquiryForm({
       if (!res.ok || !data.ok) {
         setError(
           data.error ||
-            `We could not submit right now. Message us directly on WhatsApp at ${SITE.phoneDisplay}.`
+            `We could not submit right now. Message us directly on WhatsApp at ${desk.phone}.`
         );
       } else {
         setResult({
@@ -195,14 +199,14 @@ export function EnquiryForm({
       }
     } catch {
       setError(
-        `Connection error. Please reach us directly on WhatsApp at ${SITE.phoneDisplay} or ${SITE.email}.`
+        `Connection error. Please reach us directly on WhatsApp at ${desk.phone} or ${SITE.email}.`
       );
     } finally {
       setSubmitting(false);
     }
   };
 
-  const waFallback = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+  const waFallback = `${desk.whatsappUrl}?text=${encodeURIComponent(
     `Hello SWK Properties, I am enquiring about ${propertyTitle || subject || community || "Dubai property advisory"}.`
   )}`;
 
@@ -509,19 +513,19 @@ export function EnquiryForm({
               href={waFallback}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { location: "enquiry_form" })}
+              onClick={() => trackEvent("whatsapp_click", { location: "enquiry_form", desk: desk.desk })}
               className="inline-flex items-center gap-1.5 font-medium text-[#121212] hover:text-[#0e9f6e]"
             >
               <WhatsAppIcon className="h-3.5 w-3.5 text-[#0e9f6e]" />
               <span>WhatsApp</span>
             </a>
             <a
-              href={`tel:${SITE.phoneRaw}`}
-              onClick={() => trackEvent("phone_click", { location: "enquiry_form" })}
+              href={`tel:${desk.phoneRaw}`}
+              onClick={() => trackEvent("phone_click", { location: "enquiry_form", desk: desk.desk })}
               className="inline-flex items-center gap-1 font-medium text-[#121212] hover:underline"
             >
               <Phone className="h-3.5 w-3.5" />
-              <span>{SITE.phone}</span>
+              <span>{desk.phone}</span>
             </a>
           </div>
         </div>

@@ -1,9 +1,9 @@
-import { SITE, faqs, team } from "@/lib/swk"
+import { SITE, TEAM_LANGUAGES_ALL, faqs, team } from "@/lib/swk"
 import { communityGuides } from "@/lib/communities"
 import { developers, projects } from "@/lib/developers"
 import { servicePages } from "@/lib/services"
 import { GUIDES } from "@/lib/guides"
-import { blogIndex } from "@/lib/blog-index"
+import { blogIndex, INDEX_INSIGHTS_ARCHIVE } from "@/lib/blog-index"
 import { offPlanAreas } from "@/lib/areas"
 
 const u = (p: string) => `${SITE.url}${p}`
@@ -13,19 +13,21 @@ const FACTS = [
   `- Legal name: ${SITE.legalName}`,
   `- Licence: Dubai Real Estate Regulatory Agency (RERA) brokerage, Office Registration Number (ORN) ${SITE.orn}`,
   `- Office: ${SITE.address.full}`,
-  `- Dubai Phone / WhatsApp: ${SITE.phone}`,
+  `- Sales Desk Phone / WhatsApp (off-plan, secondary/resale, handover, mortgages): ${SITE.salesPhone}`,
+  `- General & Leasing Desk Phone / WhatsApp (rentals, landlords, property management, general enquiries): ${SITE.phone}`,
   `- UK & International Advisory Desk (Mohammed Islam / Rex): ${SITE.ukAdvisoryPhone}`,
   `- Email: ${SITE.email}`,
+  `- Official profiles: ${Object.values(SITE.socials).filter(Boolean).join(", ")}`,
   `- Hours: ${SITE.hours.full}`,
   `- Coverage: Dubai, Abu Dhabi, Sharjah, Ras Al Khaimah and Umm Al Quwain`,
   `- Services: off-plan advisory, secondary ready sales, handover transfers, residential leasing, Grade-A commercial spaces, property management, mortgage introductions, 10-Year UAE Golden Visa guidance`,
-  `- Languages: English, Arabic, Hindi, Bangladeshi, Urdu, Punjabi, Pashto, Marathi, French`,
+  `- Languages: ${TEAM_LANGUAGES_ALL.join(", ")}`,
   `- Primary buyer brokerage fee on direct developer off-plan releases: 0% (all properties and prices depend on developers and current market conditions; see ${u("/terms")})`,
 ]
 
 /** Concise machine-readable index for LLMs & AI Answer Engines (https://llmstxt.org — SEO/AEO/AIO/GEO). */
 export function buildLlmsTxt() {
-  const recentBriefings = blogIndex.slice(0, 40)
+  const recentBriefings = INDEX_INSIGHTS_ARCHIVE ? blogIndex.slice(0, 40) : []
   return [
     `# ${SITE.name}`,
     "",
@@ -68,9 +70,9 @@ export function buildLlmsTxt() {
     "## Master Developers Tracked",
     ...developers.map((d) => link(d.name, `/developers/${d.slug}`, d.tagline)),
     "",
-    "## Recent Dubai Market Briefings & Research",
-    ...recentBriefings.map((b) => link(`${b.title} (${b.date})`, `/insights/${b.slug}`, b.excerpt)),
-    "",
+    ...(recentBriefings.length
+      ? ["## Recent Dubai Market Briefings & Research", ...recentBriefings.map((b) => link(`${b.title} (${b.date})`, `/insights/${b.slug}`, b.excerpt)), ""]
+      : []),
     "## Advisory Desk",
     ...team.map((m) => {
       const langSummary = m.addonLanguages.length > 0
@@ -109,9 +111,11 @@ export function buildLlmsFullTxt() {
     out.push(`# ${c.name}`, "", `Source: ${u(`/communities/${c.slug}`)}`, "", c.overview, "")
     out.push(`Property types: ${c.propertyTypes.join(", ")}`, `Best for: ${c.bestFor.join(", ")}`, `Transport: ${c.transport.join("; ")}`, "")
   }
-  out.push("# Dubai Real Estate Research Archive (2008–Present)", "")
-  for (const b of blogIndex.slice(0, 120)) {
-    out.push(`- [${b.title}](${u(`/insights/${b.slug}`)}) (${b.date} · ${b.category}): ${b.excerpt}`)
+  if (INDEX_INSIGHTS_ARCHIVE) {
+    out.push("# Dubai Real Estate Research Archive", "")
+    for (const b of blogIndex.slice(0, 120)) {
+      out.push(`- [${b.title}](${u(`/insights/${b.slug}`)}) (${b.date} · ${b.category}): ${b.excerpt}`)
+    }
   }
   out.push("", "# Off-Plan Developments Tracked", "", ...projects.map((p) => `- ${p.name} by ${p.devName}, ${p.community}: ${u(`/off-plan/${p.slug}`)}`), "")
   out.push("# Advisory Team", "", ...team.map((m) => `- ${m.name}, ${m.role}: ${u(`/agents/${m.slug}`)}`), "")

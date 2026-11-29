@@ -35,17 +35,19 @@ const AI_AND_SEARCH_AGENTS = [
   "cohere-ai",
   "CCBot",
   "YouBot",
-  "Diffbot",
-  "Bytespider",
   "PhindBot",
 ]
 
-const PRIVATE = ["/api/"]
+// Bulk scrapers that send no visitors and are known to ignore crawl-rate limits.
+const BLOCKED_SCRAPERS = ["Bytespider", "Diffbot", "Scrapy", "PetalBot", "DataForSeoBot", "MJ12bot"]
+
+const PRIVATE = ["/api/", "/thank-you"]
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: AI_AND_SEARCH_AGENTS, allow: "/", disallow: PRIVATE },
+      { userAgent: BLOCKED_SCRAPERS, disallow: "/" },
       { userAgent: "*", allow: "/", disallow: PRIVATE },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,

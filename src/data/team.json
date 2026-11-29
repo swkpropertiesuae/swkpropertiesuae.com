@@ -36,9 +36,10 @@
     "whatsappUrl": "https://wa.me/447704302019",
     "languages": [
       "English",
+      "Bengali",
       "Hindi",
-      "Bangladeshi",
-      "Urdu"
+      "Urdu",
+      "Punjabi"
     ],
     "addonLanguages": [
       "Arabic"
@@ -65,7 +66,8 @@
       "Family Office Advisory",
       "Branded & Waterfront Masterplans"
     ],
-    "brn": ""
+    "brn": "75215",
+    "bayutUrl": "https://www.bayut.com/brokers/mohammed-islam-2754250.html"
   },
   {
     "name": "Talha Shabbir",
@@ -148,7 +150,8 @@
       "Waterfront & Lagoon Developments",
       "Francophone & MENA Client Desk"
     ],
-    "brn": ""
+    "brn": "97226",
+    "bayutUrl": "https://www.bayut.com/brokers/issaadi-chahrazed-2766645.html"
   },
   {
     "name": "Saifullah",
@@ -257,6 +260,7 @@
       "SPA & Conveyancing Coordination",
       "IT & Operations Infrastructure"
     ],
-    "brn": ""
+    "brn": "99313",
+    "bayutUrl": "https://www.bayut.com/brokers/mohd-shahid-khan-2820417.html"
   }
 ]

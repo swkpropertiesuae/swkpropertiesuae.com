@@ -77,6 +77,7 @@ export function PropertyDetailClient({
     <div className="bg-transparent">
       {/* Avenlo Centered Residence Header */}
       <AvenloPageHeader
+        compact
         eyebrow={`${listing.community}, Dubai`}
         title={listing.title}
         breadcrumb={[
@@ -102,6 +103,16 @@ export function PropertyDetailClient({
           <>
             <BracketLink href="#enquire" variant="light" size="md">
               Talk to an Agent
+            </BracketLink>
+            <BracketLink
+              href={`https://wa.me/${(listing.agentPhone || SITE.phoneRaw).replace("+", "")}?text=${encodeURIComponent(
+                `Hello SWK Properties, I am interested in ${listing.title} (Ref ${listing.reference}).`
+              )}`}
+              external
+              variant="light"
+              size="md"
+            >
+              WhatsApp Agent
             </BracketLink>
             <BracketLink href="/calculators" variant="light" size="md">
               See Mortgage Details

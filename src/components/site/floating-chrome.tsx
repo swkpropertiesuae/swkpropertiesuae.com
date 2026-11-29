@@ -20,6 +20,7 @@ import { projects } from "@/lib/developers";
 import { faqs, SITE } from "@/lib/swk";
 import { usePrefs } from "@/lib/prefs";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
+import { useDeskContact } from "@/lib/use-desk";
 
 interface ChatMessage {
   id: string;
@@ -190,6 +191,7 @@ export function FloatingChrome() {
     trackEvent,
     toastMessage,
   } = usePrefs();
+  const desk = useDeskContact();
 
   const [pillOpen, setPillOpen] = useState(false);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>(INITIAL_CHAT);
@@ -338,10 +340,10 @@ export function FloatingChrome() {
                   <span>Shortlist ({shortlistCount})</span>
                 </button>
                 <a
-                  href={SITE.whatsappUrl}
+                  href={desk.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent("whatsapp_click", { location: "bottom_pill" })}
+                  onClick={() => trackEvent("whatsapp_click", { location: "bottom_pill", desk: desk.desk })}
                   className="inline-flex items-center gap-1.5 font-medium text-[#51fec0] hover:underline"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5" />
@@ -393,12 +395,12 @@ export function FloatingChrome() {
           <MessageSquare className="h-4 w-4" />
         </button>
         <a
-          href={`${SITE.whatsappUrl}?text=${encodeURIComponent(
+          href={`${desk.whatsappUrl}?text=${encodeURIComponent(
             "Hello SWK Properties, I am browsing swkpropertiesuae.com and would like property assistance."
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackEvent("whatsapp_click", { location: "floating_corner" })}
+          onClick={() => trackEvent("whatsapp_click", { location: "floating_corner", desk: desk.desk })}
           aria-label="Chat on WhatsApp"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_22px_rgba(37,211,102,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 hover:shadow-[0_14px_32px_rgba(37,211,102,0.58)]"
         >
@@ -490,7 +492,7 @@ export function FloatingChrome() {
             <span>Speak to our desk</span>
             <div className="flex items-center gap-3">
               <a
-                href={SITE.whatsappUrl}
+                href={desk.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-[#0e9f6e] hover:underline"
@@ -498,7 +500,7 @@ export function FloatingChrome() {
                 WhatsApp
               </a>
               <a
-                href={`tel:${SITE.phoneRaw}`}
+                href={`tel:${desk.phoneRaw}`}
                 className="inline-flex items-center gap-1 font-medium text-[#121212] hover:underline"
               >
                 <Phone className="h-3 w-3" />

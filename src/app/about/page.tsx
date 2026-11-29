@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
-import { SITE, stats, team } from "@/lib/swk";
+import { SITE, stats, team, teamLanguagesSentence } from "@/lib/swk";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { EnquiryForm } from "@/components/site/enquiry-form";
@@ -256,7 +256,7 @@ export default function AboutPage() {
               <EnquiryForm
                 context="advisory"
                 heading="Schedule an office meeting or call"
-                subheading="Speak directly with our advisory desk in English, Hindi, Bangladeshi, Urdu, Arabic, or French."
+                subheading={`Speak directly with our advisory desk in ${teamLanguagesSentence(", ", ", or ")}.`}
               />
             </div>
           </div>
