@@ -34,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/cookies",
+    "/ar",
+    "/ar/contact",
   ]
 
   return [

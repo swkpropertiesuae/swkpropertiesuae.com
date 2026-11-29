@@ -256,8 +256,11 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         setAreaUnitState(savedUnit);
       }
 
-      document.documentElement.lang = "en";
-      document.documentElement.dir = "ltr";
+      // The Arabic section (/ar) sets its own language; everywhere else is English, left to right.
+      if (!/^\/ar(\/|$)/.test(window.location.pathname)) {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
 
       setSavedSlugs(parseSlugList(localStorage.getItem("swk_saved_slugs"), 50));
       setCompareSlugs(parseSlugList(localStorage.getItem("swk_compare_slugs"), 4));

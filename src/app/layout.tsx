@@ -12,7 +12,7 @@ import { AvenloPreloader } from "@/components/avenlo/preloader";
 import { ShaderBackground } from "@/components/ui/shader-background";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics, CONSENT_DEFAULT_SCRIPT, GA_ID, GTM_ID } from "@/components/seo/analytics";
-import { KEYWORDS, OG_DEFAULT, organizationLd, websiteLd } from "@/lib/seo";
+import { KEYWORDS, OG_DEFAULT, languageAlternates, organizationLd, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/swk";
 
 const switzer = localFont({
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   keywords: KEYWORDS.home,
   alternates: {
     canonical: SITE.url,
-    languages: { "en-AE": SITE.url, "x-default": SITE.url },
+    languages: languageAlternates("/"),
   },
   applicationName: SITE.name,
   authors: [{ name: SITE.legalName, url: SITE.url }],
