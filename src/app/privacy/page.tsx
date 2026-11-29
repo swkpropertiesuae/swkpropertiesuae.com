@@ -86,6 +86,9 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">
             Where you request an off-plan project registration, viewing, or mortgage referral, relevant details are shared strictly with the assigned SWK advisor, the developer&apos;s official sales registration desk, or the Dubai Land Department (DLD / Ejari / Trakheesi) as required by UAE law.
           </p>
+          <p className="mt-3">
+            Our internal systems and their database are hosted by Amazon Web Services and Supabase in Stockholm, Sweden (European Union), a jurisdiction whose data protection law (GDPR) provides at least the protection required by UAE Federal Decree-Law No. 45 of 2021.
+          </p>
         </section>
 
         <section>
@@ -93,7 +96,7 @@ export default function PrivacyPolicyPage() {
             5. Data Retention &amp; Your Rights Under UAE PDPL
           </h2>
           <p className="mt-3">
-            Website enquiry records that do not progress to a regulated real estate transaction are retained for up to 24 months unless you request earlier deletion. You may request access to, correction of, or erasure of your personal data, or withdraw marketing consent at any time by emailing{" "}
+            Website enquiry records that do not progress to a regulated real estate transaction are retained for up to 24 months unless you request earlier deletion. Tax invoices and accounting records are kept as required by UAE tax law. You may request access to, correction of, or erasure of your personal data, or withdraw marketing consent at any time by emailing{" "}
             <a href={`mailto:${SITE.email}`} className="text-[#121212] underline underline-offset-4">
               {SITE.email}
             </a>{" "}
@@ -115,6 +118,8 @@ export default function PrivacyPolicyPage() {
             <li><strong className="font-medium text-[#121212]">Maps:</strong> Google Maps embeds on contact, community, and property pages. Google may set cookies when a map loads.</li>
             <li><strong className="font-medium text-[#121212]">Analytics (with consent only):</strong> Google Tag Manager and Google Analytics configured in Google Consent Mode v2, remaining disabled until you accept analytics cookies.</li>
             <li><strong className="font-medium text-[#121212]">Messaging:</strong> WhatsApp (Meta) when you choose to message us there; Meta&apos;s own privacy policy applies.</li>
+            <li><strong className="font-medium text-[#121212]">AI service providers:</strong> our software may use AI to draft replies or summarise notes. Phone numbers, identity numbers, bank details and email addresses are removed before any request is sent, and we do not use AI providers that store data without adequate safeguards.</li>
+            <li><strong className="font-medium text-[#121212]">Phone calls:</strong> if our AI receptionist answers your call, you are told at the start and what you say is transcribed to pass your request to an advisor; transcripts are deleted after 90 days.</li>
           </ul>
         </section>
 
