@@ -2,6 +2,8 @@
   "name": "swk-app",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "SWK Properties LLC",
   "scripts": {
     "dev": "next dev",
     "guard:privacy": "node scripts/zero-shabib-guard.mjs",
