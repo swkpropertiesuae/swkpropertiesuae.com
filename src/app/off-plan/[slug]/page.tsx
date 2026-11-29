@@ -264,7 +264,7 @@ export default async function OffPlanProjectDetailPage({
                 <span>Direct Developer Desk · RERA ORN {SITE.reraOrn}</span>
               </div>
               <a
-                href={`https://wa.me/${SITE.phoneRaw.replace("+", "")}?text=${waMessage}`}
+                href={`${SITE.salesWhatsappUrl}?text=${waMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#121212] px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#2b2b2b]"

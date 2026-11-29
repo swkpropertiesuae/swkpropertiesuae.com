@@ -6,6 +6,8 @@ import { ArrowUp, Check, ChevronDown, ChevronUp, ShieldCheck } from "lucide-reac
 import { SITE } from "@/lib/swk";
 import { usePrefs } from "@/lib/prefs";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
+import { PORTAL_PROFILES, SOCIAL_PROFILES, SocialIconRow } from "@/components/site/social-links";
+import { deskContact } from "@/lib/swk";
 
 export function SectionHeading({
   eyebrow,
@@ -38,14 +40,9 @@ export function SectionHeading({
   );
 }
 
-const SOCIAL_LINKS: [string, string][] = [
-  ["Instagram", SITE.socials.instagram],
-  ["LinkedIn", SITE.socials.linkedin],
-  ["Facebook", SITE.socials.facebook],
-  ["YouTube", SITE.socials.youtube],
-  ["TikTok", SITE.socials.tiktok],
-  ["X", SITE.socials.x],
-];
+const SOCIAL_LINKS: [string, string][] = SOCIAL_PROFILES.map((p) => [p.label, p.href]);
+
+const DESKS = [deskContact("sales"), deskContact("general")];
 
 const FOOTER_TC_CLAUSES = [
   {
@@ -293,26 +290,33 @@ export function SiteFooter() {
                   {SITE.email}
                 </a>
               </p>
-              <p className="flex flex-wrap items-center gap-2">
-                <a
-                  href={`tel:${SITE.phoneRaw}`}
-                  onClick={() => trackEvent("phone_click", { location: "footer" })}
-                  className="hover:text-[#51fec0] transition-colors"
-                >
-                  {SITE.phone}
-                </a>
-                <span className="text-white/30">·</span>
-                <a
-                  href={SITE.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
-                  className="inline-flex items-center gap-1 text-[#51fec0] hover:underline"
-                >
-                  <WhatsAppIcon className="h-3.5 w-3.5" />
-                  <span>WhatsApp</span>
-                </a>
-              </p>
+              {DESKS.map((d) => (
+                <div key={d.desk}>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#8b8b8b]">
+                    {d.label} <span className="normal-case tracking-normal">· {d.scope}</span>
+                  </p>
+                  <p className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={`tel:${d.phoneRaw}`}
+                      onClick={() => trackEvent("phone_click", { location: "footer", desk: d.desk })}
+                      className="hover:text-[#51fec0] transition-colors"
+                    >
+                      {d.phone}
+                    </a>
+                    <span className="text-white/30">·</span>
+                    <a
+                      href={d.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("whatsapp_click", { location: "footer", desk: d.desk })}
+                      className="inline-flex items-center gap-1 text-[#51fec0] hover:underline"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </p>
+                </div>
+              ))}
               <p className="text-xs text-white/70">
                 UK Advisory (Rex):{" "}
                 <a
@@ -323,6 +327,27 @@ export function SiteFooter() {
                 </a>
               </p>
               <p className="text-xs text-[#8b8b8b]">{SITE.hours.full}</p>
+            </div>
+
+            <div className="mt-5">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">Follow SWK</p>
+              <SocialIconRow
+                className="mt-2.5"
+                buttonClassName="border border-white/15 bg-[#1e1e1e] text-white/85 hover:border-[#51fec0] hover:text-[#51fec0]"
+              />
+              {PORTAL_PROFILES.length ? (
+                <p className="mt-3 text-xs text-white/70">
+                  Our listings on{" "}
+                  {PORTAL_PROFILES.map((p, i) => (
+                    <span key={p.label}>
+                      {i > 0 ? (i === PORTAL_PROFILES.length - 1 ? " & " : ", ") : null}
+                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-white/90 underline-offset-4 hover:text-[#51fec0] hover:underline">
+                        {p.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </div>
 
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1e1e1e] px-3.5 py-1.5 text-[11px] text-white/85">

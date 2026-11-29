@@ -34,7 +34,7 @@ export default function AgentsPage() {
         eyebrow={`THE TEAM · RERA ORN ${SITE.reraOrn}`}
         title="The people you will"
         italic="actually deal with"
-        lead="Every enquiry goes straight to the specialist covering your target Dubai community, developer, or transaction type—speaking English, Hindi, Bangladeshi, Urdu, Arabic, Punjabi, Pashto, Marathi, and French."
+        lead="Every enquiry goes straight to the specialist covering your target Dubai community, developer, or transaction type—speaking English, Hindi, Bengali, Urdu, Arabic, Punjabi, Pashto, Marathi, and French."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Advisors" },

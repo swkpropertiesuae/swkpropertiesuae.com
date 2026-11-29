@@ -238,7 +238,7 @@ export const organizationLd = {
   },
   geo: { "@type": "GeoCoordinates", latitude: 25.213925, longitude: 55.277978 },
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "19:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "19:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "16:00" },
   ],
   areaServed: [
@@ -268,17 +268,26 @@ export const organizationLd = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: SITE.phone,
+      telephone: SITE.salesPhone,
       contactType: "sales",
+      name: "Sales Desk: off-plan, secondary, handover & mortgages",
       areaServed: "AE",
-      availableLanguage: ["English", "Arabic", "Hindi", "Bangladeshi", "Urdu", "Punjabi", "Pashto", "Marathi", "French"],
+      availableLanguage: ["English", "Arabic", "Hindi", "Bengali", "Urdu", "Punjabi", "Pashto", "Marathi", "French"],
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: SITE.phone,
+      contactType: "customer service",
+      name: "General & Leasing Desk: rentals, landlords, management & general enquiries",
+      areaServed: "AE",
+      availableLanguage: ["English", "Arabic", "Hindi", "Bengali", "Urdu", "Punjabi", "Pashto", "Marathi", "French"],
     },
     {
       "@type": "ContactPoint",
       telephone: SITE.ukAdvisoryPhone,
       contactType: "sales",
       areaServed: ["GB", "AE"],
-      availableLanguage: ["English", "Hindi", "Bangladeshi", "Urdu", "Arabic"],
+      availableLanguage: ["English", "Hindi", "Bengali", "Urdu", "Arabic"],
     },
   ],
 }
@@ -419,3 +428,6 @@ export function webPageLd(p: { name: string; description: string; path: string; 
     inLanguage: "en-AE",
   }
 }
+
+/** IndexNow key (public by design): served at /indexnow-key.txt, used by scripts/indexnow.mjs. */
+export const INDEXNOW_KEY = "098aa29216a357a88c774d2ca265e879"

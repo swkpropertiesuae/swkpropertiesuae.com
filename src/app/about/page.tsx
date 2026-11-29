@@ -256,7 +256,7 @@ export default function AboutPage() {
               <EnquiryForm
                 context="advisory"
                 heading="Schedule an office meeting or call"
-                subheading="Speak directly with our advisory desk in English, Hindi, Bangladeshi, Urdu, Arabic, or French."
+                subheading="Speak directly with our advisory desk in English, Hindi, Bengali, Urdu, Arabic, or French."
               />
             </div>
           </div>

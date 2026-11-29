@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePrefs } from "@/lib/prefs";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Flame, ShieldCheck, Sparkles, X } from "lucide-react";
@@ -35,6 +36,9 @@ const EXIT_BENEFITS = [
 ];
 
 export function TrendingProjectPopups() {
+  // Wait for the cookie choice so the pill never stacks on top of the consent banner.
+  const { cookieConsent, hydrated } = usePrefs();
+  const consentSettled = hydrated && cookieConsent.decided;
   const [tickerIdx, setTickerIdx] = useState(0);
   const [pillDismissed, setPillDismissed] = useState(false);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
@@ -81,6 +85,8 @@ export function TrendingProjectPopups() {
     } catch {
       return;
     }
+    // No automatic full-screen sheet on phones: Google treats that as an intrusive interstitial.
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     const timer = window.setTimeout(() => {
       try {
         if (!sessionStorage.getItem("swk_spotlight_seen") && !sessionStorage.getItem("swk_exit_seen")) {
@@ -159,14 +165,14 @@ export function TrendingProjectPopups() {
       if (!res.ok || !data.ok) {
         setErrorMsg(
           data.error ||
-            `Instant dispatch is offline — message us directly on WhatsApp (${SITE.phoneDisplay}) for immediate floor plans.`
+            `Instant dispatch is offline — message us directly on WhatsApp (${SITE.salesPhoneDisplay}) for immediate floor plans.`
         );
       } else {
         setSent(true);
       }
     } catch {
       setErrorMsg(
-        `Network issue — message our Sheikh Zayed Road desk on WhatsApp at ${SITE.phoneDisplay}.`
+        `Network issue — message our Sheikh Zayed Road desk on WhatsApp at ${SITE.salesPhoneDisplay}.`
       );
     } finally {
       setSending(false);
@@ -179,7 +185,7 @@ export function TrendingProjectPopups() {
   return (
     <>
       {/* 1. Floating Live Trending Project Alert Pill (Ultra-compact & dismissible on Mobile + Desktop) */}
-      {!pillDismissed && !spotlightOpen && !exitOpen ? (
+      {consentSettled && !pillDismissed && !spotlightOpen && !exitOpen ? (
         <div
           className="fixed left-3 right-3 sm:left-5 sm:right-auto z-[72] flex items-center justify-between gap-2 rounded-full border border-white/90 bg-white/95 py-1.5 pl-2 pr-1.5 sm:py-2 sm:pl-2.5 sm:pr-3 text-[#121212] shadow-[0_14px_36px_rgba(12,35,58,0.18)] backdrop-blur-2xl transition-all duration-300 sm:hover:-translate-y-0.5 sm:hover:shadow-[0_24px_54px_rgba(12,35,58,0.24)] bottom-[70px] sm:bottom-5 max-w-[360px] sm:max-w-none mx-auto sm:mx-0"
         >
@@ -396,7 +402,7 @@ export function TrendingProjectPopups() {
                         <ArrowUpRight className="h-4 w-4" />
                       </Link>
                       <a
-                        href={SITE.whatsappUrl}
+                        href={SITE.salesWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0e9f6e]/35 bg-[#0e9f6e]/10 px-4 py-2.5 sm:px-5 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0e9f6e] transition-all hover:bg-[#0e9f6e] hover:text-white"

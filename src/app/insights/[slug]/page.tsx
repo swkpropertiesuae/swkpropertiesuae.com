@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { INDEX_INSIGHTS_ARCHIVE } from "@/lib/blog-index";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ExternalLink } from "lucide-react";
@@ -40,6 +41,7 @@ export async function generateMetadata({
     type: "article",
     publishedTime: article.date,
     modifiedTime: article.updatedAt,
+    noIndex: !INDEX_INSIGHTS_ARCHIVE,
     keywords: [
       ...article.keywords,
       article.category,

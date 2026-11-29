@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { SITE } from "@/lib/swk";
+import { deskContact, SITE } from "@/lib/swk";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { MapEmbed } from "@/components/site/map-embed";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
+import { SocialIconRow } from "@/components/site/social-links";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact SWK Properties — Sheikh Zayed Road, Dubai",
   description:
-    "Visit or contact SWK Properties at 25th Floor, Al Saqr Building, Sheikh Zayed Road, Dubai. Call +971 56 433 0448 or book a private consultation.",
+    "Visit or contact SWK Properties at 25th Floor, Al Saqr Building, Sheikh Zayed Road, Dubai. Sales: +971 55 155 4680. Leasing & general: +971 56 433 0448.",
   path: "/contact",
   keywords: [
     "Contact SWK Properties Dubai",
@@ -70,25 +71,56 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 shrink-0 text-[#121212]" />
-                  <div className="flex flex-wrap items-center gap-2">
-                    <a
-                      href={`tel:${SITE.phoneRaw}`}
-                      className="font-medium text-[#121212] hover:underline"
-                    >
-                      {SITE.phone}
-                    </a>
-                    <span className="text-[#cfcfcf]">·</span>
-                    <a
-                      href={SITE.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#0e9f6e] hover:underline"
-                    >
-                      <WhatsAppIcon className="h-3.5 w-3.5" />
-                      WhatsApp
-                    </a>
+                {(["sales", "general"] as const).map((k) => {
+                  const d = deskContact(k);
+                  return (
+                    <div key={k} className="flex items-start gap-3">
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#121212]" />
+                      <div>
+                        <p className="text-[11px] uppercase tracking-[0.16em] text-[#8b8b8b]">
+                          {d.label} · <span className="normal-case tracking-normal">{d.scope}</span>
+                        </p>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                          <a href={`tel:${d.phoneRaw}`} className="font-medium text-[#121212] hover:underline">
+                            {d.phone}
+                          </a>
+                          <span className="text-[#cfcfcf]">·</span>
+                          <a
+                            href={d.whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-[#0e9f6e] hover:underline"
+                          >
+                            <WhatsAppIcon className="h-3.5 w-3.5" />
+                            WhatsApp
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                <div className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#121212]" />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#8b8b8b]">
+                      UK &amp; International Advisory · <span className="normal-case tracking-normal">Mohammed Islam (Rex)</span>
+                    </p>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                      <a href={`tel:${SITE.ukAdvisoryPhoneRaw}`} className="font-medium text-[#121212] hover:underline">
+                        {SITE.ukAdvisoryPhone}
+                      </a>
+                      <span className="text-[#cfcfcf]">·</span>
+                      <a
+                        href={SITE.ukAdvisoryWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-[#0e9f6e] hover:underline"
+                      >
+                        <WhatsAppIcon className="h-3.5 w-3.5" />
+                        WhatsApp
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -109,6 +141,14 @@ export default function ContactPage() {
                     <p>{SITE.hours.saturday}</p>
                   </div>
                 </div>
+              </div>
+
+              <div className="border-t border-black/[0.08] pt-5">
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">Follow SWK</p>
+                <SocialIconRow
+                  className="mt-2.5"
+                  buttonClassName="border border-black/10 bg-white text-[#121212] hover:border-[#121212] hover:bg-[#121212] hover:text-[#51fec0]"
+                />
               </div>
 
               <div className="border-t border-black/[0.08] pt-5 flex items-center gap-2 text-xs text-[#525252]">

@@ -21,6 +21,14 @@ function normalizeBlogImage(image: string): string {
   return `/img/${image}`
 }
 
+/**
+ * The 622-entry archive is templated, programmatic copy with back-filled dates (exactly 32 per year
+ * since 2008). Google's scaled-content policy can demote a whole domain for that, so the archive
+ * stays reachable for visitors but is kept out of search indexes, the sitemap and llms.txt.
+ * Flip to true only once the archive has been replaced by genuine, dated, reviewed research.
+ */
+export const INDEX_INSIGHTS_ARCHIVE = false
+
 export const blogIndex: BlogIndexEntry[] = (blogIndexJson as BlogIndexEntry[]).map((entry) => ({
   ...entry,
   image: normalizeBlogImage(entry.image),

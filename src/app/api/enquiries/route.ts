@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { SITE, team } from "@/lib/swk";
+import { deskContact, deskForContext, SITE, team } from "@/lib/swk";
 import {
   API_SECURITY_HEADERS,
   checkRateLimit,
@@ -556,7 +556,7 @@ export async function POST(req: NextRequest) {
     return jsonReply(
       {
         ok: false,
-        error: `We could not log your enquiry right now. Please message us on WhatsApp at ${SITE.phoneDisplay} or email ${SITE.email}.`,
+        error: `We could not log your enquiry right now. Please message us on WhatsApp at ${deskContact(deskForContext(lead.context as string | undefined)).phone} or email ${SITE.email}.`,
       },
       502
     );

@@ -39,7 +39,11 @@ worker/index.js            Cloudflare Worker entry: canonical www redirect, lega
 scripts/seo-audit.mjs      automated link, canonical & metadata crawler
 ```
 
-All brokerage facts (phone, Sheikh Zayed Road 25th Floor address, ORN `51517`, licence, social profiles) live in one source of truth: `src/lib/swk.ts` (`SITE`).
+All brokerage facts (phones, Sheikh Zayed Road 25th Floor address, ORN `51517`, licence, social profiles) live in one source of truth: `src/lib/swk.ts` (`SITE`).
+
+**Phone desks:** Sales (off-plan, secondary, handover, mortgages) `+971 55 155 4680`; General & Leasing `+971 56 433 0448`; UK & International (Rex) `+44 7704 302019`. Pages pick the right desk automatically via `deskContact()` / `deskForPath()` / `deskForPurpose()`.
+
+Growth, SEO/AEO/GEO and security roadmap: [docs/GROWTH-STRATEGY.md](docs/GROWTH-STRATEGY.md). After each production deploy run `npm run indexnow`.
 
 ## Environment Variables
 

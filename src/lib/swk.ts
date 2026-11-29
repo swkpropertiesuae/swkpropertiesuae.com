@@ -15,6 +15,14 @@ export const SITE = {
   phoneTel: "+971564330448",
   whatsapp: "https://wa.me/971564330448",
   whatsappUrl: "https://wa.me/971564330448",
+  /**
+   * Sales desk: off-plan launches, secondary (resale) purchases, handover and mortgages.
+   * The general desk (`phone` above) covers leasing, landlords, management and everything else.
+   */
+  salesPhone: "+971 55 155 4680",
+  salesPhoneDisplay: "+971 55 155 4680",
+  salesPhoneRaw: "+971551554680",
+  salesWhatsappUrl: "https://wa.me/971551554680",
   ukAdvisoryPhone: "+44 7704 302019",
   ukAdvisoryPhoneRaw: "+447704302019",
   ukAdvisoryWhatsappUrl: "https://wa.me/447704302019",
@@ -26,9 +34,9 @@ export const SITE = {
     country: "UAE",
   },
   hours: {
-    weekdays: "Sun–Thu 9:00 AM – 7:00 PM GST",
+    weekdays: "Mon–Fri 10:00 AM – 7:00 PM GST",
     saturday: "Sat 10:00 AM – 4:00 PM GST",
-    full: "Sun–Thu 9:00–19:00 · Sat 10:00–16:00 GST",
+    full: "Mon–Fri 10:00–19:00 · Sat 10:00–16:00 GST · Sun closed",
   },
   founded: 2008,
   orn: "51517",
@@ -42,22 +50,25 @@ export const SITE = {
     lat: 25.213925,
     lng: 55.277978,
   },
-  instagram: "https://www.instagram.com/swk.properties/",
-  linkedin: "https://www.linkedin.com/company/swk-properties-llc",
+  instagram: "https://www.instagram.com/swk_properties_dubai/",
+  linkedin: "https://www.linkedin.com/company/swk-properties-llc/",
+  facebook: "https://www.facebook.com/p/SWK-Properties-61578332025615/",
   /**
    * Official profiles. Empty values are hidden everywhere; fill them in as profiles go live so they
    * flow into the footer and Organization `sameAs` (entity signals for Google, Bing and AI answers).
    */
   socials: {
-    instagram: "https://www.instagram.com/swk.properties/",
-    linkedin: "https://www.linkedin.com/company/swk-properties-llc",
-    facebook: "",
+    instagram: "https://www.instagram.com/swk_properties_dubai/",
+    linkedin: "https://www.linkedin.com/company/swk-properties-llc/",
+    facebook: "https://www.facebook.com/p/SWK-Properties-61578332025615/",
     youtube: "",
     tiktok: "",
     x: "",
     googleBusinessProfile: "",
     propertyFinder: "",
-    bayut: "",
+    bayut: "https://www.bayut.com/companies/s-w-k-properties-109232/",
+    dubizzle: "https://uae.dubizzle.com/property-agencies/s-w-k-properties-300493/",
+    topBrokers: "https://top-real-estate-brokers.com/dubai-agency/s-w-k-properties-l-l-c-51517",
   },
   /** Dubai Economy & Tourism (DET/DED) commercial licence number. Shown in the footer once set. */
   tradeLicense: "",
@@ -93,7 +104,7 @@ export const communities = communitiesJson.map((c) => {
 
 const TEAM_LANGUAGES: Record<string, string[]> = {
   "mohammad-haseeb": ["English", "Urdu", "Hindi", "Punjabi"],
-  "mohammed-islam": ["English", "Hindi", "Bangladeshi", "Urdu"],
+  "mohammed-islam": ["English", "Bengali", "Hindi", "Urdu"],
   "talha-shabbir": ["English", "Urdu", "Punjabi"],
   "fareed-choudhary": ["English", "Urdu", "Hindi"],
   "issaadi-chahrazed": ["English", "French", "Arabic"],
@@ -142,6 +153,55 @@ export const team = (teamJson as RawTeamMember[]).map((m) => {
     photo: img(m.photo),
   };
 });
+
+export type Desk = "sales" | "general";
+
+/** Paths whose enquiries belong to the sales desk (off-plan, secondary/resale, handover, mortgages). */
+const SALES_PATH = /^\/(off-plan|buy|developers|calculators|mortgage|services\/(off-plan-advisory|secondary-market|investment-advisory|handover[^/]*|mortgage[^/]*))(\/|$)/;
+const SALES_CONTEXTS = new Set(["buying", "off-plan", "mortgage", "hot-project", "brochure", "selling", "advisory"]);
+
+/** Which desk a page path belongs to. Rent, leasing, landlords and general pages use the general desk. */
+export function deskForPath(pathname: string | null | undefined): Desk {
+  return pathname && SALES_PATH.test(pathname) ? "sales" : "general";
+}
+
+const GENERAL_CONTEXTS = new Set(["renting", "renting-out", "management", "commercial"]);
+
+/**
+ * Which desk an enquiry context (enquiry form `context`) belongs to, or `fallback` when the context
+ * does not decide it (e.g. "general", "callback", "property").
+ */
+export function deskForContext(context: string | null | undefined, fallback: Desk = "general"): Desk {
+  if (context && SALES_CONTEXTS.has(context)) return "sales";
+  if (context && GENERAL_CONTEXTS.has(context)) return "general";
+  return fallback;
+}
+
+/** Which desk a listing belongs to: sale and off-plan to sales, rentals to general. */
+export function deskForPurpose(purpose: string | null | undefined): Desk {
+  return purpose === "rent" ? "general" : "sales";
+}
+
+/** Phone, tel: value and WhatsApp link for a desk. */
+export function deskContact(desk: Desk) {
+  return desk === "sales"
+    ? {
+        desk,
+        label: "Sales Desk",
+        scope: "Off-plan, secondary, handover & mortgages",
+        phone: SITE.salesPhone,
+        phoneRaw: SITE.salesPhoneRaw,
+        whatsappUrl: SITE.salesWhatsappUrl,
+      }
+    : {
+        desk,
+        label: "General & Leasing Desk",
+        scope: "Rentals, landlords, management & general enquiries",
+        phone: SITE.phone,
+        phoneRaw: SITE.phoneRaw,
+        whatsappUrl: SITE.whatsappUrl,
+      };
+}
 
 export function getTeamMember(slug: string) {
   return team.find((m) => m.slug === slug);
