@@ -127,7 +127,7 @@ const RAW_LISTINGS: PropertyListing[] = [
     agentName: "Mohammed Islam (Rex)",
     agentRole: "Assistant Director · UK & Dubai Advisory",
     agentPhone: "+447704302019",
-    agentLanguages: ["English", "Bengali", "Punjabi", "Urdu", "Hindi"],
+    agentLanguages: ["English", "Bengali", "Hindi", "Urdu", "Punjabi", "Arabic (Add-on)"],
     lastChecked: "2026-11-25",
     listedAt: "2026-11-25",
     lat: 25.0598,
@@ -202,7 +202,7 @@ const RAW_LISTINGS: PropertyListing[] = [
     agentName: "Mohammed Islam (Rex)",
     agentRole: "Assistant Director · UK & Dubai Advisory",
     agentPhone: "+447704302019",
-    agentLanguages: ["English", "Bengali", "Punjabi", "Urdu", "Hindi"],
+    agentLanguages: ["English", "Bengali", "Hindi", "Urdu", "Punjabi", "Arabic (Add-on)"],
     lastChecked: "2026-11-25",
     listedAt: "2026-11-25",
     lat: 25.0912,
@@ -277,7 +277,7 @@ const RAW_LISTINGS: PropertyListing[] = [
     agentName: "Mohammed Islam (Rex)",
     agentRole: "Assistant Director · UK & Dubai Advisory",
     agentPhone: "+447704302019",
-    agentLanguages: ["English", "Bengali", "Punjabi", "Urdu", "Hindi"],
+    agentLanguages: ["English", "Bengali", "Hindi", "Urdu", "Punjabi", "Arabic (Add-on)"],
     lastChecked: "2026-11-25",
     listedAt: "2026-11-25",
     lat: 24.8896,
@@ -1487,7 +1487,14 @@ const RAW_LISTINGS: PropertyListing[] = [
   ...(listingsExpandedJson as PropertyListing[]),
 ];
 
-function hydrateAndSanitizeListing(item: PropertyListing): PropertyListing {
+/**
+ * Listings whose agent is not on the public team (for example the owner's own portal listings) are
+ * handled by Mohammad Haseeb. Rentals then route to the general & leasing desk number below.
+ */
+const FALLBACK_AGENT_SLUG = "mohammad-haseeb";
+
+function hydrateAndSanitizeListing(raw: PropertyListing): PropertyListing {
+  const item = getTeamMember(raw.agentSlug) ? raw : { ...raw, agentSlug: FALLBACK_AGENT_SLUG };
   const member = getTeamMember(item.agentSlug);
   const verified = item.dld?.permitVerified === true;
 

@@ -16,13 +16,13 @@ import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/mot
 const AGENT_COMMUNITIES: Record<string, string[]> = {
   "mohammad-haseeb": ["Downtown Dubai", "Dubai Hills Estate", "Dubai South", "Palm Jumeirah"],
   "mohammed-islam": ["Dubai Islands", "Downtown Dubai", "Yas Island", "Al Marjan Island"],
-  "issaadi-chahrazed": ["Dubai", "Abu Dhabi", "Sharjah", "Ras Al Khaimah"],
+  "issaadi-chahrazed": ["Palm Jumeirah", "Dubai Marina", "Downtown Dubai", "Business Bay"],
   "talha-shabbir": ["Dubai Creek Harbour", "Dubai Hills Estate", "MBR City", "Dubai South"],
   "fareed-choudhary": ["Dubai Hills Estate", "Masaar Sharjah", "JVC", "Business Bay"],
   saifullah: ["Dubai South", "Al Jaddaf", "Dubailand", "Business Bay"],
   "mohammad-umar": ["Dubailand", "Dubai Islands", "Al Furjan", "Umm Al Quwain"],
   "sanket-katariya": ["JVC", "DLRC", "Dubai Silicon Oasis", "Dubai South"],
-  "mohd-shahid-khan": ["Al Barsha", "Bur Dubai", "Al Karama", "Al Hamriyah"],
+  "mohd-shahid-khan": ["Sheikh Zayed Road", "Downtown Dubai", "Business Bay"],
 };
 
 export function generateStaticParams() {
