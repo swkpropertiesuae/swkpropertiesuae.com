@@ -20,7 +20,8 @@ import {
 import { communities } from "@/lib/swk";
 import { usePrefs } from "@/lib/prefs";
 import { PropertyCard } from "@/components/site/property-card";
-import { MapEmbed } from "@/components/site/map-embed";
+import { ListingsMap } from "@/components/site/listings-map";
+import { SearchAlertPanel } from "@/components/site/search-alert-panel";
 import { ListingDisclaimer } from "@/components/site/listing-disclaimer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbLd } from "@/lib/seo";
@@ -93,6 +94,7 @@ function PropertiesExplorer() {
   const [maxPrice, setMaxPrice] = useState(() => parsePositiveNumStr(searchParams.get("maxPrice")));
   const [sortBy, setSortBy] = useState(() => parseSort(searchParams.get("sort")));
   const [viewMode, setViewMode] = useState<"grid" | "map">("grid");
+  const [alertOpen, setAlertOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Advanced drawer filters
@@ -313,7 +315,8 @@ function PropertiesExplorer() {
       };
       localStorage.setItem("swk_saved_searches", JSON.stringify([entry, ...existing].slice(0, 12)));
       trackEvent("property_search", { results: filtered.length });
-      notify("Search saved to browser");
+      notify("Search saved. Add your WhatsApp to get new matches.");
+      setAlertOpen(true);
     } catch {
       notify("Could not save search");
     }
@@ -457,7 +460,7 @@ function PropertiesExplorer() {
                 className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#121212] hover:bg-[#ececec]"
               >
                 <Bookmark className="h-3.5 w-3.5" />
-                <span>Save</span>
+                <span>Save &amp; get alerts</span>
               </button>
 
               <button
@@ -495,6 +498,21 @@ function PropertiesExplorer() {
           </div>
         </div>
 
+        {alertOpen ? (
+          <SearchAlertPanel
+            purpose={purpose}
+            summary={[
+              purpose === "rent" ? "Rent" : purpose === "off-plan" ? "Off-plan" : purpose === "buy" ? "Buy" : "All purposes",
+              communities.find((c) => c.slug === community)?.name ?? "All areas",
+              bedrooms === "" ? "Any beds" : bedrooms === "0" ? "Studio" : bedrooms === "4" ? "4+ beds" : `${bedrooms} beds`,
+              maxPrice ? `Up to AED ${Number(maxPrice).toLocaleString("en-US")}` : "Any budget",
+              ...(propertyType ? [propertyType] : []),
+              ...(query ? [`"${query}"`] : []),
+            ].join(" · ")}
+            onClose={() => setAlertOpen(false)}
+          />
+        ) : null}
+
         {/* Map View Mode */}
         {viewMode === "map" ? (
           <div className="mt-8 space-y-6">
@@ -522,12 +540,7 @@ function PropertiesExplorer() {
                 </button>
               ))}
             </div>
-            <MapEmbed
-              lat={filtered[0]?.lat ?? 25.1972}
-              lng={filtered[0]?.lng ?? 55.2744}
-              zoom={12}
-              title="Dubai Property Corridors — SWK Properties"
-            />
+            <ListingsMap listings={filtered} />
           </div>
         ) : null}
 

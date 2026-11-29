@@ -116,6 +116,7 @@ const ALLOWED_CONTEXTS = new Set([
   "callback",
   "brochure",
   "hot-project",
+  "saved-search",
 ]);
 
 function jsonReply(body: Record<string, unknown>, status = 200, extraHeaders?: Record<string, string>) {
@@ -481,7 +482,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const isQuickCallback = context === "exit-intent-brief";
+  // Quick callbacks and saved-search alerts can be sent with a WhatsApp number alone.
+  const isQuickCallback = context === "exit-intent-brief" || context === "saved-search";
   if ((!isQuickCallback || email.length > 0) && !isValidEmail(email)) {
     return jsonReply({ ok: false, error: "Please enter a valid email address." }, 400);
   }

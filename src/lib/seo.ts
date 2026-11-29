@@ -113,6 +113,23 @@ export type PageMeta = {
   noIndex?: boolean
   publishedTime?: string
   modifiedTime?: string
+  /** "ar" for pages under /ar; the English twin is found through ARABIC_TWINS. */
+  locale?: "en" | "ar"
+}
+
+/** English path -> Arabic path, for pages that exist in both languages (drives hreflang). */
+export const ARABIC_TWINS: Record<string, string> = {
+  "/": "/ar",
+  "/contact": "/ar/contact",
+}
+
+const absPath = (p: string) => `${SITE_URL}${p === "/" ? "" : p}`
+
+/** hreflang map for an English or Arabic path. */
+export function languageAlternates(path: string, locale: "en" | "ar" = "en"): Record<string, string> {
+  const en = locale === "ar" ? Object.keys(ARABIC_TWINS).find((k) => ARABIC_TWINS[k] === path) ?? "/" : path
+  const ar = ARABIC_TWINS[en]
+  return { "en-AE": absPath(en), ...(ar ? { "ar-AE": absPath(ar) } : {}), "x-default": absPath(en) }
 }
 
 const BRAND_SUFFIX = " | SWK Properties"
@@ -159,6 +176,7 @@ export function buildMeta({
   noIndex = false,
   publishedTime,
   modifiedTime,
+  locale = "en",
 }: PageMeta): Metadata {
   title = fitTitle(title)
   description = fitDescription(description)
@@ -172,7 +190,7 @@ export function buildMeta({
     keywords: [...keywords, ...flat("core")].slice(0, 24),
     alternates: {
       canonical: url,
-      languages: { "en-AE": url, "x-default": url },
+      languages: languageAlternates(path, locale),
     },
     robots: isNoIndex
       ? { index: false, follow: true }
@@ -181,7 +199,8 @@ export function buildMeta({
       type,
       url,
       siteName: SITE.name,
-      locale: "en_AE",
+      locale: locale === "ar" ? "ar_AE" : "en_AE",
+      ...(ARABIC_TWINS[path] || locale === "ar" ? { alternateLocale: locale === "ar" ? ["en_AE"] : ["ar_AE"] } : {}),
       title,
       description,
       images: [resolvedImage === OG_DEFAULT ? { url: imageUrl, width: 1200, height: 630, alt: title } : { url: imageUrl, alt: title }],

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { HomeSearch } from "@/components/site/home-search";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Flame, MessageCircle, Play, ShieldCheck, X } from "lucide-react";
 import {
@@ -95,10 +96,11 @@ export function AvenloHero() {
             before it rises
           </h1>
 
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <BracketLink href="/properties" variant="light" size="lg">
-              Find a Property
-            </BracketLink>
+          <div className="mt-9 sm:mt-10">
+            <HomeSearch />
+          </div>
+
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-5">
             <Link
               href="/off-plan"
               className="group inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/74 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0c233a] shadow-[0_10px_28px_rgba(12,56,96,0.1)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#121212] hover:bg-[#121212] hover:text-white hover:shadow-[0_16px_36px_rgba(12,35,58,0.26)]"

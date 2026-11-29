@@ -6,6 +6,25 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Heart, Menu, X } from "lucide-react";
 import { CURRENCY_RATES, type CurrencyCode, usePrefs } from "@/lib/prefs";
 import { SITE, deskContact } from "@/lib/swk";
+import { ARABIC_TWINS } from "@/lib/seo";
+
+/** English <-> Arabic switch: links to the twin page when one exists, else the other language's home. */
+function LanguageSwitch({ pathname, className }: { pathname: string | null; className?: string }) {
+  const isArabic = pathname === "/ar" || Boolean(pathname?.startsWith("/ar/"));
+  if (isArabic) {
+    const en = Object.keys(ARABIC_TWINS).find((k) => ARABIC_TWINS[k] === pathname) ?? "/";
+    return (
+      <Link href={en} hrefLang="en" lang="en" className={className}>
+        English
+      </Link>
+    );
+  }
+  return (
+    <Link href={ARABIC_TWINS[pathname ?? "/"] ?? "/ar"} hrefLang="ar" lang="ar" className={className}>
+      العربية
+    </Link>
+  );
+}
 import { BracketLink } from "@/components/avenlo/bracket-button";
 
 const PROPERTIES_MENU = [
@@ -405,6 +424,8 @@ export function SiteHeader() {
             </div>
           </nav>
 
+          <LanguageSwitch pathname={pathname} className="text-sm font-medium text-[#121212] hover:text-[#0e9f6e]" />
+
           {/* Right Corner-Bracketed Primary CTA */}
           <BracketLink href="/contact" variant="light" size="sm">
             Book a Call
@@ -413,6 +434,7 @@ export function SiteHeader() {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-2.5 lg:hidden">
+          <LanguageSwitch pathname={pathname} className="text-sm font-medium text-[#121212]" />
           <BracketLink href="/contact" variant="light" size="sm" className="hidden sm:inline-flex">
             Book a Call
           </BracketLink>
