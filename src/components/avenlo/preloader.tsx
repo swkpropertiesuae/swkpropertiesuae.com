@@ -58,7 +58,7 @@ export function AvenloPreloader() {
           </div>
 
           <img
-            src="/brand/swk-logo-reversed.svg?v=6"
+            src="/brand/swk-logo-reversed.svg?v=7"
             width={4331}
             height={780}
             alt="SWK Properties"

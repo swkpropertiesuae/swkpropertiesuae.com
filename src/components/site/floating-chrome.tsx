@@ -363,7 +363,7 @@ export function FloatingChrome() {
         >
           <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
             <img
-              src="/brand/swk-mark-reversed.svg?v=6"
+              src="/brand/swk-mark-reversed.svg?v=7"
               width={1880}
               height={780}
               alt=""
@@ -419,7 +419,7 @@ export function FloatingChrome() {
           <div className="flex items-center justify-between bg-[#121212] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <img
-                src="/brand/swk-mark-reversed.svg?v=6"
+                src="/brand/swk-mark-reversed.svg?v=7"
                 width={1880}
                 height={780}
                 alt=""
