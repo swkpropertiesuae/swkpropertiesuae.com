@@ -17,11 +17,11 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: "ltr",
     categories: ["business", "lifestyle", "finance"],
     icons: [
-      { src: "/favicon-192.png?v=6", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/favicon-512.png?v=6", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/app-icon-512.png?v=6", sizes: "512x512", type: "image/png", purpose: "maskable" },
-      { src: "/app-icon-1024.png?v=6", sizes: "1024x1024", type: "image/png", purpose: "any" },
-      { src: "/app-icon-1024.png?v=6", sizes: "1024x1024", type: "image/png", purpose: "maskable" },
+      { src: "/favicon-192.png?v=8", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/favicon-512.png?v=8", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/app-icon-512.png?v=8", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/app-icon-1024.png?v=8", sizes: "1024x1024", type: "image/png", purpose: "any" },
+      { src: "/app-icon-1024.png?v=8", sizes: "1024x1024", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
       { name: "Off-plan projects", url: "/off-plan" },

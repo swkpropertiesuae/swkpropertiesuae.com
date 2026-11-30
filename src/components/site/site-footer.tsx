@@ -136,7 +136,7 @@ export function SiteFooter() {
         <div className="mb-14 flex flex-wrap items-center justify-between gap-6 border-b border-white/[0.08] pb-10">
           <Link href="/" className="group inline-flex items-center gap-4" aria-label="SWK Properties Home">
             <img
-              src="/brand/swk-logo-reversed.svg?v=6"
+              src="/brand/swk-logo-reversed.svg?v=8"
               width={4331}
               height={780}
               alt="SWK Properties — Own the Dubai Skyline"
