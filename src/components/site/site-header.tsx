@@ -215,7 +215,7 @@ export function SiteHeader() {
             decoding="async"
             className="h-[48px] sm:h-[54px] w-auto shrink-0 object-contain drop-shadow-[0_1px_1.5px_rgba(18,18,18,0.28)] transition-transform duration-300 group-hover:scale-[1.03]"
           />
-          <span className="block whitespace-nowrap pl-[0.18em] sm:pl-[0.21em] text-[10px] sm:text-[11px] font-semibold uppercase leading-none tracking-[0.18em] sm:tracking-[0.21em] text-[#121212]">
+          <span className="block whitespace-nowrap pl-[0.215em] sm:pl-[0.235em] text-[10px] sm:text-[11px] font-semibold uppercase leading-none tracking-[0.215em] sm:tracking-[0.235em] text-[#121212]">
             SWK Properties
           </span>
         </Link>
