@@ -58,13 +58,11 @@ export function AvenloPreloader() {
           </div>
 
           <img
-            src="/brand/swk-logo-960.webp?v=5"
-            srcSet="/brand/swk-logo-960.webp?v=5 960w, /brand/swk-logo.webp?v=5 1848w"
-            sizes="(min-width: 640px) 360px, 280px"
-            width={1848}
-            height={450}
+            src="/brand/swk-logo-reversed.svg?v=6"
+            width={4331}
+            height={780}
             alt="SWK Properties"
-            className="h-[68px] sm:h-[88px] w-auto max-w-[88vw] object-contain"
+            className="h-14 sm:h-20 w-auto max-w-[88vw]"
           />
 
           <div className="font-mono text-xs tracking-[0.2em] text-white/60 tabular-nums">

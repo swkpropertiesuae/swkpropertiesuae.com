@@ -363,12 +363,11 @@ export function FloatingChrome() {
         >
           <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
             <img
-              src="/brand/swk-mark-960.webp?v=5"
-              width={1896}
-              height={796}
+              src="/brand/swk-mark-reversed.svg?v=6"
+              width={1880}
+              height={780}
               alt=""
-              decoding="async"
-              className="h-6 sm:h-7 w-auto shrink-0 object-contain"
+              className="h-5 sm:h-6 w-auto shrink-0"
             />
             <span className="font-semibold tracking-[-0.01em] whitespace-nowrap">SWK Properties</span>
           </span>
@@ -420,12 +419,11 @@ export function FloatingChrome() {
           <div className="flex items-center justify-between bg-[#121212] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <img
-                src="/brand/swk-mark-960.webp?v=5"
-                width={1896}
-                height={796}
+                src="/brand/swk-mark-reversed.svg?v=6"
+                width={1880}
+                height={780}
                 alt=""
-                decoding="async"
-                className="h-6 w-auto object-contain"
+                className="h-5 w-auto"
               />
               <div>
                 <p className="text-sm font-medium">SWK Advisory Concierge</p>
