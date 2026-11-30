@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SITE } from "@/lib/swk";
+import { BrandLockup } from "@/components/site/brand-lockup";
 
 export function AvenloPreloader() {
   const reduced = useReducedMotion();
@@ -57,15 +58,7 @@ export function AvenloPreloader() {
             RERA ORN {SITE.reraOrn} · DUBAI
           </div>
 
-          <img
-            src="/brand/swk-logo-960.webp?v=9"
-            srcSet="/brand/swk-logo-960.webp?v=9 960w, /brand/swk-logo.webp?v=9 1848w"
-            sizes="(min-width: 640px) 360px, 280px"
-            width={1848}
-            height={450}
-            alt="SWK Properties"
-            className="h-[68px] sm:h-[88px] w-auto max-w-[88vw] object-contain"
-          />
+          <BrandLockup tone="dark" priority className="text-[13px] sm:text-[18px]" />
 
           <div className="font-mono text-xs tracking-[0.2em] text-white/60 tabular-nums">
             {String(pct).padStart(3, "0")}%
