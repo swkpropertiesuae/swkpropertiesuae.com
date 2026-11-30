@@ -205,7 +205,7 @@ export function SiteHeader() {
           aria-label="SWK Properties Dubai Home"
         >
           <img
-            src="/brand/swk-mark.svg?v=7"
+            src="/brand/swk-mark.svg?v=8"
             width={1880}
             height={780}
             alt="SWK Properties"
@@ -213,7 +213,7 @@ export function SiteHeader() {
             className="h-11 w-auto shrink-0 sm:hidden"
           />
           <img
-            src="/brand/swk-logo-compact.svg?v=7"
+            src="/brand/swk-logo-compact.svg?v=8"
             width={4733}
             height={780}
             alt="SWK Properties"
