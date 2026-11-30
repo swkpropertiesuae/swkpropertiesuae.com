@@ -6,6 +6,7 @@ import { ArrowUp, Check, ChevronDown, ChevronUp, ShieldCheck } from "lucide-reac
 import { SITE } from "@/lib/swk";
 import { usePrefs } from "@/lib/prefs";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
+import { BrandLockup } from "@/components/site/brand-lockup";
 import { PORTAL_PROFILES, SOCIAL_PROFILES, SocialIconRow } from "@/components/site/social-links";
 import { deskContact } from "@/lib/swk";
 
@@ -134,18 +135,12 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1260px] px-4 pt-20 pb-24 sm:px-8">
         {/* Top Brand Row */}
         <div className="mb-14 flex flex-wrap items-center justify-between gap-6 border-b border-white/[0.08] pb-10">
-          <Link href="/" className="group inline-flex items-center gap-4" aria-label="SWK Properties Home">
-            <img
-              src="/brand/swk-logo-960.webp?v=9"
-              srcSet="/brand/swk-logo-960.webp?v=9 960w, /brand/swk-logo.webp?v=9 1848w"
-              sizes="(min-width: 640px) 340px, 260px"
-              width={1848}
-              height={450}
-              alt="SWK Properties — Own the Dubai Skyline"
-              loading="lazy"
-              decoding="async"
-              className="h-16 sm:h-[82px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-            />
+          <Link
+            href="/"
+            className="group inline-flex items-center rounded-xl transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            aria-label="SWK Properties — Own the Dubai Skyline. Home"
+          >
+            <BrandLockup tone="dark" className="text-[14px] sm:text-[19px]" />
           </Link>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1e1e1e] px-4 py-2 text-xs text-white/85">

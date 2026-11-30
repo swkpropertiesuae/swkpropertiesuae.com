@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { BrandLockup } from "@/components/site/brand-lockup";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Heart, Menu, X } from "lucide-react";
 import { CURRENCY_RATES, type CurrencyCode, usePrefs } from "@/lib/prefs";
@@ -198,31 +199,18 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[88px] sm:h-[96px] max-w-[1260px] items-center justify-between gap-4 px-4 sm:px-8">
-        {/* Left: SWK brand mark with the name set beneath it */}
+        {/* Left: SWK brand lockup — mark | SWK PROPERTIES / OWN THE DUBAI SKYLINE. */}
         <Link
           href="/"
-          className="group flex shrink-0 flex-col items-center gap-1 rounded-2xl px-2.5 py-1 transition-colors duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
-          aria-label="SWK Properties Dubai Home"
+          className="group flex shrink-0 items-center rounded-2xl px-2 py-1.5 transition-colors duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
+          aria-label="SWK Properties — Own the Dubai Skyline. Home"
         >
-          <img
-            src="/brand/swk-mark-960.webp?v=9"
-            srcSet="/brand/swk-mark-960.webp?v=9 960w, /brand/swk-mark.webp?v=9 1896w"
-            sizes="120px"
-            width={1896}
-            height={796}
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="h-[48px] sm:h-[54px] w-auto shrink-0 object-contain drop-shadow-[0_1px_1.5px_rgba(18,18,18,0.28)] transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-          <span className="block whitespace-nowrap pl-[0.215em] sm:pl-[0.235em] text-[10px] sm:text-[11px] font-semibold uppercase leading-none tracking-[0.215em] sm:tracking-[0.235em] text-[#121212]">
-            SWK Properties
-          </span>
+          <BrandLockup priority className="text-[11.5px] sm:text-[14px] lg:text-[11px] xl:text-[14px]" />
         </Link>
 
         {/* Center-Right: Avenlo "+ LINK" Architectural Navigation */}
-        <div ref={navRef} className="hidden lg:flex items-center gap-7 xl:gap-8">
-          <nav aria-label="Primary navigation" className="flex items-center gap-6 xl:gap-7">
+        <div ref={navRef} className="hidden lg:flex items-center gap-3 xl:gap-8">
+          <nav aria-label="Primary navigation" className="flex items-center gap-1 xl:gap-7">
             {/* "+ PROPERTIES" Dropdown (Off-Plan, Secondary, Handover, Leasing, Commercial Spaces) */}
             <div className="relative">
               <button
@@ -230,7 +218,7 @@ export function SiteHeader() {
                 onClick={() => setOpenMenu((m) => (m === "properties" ? null : "properties"))}
                 aria-expanded={openMenu === "properties"}
                 aria-controls="swk-properties-panel"
-                className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-medium uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
+                className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[12px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
                   openMenu === "properties" || propertiesActive
                     ? "bg-[#0c233a]/[0.06] text-[#121212]"
                     : "text-[#121212]/78 hover:text-[#121212]"
@@ -302,7 +290,7 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={() => setOpenMenu(null)}
                   aria-current={active ? "page" : undefined}
-                  className={`group inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-medium uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
+                  className={`group inline-flex items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[12px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
                     active ? "bg-[#0c233a]/[0.06] text-[#121212]" : "text-[#121212]/78 hover:text-[#121212]"
                   }`}
                 >
@@ -326,7 +314,7 @@ export function SiteHeader() {
                 onClick={() => setOpenMenu((m) => (m === "pages" ? null : "pages"))}
                 aria-expanded={openMenu === "pages"}
                 aria-controls="swk-pages-panel"
-                className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-medium uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
+                className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[12px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
                   openMenu === "pages" ? "bg-[#0c233a]/[0.06] text-[#121212]" : "text-[#121212]/78 hover:text-[#121212]"
                 }`}
               >
