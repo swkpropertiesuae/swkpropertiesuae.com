@@ -198,23 +198,26 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[88px] sm:h-[96px] max-w-[1260px] items-center justify-between gap-4 px-4 sm:px-8">
-        {/* Left: SWK brand mark */}
+        {/* Left: SWK brand mark with the name set beneath it */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-3 rounded-2xl px-2 py-1 transition-all duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
+          className="group flex shrink-0 flex-col items-center gap-1 rounded-2xl px-2.5 py-1 transition-colors duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
           aria-label="SWK Properties Dubai Home"
         >
           <img
             src="/brand/swk-mark-960.webp?v=9"
             srcSet="/brand/swk-mark-960.webp?v=9 960w, /brand/swk-mark.webp?v=9 1896w"
-            sizes="160px"
+            sizes="120px"
             width={1896}
             height={796}
-            alt="SWK Properties"
+            alt=""
             fetchPriority="high"
             decoding="async"
-            className="h-12 sm:h-[60px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+            className="h-[48px] sm:h-[54px] w-auto shrink-0 object-contain drop-shadow-[0_1px_1.5px_rgba(18,18,18,0.28)] transition-transform duration-300 group-hover:scale-[1.03]"
           />
+          <span className="block whitespace-nowrap pl-[0.18em] sm:pl-[0.21em] text-[10px] sm:text-[11px] font-semibold uppercase leading-none tracking-[0.18em] sm:tracking-[0.21em] text-[#121212]">
+            SWK Properties
+          </span>
         </Link>
 
         {/* Center-Right: Avenlo "+ LINK" Architectural Navigation */}
