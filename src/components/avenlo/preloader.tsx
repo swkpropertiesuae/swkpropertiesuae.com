@@ -57,22 +57,15 @@ export function AvenloPreloader() {
             RERA ORN {SITE.reraOrn} · DUBAI
           </div>
 
-          <div className="flex items-center gap-3.5">
-            <img
-              src="/brand/swk-icon-192.webp?v=4"
-              width={52}
-              height={52}
-              alt=""
-              className="h-13 w-13 object-contain"
-            />
-            <img
-              src="/brand/swk-logo-dark.webp?v=4"
-              width={136}
-              height={62}
-              alt="SWK Properties"
-              className="h-11 w-auto object-contain"
-            />
-          </div>
+          <img
+            src="/brand/swk-logo-960.webp?v=5"
+            srcSet="/brand/swk-logo-960.webp?v=5 960w, /brand/swk-logo.webp?v=5 1848w"
+            sizes="(min-width: 640px) 360px, 280px"
+            width={1848}
+            height={450}
+            alt="SWK Properties"
+            className="h-[68px] sm:h-[88px] w-auto max-w-[88vw] object-contain"
+          />
 
           <div className="font-mono text-xs tracking-[0.2em] text-white/60 tabular-nums">
             {String(pct).padStart(3, "0")}%

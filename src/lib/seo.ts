@@ -237,7 +237,7 @@ export const organizationLd = {
   name: SITE.name,
   legalName: "SWK Properties LLC",
   url: SITE_URL,
-  logo: { "@type": "ImageObject", url: abs("/brand/swk-icon.png"), width: 1024, height: 1024 },
+  logo: { "@type": "ImageObject", url: abs("/brand/swk-mark-square.png"), width: 2048, height: 2048 },
   image: abs(OG_DEFAULT),
   description:
     "SWK Properties is a RERA-registered Dubai real estate brokerage advising on off-plan launches, secondary-market sales, leasing, commercial spaces, investment, mortgages and property management across the UAE.",

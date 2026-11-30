@@ -198,27 +198,22 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[88px] sm:h-[96px] max-w-[1260px] items-center justify-between gap-4 px-4 sm:px-8">
-        {/* Left: Highlighted Prominent Transparent SWK Crest Icon + Calligraphic Wordmark */}
+        {/* Left: SWK brand mark */}
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-3 rounded-2xl px-2 py-1 transition-all duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
           aria-label="SWK Properties Dubai Home"
         >
           <img
-            src="/brand/swk-icon-192.webp?v=4"
-            width={56}
-            height={56}
-            alt="SWK Properties Emblem"
-            fetchPriority="high"
-            className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 object-contain drop-shadow-[0_4px_14px_rgba(196,154,70,0.42)] transition-transform duration-300 group-hover:scale-[1.06]"
-          />
-          <img
-            src="/brand/swk-logo-light.webp?v=4"
-            width={150}
-            height={68}
+            src="/brand/swk-mark-960.webp?v=5"
+            srcSet="/brand/swk-mark-960.webp?v=5 960w, /brand/swk-mark.webp?v=5 1896w"
+            sizes="160px"
+            width={1896}
+            height={796}
             alt="SWK Properties"
             fetchPriority="high"
-            className="h-11 sm:h-[52px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(184,134,42,0.2)] transition-transform duration-300 group-hover:scale-[1.02] group-hover:brightness-105"
+            decoding="async"
+            className="h-12 sm:h-[60px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.04]"
           />
         </Link>
 

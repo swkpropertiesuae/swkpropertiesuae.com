@@ -22,8 +22,8 @@ npm run deploy             # deploy the Cloudflare Worker
 ## Project Structure
 
 ```text
-public/brand/              unified transparent SWK Crest Icon & Calligraphic Wordmark
-public/favicon*,           transparent favicons, Apple Touch Icon, PWA app icons, OG image
+public/brand/              SWK mark (swk-mark) and full lockup (swk-logo), transparent, lossless
+public/favicon*,           favicons from the SWK mark, Apple Touch Icon, PWA app icons, OG image
 public/fonts/              self-hosted Switzer typography (woff2)
 public/img/                high-resolution UAE real estate, developer, project & team photography
 src/app/                   App Router pages, API route (/api/enquiries), dynamic SEO/AEO/GEO endpoints
