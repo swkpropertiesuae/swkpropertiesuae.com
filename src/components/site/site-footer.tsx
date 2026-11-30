@@ -136,12 +136,15 @@ export function SiteFooter() {
         <div className="mb-14 flex flex-wrap items-center justify-between gap-6 border-b border-white/[0.08] pb-10">
           <Link href="/" className="group inline-flex items-center gap-4" aria-label="SWK Properties Home">
             <img
-              src="/brand/swk-logo-reversed.svg?v=8"
-              width={4331}
-              height={780}
+              src="/brand/swk-logo-960.webp?v=9"
+              srcSet="/brand/swk-logo-960.webp?v=9 960w, /brand/swk-logo.webp?v=9 1848w"
+              sizes="(min-width: 640px) 340px, 260px"
+              width={1848}
+              height={450}
               alt="SWK Properties — Own the Dubai Skyline"
               loading="lazy"
-              className="h-14 sm:h-[76px] w-auto max-w-full transition-opacity duration-300 group-hover:opacity-85"
+              decoding="async"
+              className="h-16 sm:h-[82px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </Link>
 
