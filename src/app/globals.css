@@ -104,7 +104,9 @@ html {
 body {
   background: transparent;
   color: var(--ink-primary);
-  font-family: var(--font-sans);
+  /* @theme inline does not emit --font-sans at runtime, so reference the
+     next/font variables (set on <body>) directly. */
+  font-family: var(--font-switzer), var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-feature-settings: "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
   line-height: 1.55;
   letter-spacing: -0.015em;
@@ -384,7 +386,7 @@ a[class*="rounded-full"]:active {
   letter-spacing: 0.18em;
   color: rgba(255, 255, 255, 0.82);
   font-weight: 500;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 .cc-scope .cc-meta {
   margin-top: auto;
