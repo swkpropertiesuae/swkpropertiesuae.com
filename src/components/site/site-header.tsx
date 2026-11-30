@@ -205,20 +205,15 @@ export function SiteHeader() {
           aria-label="SWK Properties Dubai Home"
         >
           <img
-            src="/brand/swk-mark.svg?v=8"
-            width={1880}
-            height={780}
+            src="/brand/swk-mark-960.webp?v=9"
+            srcSet="/brand/swk-mark-960.webp?v=9 960w, /brand/swk-mark.webp?v=9 1896w"
+            sizes="160px"
+            width={1896}
+            height={796}
             alt="SWK Properties"
             fetchPriority="high"
-            className="h-11 w-auto shrink-0 sm:hidden"
-          />
-          <img
-            src="/brand/swk-logo-compact.svg?v=8"
-            width={4733}
-            height={780}
-            alt="SWK Properties"
-            fetchPriority="high"
-            className="hidden sm:block h-11 lg:h-12 w-auto shrink-0 transition-opacity duration-300 group-hover:opacity-80"
+            decoding="async"
+            className="h-12 sm:h-[60px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.04]"
           />
         </Link>
 
