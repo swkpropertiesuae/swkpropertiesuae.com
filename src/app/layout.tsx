@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Noto_Serif, Montserrat } from "next/font/google";
 import "./globals.css";
 import { PrefsProvider } from "@/lib/prefs";
 import { SiteHeader } from "@/components/site/site-header";
@@ -40,6 +40,20 @@ const inter = Inter({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const brandSerif = Noto_Serif({
+  variable: "--font-brand-serif",
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+});
+
+const brandSans = Montserrat({
+  variable: "--font-brand-sans",
+  subsets: ["latin"],
+  weight: ["600"],
   display: "swap",
 });
 
@@ -97,16 +111,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=9", sizes: "16x16 24x24 32x32 48x48 64x64 128x128 256x256" },
-      { url: "/favicon-16.png?v=9", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32.png?v=9", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-48.png?v=9", sizes: "48x48", type: "image/png" },
-      { url: "/favicon-96.png?v=9", sizes: "96x96", type: "image/png" },
-      { url: "/favicon-192.png?v=9", sizes: "192x192", type: "image/png" },
-      { url: "/favicon-512.png?v=9", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.svg?v=10", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=10", sizes: "16x16 32x32 48x48 64x64" },
+      { url: "/favicon-16x16.png?v=10", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=10", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png?v=10", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png?v=10", sizes: "96x96", type: "image/png" },
+      { url: "/android-chrome-192x192.png?v=10", sizes: "192x192", type: "image/png" },
+      { url: "/android-chrome-512x512.png?v=10", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=9", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/favicon.ico?v=9"],
+    apple: [{ url: "/apple-touch-icon.png?v=10", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico?v=10"],
   },
   openGraph: {
     type: "website",
@@ -146,7 +161,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="ICBM" content="25.213925, 55.277978" />
       </head>
       <body
-        className={`${switzer.variable} ${inter.variable} ${geistMono.variable} min-h-screen overflow-x-clip bg-transparent text-[#121212] antialiased selection:bg-[#121212] selection:text-[#51fec0]`}
+        className={`${switzer.variable} ${inter.variable} ${geistMono.variable} ${brandSerif.variable} ${brandSans.variable} min-h-screen overflow-x-clip bg-transparent text-[#121212] antialiased selection:bg-[#121212] selection:text-[#51fec0]`}
       >
         <Script
           id="swk-consent-default"

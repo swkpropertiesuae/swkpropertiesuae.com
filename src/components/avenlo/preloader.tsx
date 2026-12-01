@@ -58,7 +58,7 @@ export function AvenloPreloader() {
             RERA ORN {SITE.reraOrn} · DUBAI
           </div>
 
-          <BrandLockup tone="dark" priority className="text-[13px] sm:text-[18px]" />
+          <BrandLockup tone="dark" priority className="text-[16px] sm:text-[22px]" />
 
           <div className="font-mono text-xs tracking-[0.2em] text-white/60 tabular-nums">
             {String(pct).padStart(3, "0")}%

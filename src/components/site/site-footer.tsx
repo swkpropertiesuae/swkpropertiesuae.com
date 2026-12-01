@@ -138,9 +138,9 @@ export function SiteFooter() {
           <Link
             href="/"
             className="group inline-flex items-center rounded-xl transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            aria-label="SWK Properties — Own the Dubai Skyline. Home"
+            aria-label="SWK Properties — Home"
           >
-            <BrandLockup tone="dark" className="text-[14px] sm:text-[19px]" />
+            <BrandLockup tone="dark" className="text-[15px] sm:text-[20px]" />
           </Link>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1e1e1e] px-4 py-2 text-xs text-white/85">

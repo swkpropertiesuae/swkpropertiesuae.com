@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 320" width="2320" height="640">
+  <title>SWK Properties Horizontal Logo</title>
+  <g id="swk-icon-primary" fill="#101823">
+    <polygon points="140.0,37.0 142.2,65.0 144.2,73.0 144.2,97.0 146.5,103.0 146.5,197.0 133.5,197.0 133.5,103.0 135.8,97.0 135.8,73.0 137.8,65.0"/>
+    <polygon points="110.0,93.0 123.0,93.0 123.0,151.0 110.0,151.0"/>
+    <polygon points="68.0,123.0 98.0,123.0 98.0,136.0 81.0,136.0 81.0,162.0 123.0,162.0 123.0,208.0 110.0,208.0 110.0,175.0 68.0,175.0"/>
+    <polygon points="68.0,185.0 81.0,185.0 81.0,199.0 68.0,199.0"/>
+    <polygon points="62.0,209.0 80.0,209.0 140.0,266.0 200.0,209.0 218.0,209.0 140.0,283.0"/>
+  </g>
+  <g id="swk-icon-accent" fill="#295673">
+    <polygon points="157.0,93.0 170.0,93.0 170.0,208.0 157.0,208.0"/>
+    <polygon points="198.0,123.0 212.0,123.0 212.0,136.0 180.0,168.0 170.0,168.0 170.0,157.0 198.0,129.0"/>
+    <polygon points="175.0,165.0 185.0,165.0 212.0,187.0 212.0,199.0 198.0,199.0 170.0,176.0"/>
+    <polygon points="140.0,209.0 179.0,246.0 164.0,246.0 140.0,223.0 116.0,246.0 101.0,246.0"/>
+    <polygon points="140.0,237.0 148.5,246.0 140.0,255.0 131.5,246.0"/>
+  </g>
+  <text x="290" y="216" font-family="'Noto Serif', Georgia, 'Times New Roman', serif" font-size="118" font-weight="600" letter-spacing="6" fill="#101823">SWK</text>
+  <rect x="612" y="114" width="3" height="122" fill="#101823" opacity="0.88"/>
+  <text x="648" y="191" font-family="'Lato', 'Montserrat', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="12" fill="#101823">PROPERTIES</text>
+</svg>
