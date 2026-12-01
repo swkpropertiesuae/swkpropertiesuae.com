@@ -104,11 +104,11 @@ export function AnimatedTestimonials({
         <div className="rounded-2xl border border-white/85 bg-white/78 px-5 py-4 sm:px-7 sm:py-5 shadow-[0_10px_30px_rgba(12,56,96,0.06)] backdrop-blur-xl">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1b6aa7]/20 bg-[#eef7fc] text-[#1b6aa7]">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1c75ab]/20 bg-[#eef7fc] text-[#1c75ab]">
                 <Globe2 className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1b6aa7]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c75ab]">
                   {badgeText}
                 </p>
                 <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
@@ -122,7 +122,7 @@ export function AnimatedTestimonials({
               onClick={() => setIsOpen((prev) => !prev)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0c233a]/15 bg-[#0c233a] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#1b6aa7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b6aa7]"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0c233a]/15 bg-[#0c233a] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#1c75ab] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c75ab]"
             >
               <span>{isOpen ? "Hide Client Stories" : `View Client Stories (${testimonials.length})`}</span>
               <ChevronDown
@@ -148,7 +148,7 @@ export function AnimatedTestimonials({
                     {/* Left Column: Editorial Context + Controls */}
                     <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
                       <div>
-                        <h2 className="text-[26px] sm:text-[34px] font-medium leading-[1.1] tracking-[-0.035em] text-[#121212]">
+                        <h2 className="text-[26px] sm:text-[34px] font-medium leading-[1.1] tracking-[-0.035em] text-[#0e1925]">
                           {title}
                         </h2>
                         <p className="mt-3 text-sm leading-[1.6] text-[#475569]">
@@ -161,7 +161,7 @@ export function AnimatedTestimonials({
                           type="button"
                           onClick={handlePrev}
                           aria-label="Previous client perspective"
-                          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-[#121212] transition-all hover:border-[#121212] hover:bg-[#121212] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212]"
+                          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-[#0e1925] transition-all hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e1925]"
                         >
                           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -169,7 +169,7 @@ export function AnimatedTestimonials({
                           type="button"
                           onClick={handleNext}
                           aria-label="Next client perspective"
-                          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-[#121212] transition-all hover:border-[#121212] hover:bg-[#121212] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212]"
+                          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-[#0e1925] transition-all hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e1925]"
                         >
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -185,12 +185,12 @@ export function AnimatedTestimonials({
                               }}
                               aria-label={`View client perspective ${index + 1} from ${t.region}`}
                               aria-pressed={activeIndex === index}
-                              className="inline-flex h-9 items-center justify-center px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#121212] rounded-full"
+                              className="inline-flex h-9 items-center justify-center px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e1925] rounded-full"
                             >
                               <span
                                 className={`block h-2.5 rounded-full transition-all duration-300 ${
                                   activeIndex === index
-                                    ? "w-8 bg-[#121212]"
+                                    ? "w-8 bg-[#0e1925]"
                                     : "w-2.5 bg-[#0c233a]/25 hover:bg-[#0c233a]/60"
                                 }`}
                               />
@@ -251,7 +251,7 @@ export function AnimatedTestimonials({
                                 {Array.from({ length: clampedRating }).map((_, i) => (
                                   <Star
                                     key={i}
-                                    className="h-4 w-4 fill-[#0e9f6e] text-[#0e9f6e]"
+                                    className="h-4 w-4 fill-[#2a92ce] text-[#2a92ce]"
                                     aria-hidden="true"
                                   />
                                 ))}
@@ -264,10 +264,10 @@ export function AnimatedTestimonials({
 
                             <div className="relative">
                               <Quote
-                                className="absolute -top-2 -left-1 h-7 w-7 text-[#1b6aa7]/15 rotate-180"
+                                className="absolute -top-2 -left-1 h-7 w-7 text-[#1c75ab]/15 rotate-180"
                                 aria-hidden="true"
                               />
-                              <p className="relative z-10 text-[16px] sm:text-[19px] font-medium leading-[1.52] tracking-[-0.015em] text-[#121212]">
+                              <p className="relative z-10 text-[16px] sm:text-[19px] font-medium leading-[1.52] tracking-[-0.015em] text-[#0e1925]">
                                 &ldquo;{current.content}&rdquo;
                               </p>
                             </div>
@@ -286,7 +286,7 @@ export function AnimatedTestimonials({
                                   <AvatarFallback>{current.region.slice(0, 2).toUpperCase()}</AvatarFallback>
                                 </Avatar>
                                 <div className="min-w-0">
-                                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#1b6aa7]">
+                                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#1c75ab]">
                                     {current.region}
                                   </p>
                                   <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
@@ -308,7 +308,7 @@ export function AnimatedTestimonials({
                                     aria-label={`Select perspective ${idx + 1} (${t.region})`}
                                     className={`relative h-9 w-9 overflow-hidden rounded-full border-2 transition-all cursor-pointer ${
                                       idx === activeIndex
-                                        ? "border-[#0e9f6e] scale-105 opacity-100"
+                                        ? "border-[#2a92ce] scale-105 opacity-100"
                                         : "border-white opacity-60 hover:opacity-100"
                                     }`}
                                   >

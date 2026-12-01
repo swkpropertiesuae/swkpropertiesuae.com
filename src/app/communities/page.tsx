@@ -54,9 +54,9 @@ export default function CommunitiesPage() {
             <Link
               key={comm.slug}
               href={`/communities/${comm.slug}`}
-              className="group overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all duration-300 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(18,18,18,0.08)]"
+              className="group overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all duration-300 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
             >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#f5f5f5]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#eef4f9]">
                 <img
                   src={comm.image}
                   alt={comm.name}
@@ -66,17 +66,17 @@ export default function CommunitiesPage() {
               </div>
               <div className="p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+                  <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
                     {comm.name}
                   </h2>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#8b8b8b] group-hover:text-[#121212]" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#7a8797] group-hover:text-[#0e1925]" />
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#525252]">{comm.blurb}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#4a5768]">{comm.blurb}</p>
                 <div className="mt-5 flex flex-wrap gap-1.5 border-t border-black/[0.06] pt-4">
                   {comm.bestFor.slice(0, 2).map((b) => (
                     <span
                       key={b}
-                      className="rounded-full bg-[#f5f5f5] px-3 py-1 text-[11px] font-medium text-[#525252]"
+                      className="rounded-full bg-[#eef4f9] px-3 py-1 text-[11px] font-medium text-[#4a5768]"
                     >
                       {b}
                     </span>
@@ -98,7 +98,7 @@ export default function CommunitiesPage() {
                 muted="to the right corridor"
                 size="md"
               />
-              <p className="text-sm leading-relaxed text-[#525252]">
+              <p className="text-sm leading-relaxed text-[#4a5768]">
                 Share commute destinations, school preferences, or target rental yield and our team will map two to three buildings worth viewing.
               </p>
             </div>

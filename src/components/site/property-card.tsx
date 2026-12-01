@@ -42,12 +42,12 @@ export function PropertyCard({
 
   const dotColor =
     listing.purpose === "off-plan"
-      ? "bg-[#51fec0]"
+      ? "bg-[#60c6f4]"
       : listing.status === "sold" || listing.status === "rented"
       ? "bg-[#dc2626]"
       : listing.status === "reserved"
-      ? "bg-[#a5ce3a]"
-      : "bg-[#62c584]";
+      ? "bg-[#60c6f4]"
+      : "bg-[#2a92ce]";
 
   const statusText =
     listing.purpose === "off-plan"
@@ -88,7 +88,7 @@ export function PropertyCard({
               {statusText}
             </span>
             {listing.isRender ? (
-              <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium text-[#121212] backdrop-blur-md">
+              <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium text-[#0e1925] backdrop-blur-md">
                 Developer Render
               </span>
             ) : null}
@@ -103,8 +103,8 @@ export function PropertyCard({
               aria-label={isSaved ? "Remove from shortlist" : "Save to shortlist"}
               className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full backdrop-blur-md transition-colors ${
                 isSaved
-                  ? "bg-[#121212] text-[#51fec0]"
-                  : "bg-white/90 text-[#121212] hover:bg-[#121212] hover:text-white"
+                  ? "bg-[#0e1925] text-[#60c6f4]"
+                  : "bg-white/90 text-[#0e1925] hover:bg-[#0e1925] hover:text-white"
               }`}
             >
               <Heart className="h-3.5 w-3.5" fill={isSaved ? "currentColor" : "none"} />
@@ -116,8 +116,8 @@ export function PropertyCard({
               aria-label={isCompared ? "Remove from comparison" : "Compare property"}
               className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full backdrop-blur-md transition-colors ${
                 isCompared
-                  ? "bg-[#121212] text-[#51fec0]"
-                  : "bg-white/90 text-[#121212] hover:bg-[#121212] hover:text-white"
+                  ? "bg-[#0e1925] text-[#60c6f4]"
+                  : "bg-white/90 text-[#0e1925] hover:bg-[#0e1925] hover:text-white"
               }`}
             >
               <Scale className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function PropertyCard({
           <Link
             href={`/properties/${listing.slug}`}
             aria-label={`Open ${listing.title}`}
-            className="absolute bottom-3.5 right-3.5 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-white text-[#121212] opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 hover:bg-[#51fec0]"
+            className="absolute bottom-3.5 right-3.5 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-white text-[#0e1925] opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 hover:bg-[#60c6f4]"
           >
             <ArrowUpRight className="h-4 w-4" />
           </Link>
@@ -137,7 +137,7 @@ export function PropertyCard({
         {/* 21st.dev Card Body: Title + Price Pill + Structured Icon Spec Strip */}
         <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
           <div>
-            <div className="flex items-center justify-between gap-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1b6aa7]">
+            <div className="flex items-center justify-between gap-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1c75ab]">
               <span className="truncate">{listing.community}</span>
               <span className="shrink-0 font-mono text-[10px] text-[#64748b]">{listing.reference}</span>
             </div>
@@ -146,7 +146,7 @@ export function PropertyCard({
               <div className="min-w-0">
                 <Link
                   href={`/properties/${listing.slug}`}
-                  className="block text-[19px] sm:text-[21px] font-medium leading-[1.2] tracking-[-0.025em] text-[#121212] transition-colors group-hover:text-[#0e9f6e]"
+                  className="block text-[19px] sm:text-[21px] font-medium leading-[1.2] tracking-[-0.025em] text-[#0e1925] transition-colors group-hover:text-[#2a92ce]"
                 >
                   {listing.title}
                 </Link>
@@ -156,12 +156,12 @@ export function PropertyCard({
               </div>
 
               {/* 21st.dev Signature Price Pill (wraps cleanly across all currency conversions) */}
-              <div className="inline-flex w-fit max-w-full flex-wrap items-baseline gap-1.5 rounded-2xl border border-[#0e9f6e]/20 bg-[#0e9f6e]/10 px-3 py-1.5">
-                <span className="text-sm font-semibold tracking-[-0.02em] text-[#0b7a55] tabular-nums">
+              <div className="inline-flex w-fit max-w-full flex-wrap items-baseline gap-1.5 rounded-2xl border border-[#2a92ce]/20 bg-[#2a92ce]/10 px-3 py-1.5">
+                <span className="text-sm font-semibold tracking-[-0.02em] text-[#1c75ab] tabular-nums">
                   {formatPrice(listing.priceAed, { compact: true })}
                 </span>
                 {listing.purpose === "rent" ? (
-                  <span className="text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#0b7a55]/75">
+                  <span className="text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#1c75ab]/75">
                     / {listing.rentalPeriod === "monthly" ? "mo" : "yr"}
                   </span>
                 ) : null}
@@ -171,20 +171,20 @@ export function PropertyCard({
             {/* 21st.dev 3-Column Icon Spec Divider Row */}
             <div className="mt-5 grid grid-cols-3 divide-x divide-black/[0.08] rounded-xl border border-black/[0.06] bg-white/70 py-3">
               <div className="flex flex-col items-center gap-1 px-2 text-center">
-                <BedDouble className="h-4 w-4 text-[#1b6aa7]" aria-hidden="true" />
-                <span className="text-[11.5px] font-medium text-[#121212] tabular-nums">
+                <BedDouble className="h-4 w-4 text-[#1c75ab]" aria-hidden="true" />
+                <span className="text-[11.5px] font-medium text-[#0e1925] tabular-nums">
                   {bedroomLabel}
                 </span>
               </div>
               <div className="flex flex-col items-center gap-1 px-2 text-center">
-                <Bath className="h-4 w-4 text-[#1b6aa7]" aria-hidden="true" />
-                <span className="text-[11.5px] font-medium text-[#121212] tabular-nums">
+                <Bath className="h-4 w-4 text-[#1c75ab]" aria-hidden="true" />
+                <span className="text-[11.5px] font-medium text-[#0e1925] tabular-nums">
                   {listing.bathrooms} {listing.bathrooms === 1 ? "Bath" : "Baths"}
                 </span>
               </div>
               <div className="flex flex-col items-center gap-1 px-2 text-center">
-                <Expand className="h-4 w-4 text-[#1b6aa7]" aria-hidden="true" />
-                <span className="text-[11.5px] font-medium text-[#121212] tabular-nums truncate max-w-full">
+                <Expand className="h-4 w-4 text-[#1c75ab]" aria-hidden="true" />
+                <span className="text-[11.5px] font-medium text-[#0e1925] tabular-nums truncate max-w-full">
                   {formatArea(listing.areaSqFt)}
                 </span>
               </div>
@@ -197,7 +197,7 @@ export function PropertyCard({
                   ? permitLabel(listing)
                   : "Permit details on request"}
               </span>
-              <span className="font-medium text-[#121212]">
+              <span className="font-medium text-[#0e1925]">
                 {listing.paymentPlan ? listing.paymentPlan.split(" (")[0] : listing.handover}
               </span>
             </div>
@@ -207,7 +207,7 @@ export function PropertyCard({
           <div className="mt-5 flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
             <Link
               href={`/properties/${listing.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#121212] hover:text-[#0e9f6e] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#0e1925] hover:text-[#2a92ce] transition-colors"
             >
               <span>View Residence</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -222,9 +222,9 @@ export function PropertyCard({
                   propertyRef: listing.reference,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/90 px-3.5 py-1.5 text-[11px] font-medium text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/90 px-3.5 py-1.5 text-[11px] font-medium text-[#0e1925] transition-colors hover:bg-[#0e1925] hover:text-white"
             >
-              <WhatsAppIcon className="h-3.5 w-3.5 text-[#0e9f6e]" />
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#2a92ce]" />
               <span>WhatsApp</span>
             </a>
           </div>

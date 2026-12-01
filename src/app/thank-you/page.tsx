@@ -45,7 +45,7 @@ export default async function ThankYouPage({
   return (
     <section className="flex min-h-[75vh] items-center justify-center bg-white/20 backdrop-blur-[2px] bg-arch-grid-fade px-4 py-20 sm:px-8">
       <div className="w-full max-w-2xl rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_24px_60px_rgba(12,56,96,0.1)] p-8 sm:p-12 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#121212] text-[#51fec0]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0e1925] text-[#60c6f4]">
           <Check className="h-6 w-6" aria-hidden="true" />
         </div>
 
@@ -53,32 +53,32 @@ export default async function ThankYouPage({
           <SectionEyebrow align="center">REFERENCE · {referenceId}</SectionEyebrow>
         </div>
 
-        <h1 className="mt-5 text-[36px] sm:text-[48px] font-medium leading-[1.05] tracking-[-0.04em] text-[#121212]">
+        <h1 className="mt-5 text-[36px] sm:text-[48px] font-medium leading-[1.05] tracking-[-0.04em] text-[#0e1925]">
           Your request is with our{" "}
           <span className="italic font-light">Dubai desk</span>
         </h1>
 
-        <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-[#525252]">
-          Routed to <strong className="font-medium text-[#121212]">{assignedAgent}</strong> (backup coverage: {backupAgent}) at 25th Floor, Al Saqr Building, Sheikh Zayed Road.
+        <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-[#4a5768]">
+          Routed to <strong className="font-medium text-[#0e1925]">{assignedAgent}</strong> (backup coverage: {backupAgent}) at 25th Floor, Al Saqr Building, Sheikh Zayed Road.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 rounded-2xl bg-[#f7f7f7] p-5 text-left text-xs text-[#525252]">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 rounded-2xl bg-[#f4f8fb] p-5 text-left text-xs text-[#4a5768]">
           <div>
-            <p className="font-medium text-[#121212]">Response Window</p>
+            <p className="font-medium text-[#0e1925]">Response Window</p>
             <p className="mt-1 leading-relaxed">
               Within 2 hours during Dubai business hours ({SITE.hours.full}), or first thing the next business morning.
             </p>
           </div>
           <div>
-            <p className="font-medium text-[#121212]">Direct Desk</p>
+            <p className="font-medium text-[#0e1925]">Direct Desk</p>
             <p className="mt-1 leading-relaxed">
               Sales (off-plan, secondary, handover, mortgages):{" "}
-              <a href={`tel:${SITE.salesPhoneRaw}`} className="font-medium text-[#121212] underline">
+              <a href={`tel:${SITE.salesPhoneRaw}`} className="font-medium text-[#0e1925] underline">
                 {SITE.salesPhone}
               </a>
               <br />
               Leasing &amp; general:{" "}
-              <a href={`tel:${SITE.phoneTel}`} className="font-medium text-[#121212] underline">
+              <a href={`tel:${SITE.phoneTel}`} className="font-medium text-[#0e1925] underline">
                 {SITE.phone}
               </a>
               <br />

@@ -22,9 +22,8 @@ npm run deploy             # deploy the Cloudflare Worker
 ## Project Structure
 
 ```text
-public/brand/              SWK mark (swk-mark) and full lockup (swk-logo), transparent, lossless
-public/favicon*,           favicons from the SWK mark, Apple Touch Icon, PWA app icons, OG image
-public/fonts/              self-hosted Switzer typography (woff2)
+public/brand/              official SWK brand kit: horizontal & stacked lockups, light/dark emblems, mono vector icons
+public/favicon*,           brand-kit favicons, Apple Touch Icon, PWA app icons, OG image
 public/img/                high-resolution UAE real estate, developer, project & team photography
 src/app/                   App Router pages, API route (/api/enquiries), dynamic SEO/AEO/GEO endpoints
                            (sitemap.ts, robots.ts, manifest.ts, llms.txt/, llms-full.txt/)
@@ -38,6 +37,8 @@ src/lib/                   data loaders, SEO/AEO/GEO helpers, llms.txt builder, 
 worker/index.js            Cloudflare Worker entry: canonical www redirect, legacy redirects, R2 media & Next.js
 scripts/seo-audit.mjs      automated link, canonical & metadata crawler
 ```
+
+Brand palette (from the SWK brand kit): Deep Navy `#0E1925`, Midnight Slate `#162436`, Cerulean Blue `#2A92CE`, Sky Blue `#60C6F4`, Ice `#D8F1FD`, White. Tokens live in `src/app/globals.css`; UI typeface is Inter.
 
 All brokerage facts (phones, Sheikh Zayed Road 25th Floor address, ORN `51517`, licence, social profiles) live in one source of truth: `src/lib/swk.ts` (`SITE`).
 

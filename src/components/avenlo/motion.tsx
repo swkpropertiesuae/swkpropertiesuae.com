@@ -20,7 +20,7 @@ export function SectionEyebrow({
     <div
       className={cn(
         "inline-flex items-center gap-2.5 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.22em]",
-        tone === "dark" ? "text-white/80" : "text-[#121212]/80",
+        tone === "dark" ? "text-white/80" : "text-[#0e1925]/80",
         align === "center" && "justify-center",
         className
       )}
@@ -29,7 +29,7 @@ export function SectionEyebrow({
         aria-hidden="true"
         className={cn(
           "inline-block h-[5px] w-[5px] shrink-0",
-          tone === "dark" ? "bg-white" : "bg-[#121212]"
+          tone === "dark" ? "bg-white" : "bg-[#0e1925]"
         )}
       />
       <span>{children}</span>
@@ -67,7 +67,7 @@ export function SplitHeading({
         "font-medium",
         sizeClass,
         align === "center" && "text-center",
-        tone === "dark" ? "text-white" : "text-[#121212]",
+        tone === "dark" ? "text-white" : "text-[#0e1925]",
         className
       )}
     >
@@ -125,12 +125,12 @@ function ScrollWord({
   return (
     <>
       <span className="relative mr-[0.26em] inline-block">
-        <span className="text-[#8b8b8b]/45" aria-hidden="true">
+        <span className="text-[#7a8797]/45" aria-hidden="true">
           {word}
         </span>
         <motion.span
           style={reduced ? { opacity: 1 } : { opacity }}
-          className="absolute inset-0 text-[#121212]"
+          className="absolute inset-0 text-[#0e1925]"
         >
           {word}
         </motion.span>
@@ -193,18 +193,18 @@ export function LiveStatusDot({
 }) {
   const dotColor =
     tone === "launch"
-      ? "bg-[#51fec0]"
+      ? "bg-[#60c6f4]"
       : tone === "sale"
-      ? "bg-[#62c584]"
+      ? "bg-[#2a92ce]"
       : tone === "offer"
-      ? "bg-[#a5ce3a]"
+      ? "bg-[#60c6f4]"
       : "bg-[#dc2626]";
 
   return (
     <span
       className={cn(
         "inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em]",
-        surface === "dark" ? "text-white/90" : "text-[#121212]/80",
+        surface === "dark" ? "text-white/90" : "text-[#0e1925]/80",
         className
       )}
     >
@@ -234,7 +234,7 @@ export function CtaBanner({
   image?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#121212]">
+    <section className="relative overflow-hidden bg-[#0e1925]">
       <div className="relative mx-auto flex min-h-[500px] md:min-h-[580px] w-full items-center justify-center px-4 py-24 sm:px-8">
         <img
           src={image}
@@ -244,7 +244,7 @@ export function CtaBanner({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#121212]/60 via-[#121212]/55 to-[#121212]"
+          className="absolute inset-0 bg-gradient-to-b from-[#0e1925]/60 via-[#0e1925]/55 to-[#0e1925]"
         />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">

@@ -202,7 +202,7 @@ export function SiteHeader() {
         {/* Left: SWK Properties vector brand lockup */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center rounded-2xl px-2 py-1.5 transition-colors duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
+          className="group flex shrink-0 items-center rounded-2xl px-2 py-1.5 transition-colors duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e1925]"
           aria-label="SWK Properties — Home"
         >
           <BrandLockup priority className="text-[13px] sm:text-[15.5px] lg:text-[14px] xl:text-[16px]" />
@@ -220,18 +220,18 @@ export function SiteHeader() {
                 aria-controls="swk-properties-panel"
                 className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[12px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
                   openMenu === "properties" || propertiesActive
-                    ? "bg-[#0c233a]/[0.06] text-[#121212]"
-                    : "text-[#121212]/78 hover:text-[#121212]"
+                    ? "bg-[#0c233a]/[0.06] text-[#0e1925]"
+                    : "text-[#0e1925]/78 hover:text-[#0e1925]"
                 }`}
               >
                 <span
                   aria-hidden="true"
                   className={`text-[13px] font-light transition-transform duration-200 ${
                     openMenu === "properties"
-                      ? "rotate-45 text-[#0e9f6e]"
+                      ? "rotate-45 text-[#2a92ce]"
                       : propertiesActive
-                        ? "text-[#0e9f6e]"
-                        : "text-[#8b8b8b] group-hover:rotate-90"
+                        ? "text-[#2a92ce]"
+                        : "text-[#7a8797] group-hover:rotate-90"
                   }`}
                 >
                   +
@@ -242,16 +242,16 @@ export function SiteHeader() {
               {openMenu === "properties" ? (
                 <div
                   id="swk-properties-panel"
-                  className="absolute left-0 top-[calc(100%+22px)] z-50 w-[640px] max-w-[calc(100vw-2rem)] rounded-2xl border border-black/[0.08] bg-white p-6 shadow-[0_24px_60px_rgba(18,18,18,0.14)]"
+                  className="absolute left-0 top-[calc(100%+22px)] z-50 w-[640px] max-w-[calc(100vw-2rem)] rounded-2xl border border-black/[0.08] bg-white p-6 shadow-[0_24px_60px_rgba(14,25,37,0.14)]"
                 >
                   <div className="mb-4 flex items-center justify-between border-b border-black/[0.06] pb-3">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">
+                    <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
                       UAE PROPERTY PORTFOLIO
                     </span>
                     <Link
                       href="/list-your-property"
                       onClick={() => setOpenMenu(null)}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0e9f6e] hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#2a92ce] hover:underline"
                     >
                       <span>List Your Property</span>
                       <ArrowUpRight className="h-3 w-3" />
@@ -263,15 +263,15 @@ export function SiteHeader() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenMenu(null)}
-                        className="group rounded-xl border border-transparent bg-[#f8f8f8] p-4 transition-all hover:border-black/15 hover:bg-white hover:shadow-sm"
+                        className="group rounded-xl border border-transparent bg-[#f4f8fb] p-4 transition-all hover:border-black/15 hover:bg-white hover:shadow-sm"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-medium tracking-[-0.015em] text-[#121212] group-hover:text-[#0e9f6e]">
+                          <span className="text-sm font-medium tracking-[-0.015em] text-[#0e1925] group-hover:text-[#2a92ce]">
                             {item.label}
                           </span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#8b8b8b] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#121212]" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[#7a8797] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0e1925]" />
                         </div>
-                        <p className="mt-1.5 text-[11.5px] leading-snug text-[#666666]">
+                        <p className="mt-1.5 text-[11.5px] leading-snug text-[#5d6a7a]">
                           {item.desc}
                         </p>
                       </Link>
@@ -291,13 +291,13 @@ export function SiteHeader() {
                   onClick={() => setOpenMenu(null)}
                   aria-current={active ? "page" : undefined}
                   className={`group inline-flex items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[12px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
-                    active ? "bg-[#0c233a]/[0.06] text-[#121212]" : "text-[#121212]/78 hover:text-[#121212]"
+                    active ? "bg-[#0c233a]/[0.06] text-[#0e1925]" : "text-[#0e1925]/78 hover:text-[#0e1925]"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`text-[13px] font-light transition-transform duration-200 group-hover:rotate-90 ${
-                      active ? "text-[#0e9f6e]" : "text-[#8b8b8b]"
+                      active ? "text-[#2a92ce]" : "text-[#7a8797]"
                     }`}
                   >
                     +
@@ -315,13 +315,13 @@ export function SiteHeader() {
                 aria-expanded={openMenu === "pages"}
                 aria-controls="swk-pages-panel"
                 className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[12px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0c233a]/[0.07] ${
-                  openMenu === "pages" ? "bg-[#0c233a]/[0.06] text-[#121212]" : "text-[#121212]/78 hover:text-[#121212]"
+                  openMenu === "pages" ? "bg-[#0c233a]/[0.06] text-[#0e1925]" : "text-[#0e1925]/78 hover:text-[#0e1925]"
                 }`}
               >
                 <span
                   aria-hidden="true"
                   className={`text-[13px] font-light transition-transform duration-200 ${
-                    openMenu === "pages" ? "rotate-45 text-[#121212]" : "text-[#8b8b8b]"
+                    openMenu === "pages" ? "rotate-45 text-[#0e1925]" : "text-[#7a8797]"
                   }`}
                 >
                   +
@@ -332,12 +332,12 @@ export function SiteHeader() {
               {openMenu === "pages" ? (
                 <div
                   id="swk-pages-panel"
-                  className="absolute right-0 top-[calc(100%+22px)] z-50 w-[680px] max-w-[calc(100vw-2rem)] rounded-2xl border border-black/[0.08] bg-white p-8 shadow-[0_24px_60px_rgba(18,18,18,0.14)]"
+                  className="absolute right-0 top-[calc(100%+22px)] z-50 w-[680px] max-w-[calc(100vw-2rem)] rounded-2xl border border-black/[0.08] bg-white p-8 shadow-[0_24px_60px_rgba(14,25,37,0.14)]"
                 >
                   <div className="grid grid-cols-3 gap-x-10 gap-y-5">
                     {PAGES_COLUMNS.map((col) => (
                       <div key={col.heading}>
-                        <p className="mb-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">
+                        <p className="mb-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
                           {col.heading}
                         </p>
                         <ul className="space-y-2.5">
@@ -348,8 +348,8 @@ export function SiteHeader() {
                                 onClick={() => setOpenMenu(null)}
                                 className={`block text-[14px] tracking-[-0.015em] transition-colors ${
                                   isActive(lnk.href)
-                                    ? "font-medium text-[#121212]"
-                                    : "text-[#4a4a4a] hover:text-[#121212]"
+                                    ? "font-medium text-[#0e1925]"
+                                    : "text-[#44515f] hover:text-[#0e1925]"
                                 }`}
                               >
                                 {lnk.label}
@@ -371,7 +371,7 @@ export function SiteHeader() {
                         id="header-currency"
                         value={currency}
                         onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                        className="rounded-lg border border-black/10 bg-[#f7f7f7] px-2.5 py-1.5 text-xs font-medium text-[#121212] focus:border-[#121212] focus:outline-none"
+                        className="rounded-lg border border-black/10 bg-[#f4f8fb] px-2.5 py-1.5 text-xs font-medium text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
                       >
                         {(Object.keys(CURRENCY_RATES) as CurrencyCode[]).map((code) => (
                           <option key={code} value={code}>
@@ -383,7 +383,7 @@ export function SiteHeader() {
                       <button
                         type="button"
                         onClick={() => setAreaUnit(areaUnit === "sqft" ? "sqm" : "sqft")}
-                        className="cursor-pointer rounded-lg border border-black/10 bg-[#f7f7f7] px-2.5 py-1.5 text-xs font-medium text-[#121212] hover:bg-[#ececec]"
+                        className="cursor-pointer rounded-lg border border-black/10 bg-[#f4f8fb] px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
                       >
                         {areaUnit === "sqft" ? "sq ft" : "sq m"}
                       </button>
@@ -394,14 +394,14 @@ export function SiteHeader() {
                           setOpenMenu(null);
                           setDrawerOpen(true);
                         }}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-black/10 bg-[#f7f7f7] px-2.5 py-1.5 text-xs font-medium text-[#121212] hover:bg-[#ececec]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-black/10 bg-[#f4f8fb] px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
                       >
                         <Heart className="h-3.5 w-3.5" />
                         <span>Shortlist ({shortlistCount})</span>
                       </button>
                     </div>
 
-                    <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8b8b8b]">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]">
                       RERA ORN {SITE.reraOrn}
                     </span>
                   </div>
@@ -410,7 +410,7 @@ export function SiteHeader() {
             </div>
           </nav>
 
-          <LanguageSwitch pathname={pathname} className="text-sm font-medium text-[#121212] hover:text-[#0e9f6e]" />
+          <LanguageSwitch pathname={pathname} className="text-sm font-medium text-[#0e1925] hover:text-[#2a92ce]" />
 
           {/* Right Corner-Bracketed Primary CTA */}
           <BracketLink href="/contact" variant="light" size="sm">
@@ -420,7 +420,7 @@ export function SiteHeader() {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-2.5 lg:hidden">
-          <LanguageSwitch pathname={pathname} className="text-sm font-medium text-[#121212]" />
+          <LanguageSwitch pathname={pathname} className="text-sm font-medium text-[#0e1925]" />
           <BracketLink href="/contact" variant="light" size="sm" className="hidden sm:inline-flex">
             Book a Call
           </BracketLink>
@@ -429,7 +429,7 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-[#f7f7f7] text-[#121212]"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-[#f4f8fb] text-[#0e1925]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -439,7 +439,7 @@ export function SiteHeader() {
       {/* Clean Light Mobile Drawer */}
       {mobileOpen ? (
         <div className="lg:hidden max-h-[calc(100dvh-88px)] overflow-y-auto overscroll-contain border-t border-black/[0.08] bg-white px-4 py-6 shadow-xl">
-          <p className="mb-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">
+          <p className="mb-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
             Properties
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -457,8 +457,8 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive(item.href)
-                    ? "bg-[#121212] text-white"
-                    : "bg-[#f7f7f7] text-[#121212] hover:bg-[#ececec]"
+                    ? "bg-[#0e1925] text-white"
+                    : "bg-[#f4f8fb] text-[#0e1925] hover:bg-[#e4ecf3]"
                 }`}
               >
                 <span>{item.label}</span>
@@ -467,7 +467,7 @@ export function SiteHeader() {
             ))}
           </div>
 
-          <p className="mt-5 mb-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">
+          <p className="mt-5 mb-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
             Explore
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -487,8 +487,8 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive(item.href)
-                    ? "bg-[#121212] text-white"
-                    : "bg-[#f7f7f7] text-[#121212] hover:bg-[#ececec]"
+                    ? "bg-[#0e1925] text-white"
+                    : "bg-[#f4f8fb] text-[#0e1925] hover:bg-[#e4ecf3]"
                 }`}
               >
                 <span>{item.label}</span>
@@ -503,7 +503,7 @@ export function SiteHeader() {
                 aria-label="Select display currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="rounded-lg border border-black/10 bg-[#f7f7f7] px-2.5 py-2 text-xs font-medium text-[#121212]"
+                className="rounded-lg border border-black/10 bg-[#f4f8fb] px-2.5 py-2 text-xs font-medium text-[#0e1925]"
               >
                 {(Object.keys(CURRENCY_RATES) as CurrencyCode[]).map((code) => (
                   <option key={code} value={code}>
@@ -515,7 +515,7 @@ export function SiteHeader() {
                 type="button"
                 aria-label={`Switch area unit to ${areaUnit === "sqft" ? "square metres" : "square feet"}`}
                 onClick={() => setAreaUnit(areaUnit === "sqft" ? "sqm" : "sqft")}
-                className="rounded-lg border border-black/10 bg-[#f7f7f7] px-3 py-2 text-xs font-medium text-[#121212]"
+                className="rounded-lg border border-black/10 bg-[#f4f8fb] px-3 py-2 text-xs font-medium text-[#0e1925]"
               >
                 {areaUnit === "sqft" ? "sq ft" : "sq m"}
               </button>
@@ -526,7 +526,7 @@ export function SiteHeader() {
                   setMobileOpen(false);
                   setDrawerOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-[#f7f7f7] px-3 py-2 text-xs font-medium text-[#121212]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-[#f4f8fb] px-3 py-2 text-xs font-medium text-[#0e1925]"
               >
                 <Heart className="h-3.5 w-3.5" />
                 <span>{shortlistCount}</span>
@@ -539,9 +539,9 @@ export function SiteHeader() {
                   <a
                     key={k}
                     href={`tel:${d.phoneRaw}`}
-                    className="text-xs font-medium text-[#121212] underline underline-offset-4"
+                    className="text-xs font-medium text-[#0e1925] underline underline-offset-4"
                   >
-                    <span className="font-normal text-[#525252] no-underline">{k === "sales" ? "Sales" : "Leasing & general"}: </span>
+                    <span className="font-normal text-[#4a5768] no-underline">{k === "sales" ? "Sales" : "Leasing & general"}: </span>
                     {d.phone}
                   </a>
                 );

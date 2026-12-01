@@ -79,14 +79,14 @@ export function Faq({
                 Every answer is grounded in Dubai Land Department (DLD) &amp; RERA procedures. Need building-specific guidance? Call our Sales Desk (off-plan, secondary, handover &amp; mortgages) on{" "}
                 <a
                   href={`tel:${SITE.salesPhoneRaw}`}
-                  className="font-semibold text-[#121212] underline underline-offset-4 transition-colors hover:text-[#0e9f6e]"
+                  className="font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#2a92ce]"
                 >
                   {SITE.salesPhone}
                 </a>{" "}
                 or our Leasing &amp; General Desk on{" "}
                 <a
                   href={`tel:${SITE.phoneRaw}`}
-                  className="font-semibold text-[#121212] underline underline-offset-4 transition-colors hover:text-[#0e9f6e]"
+                  className="font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#2a92ce]"
                 >
                   {SITE.phone}
                 </a>
@@ -95,7 +95,7 @@ export function Faq({
 
               {/* Quick AEO Direct Assurance Card */}
               <div className="mt-7 rounded-2xl border border-white/85 bg-white/84 p-5 shadow-[0_14px_38px_rgba(12,56,96,0.08)] backdrop-blur-xl">
-                <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0e9f6e]">
+                <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#2a92ce]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>RERA ORN {SITE.reraOrn} · WRITTEN CLARITY</span>
                 </div>
@@ -117,7 +117,7 @@ export function Faq({
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="Search DLD 4%, Oqood, Golden Visa, Ejari, mortgage..."
                       aria-label="Search frequently asked questions"
-                      className="w-full rounded-full border border-white/85 bg-white/86 py-3 pr-5 pl-11 text-sm text-[#121212] shadow-xs backdrop-blur-xl placeholder:text-[#94a3b8] focus:border-[#121212] focus:bg-white focus:outline-none"
+                      className="w-full rounded-full border border-white/85 bg-white/86 py-3 pr-5 pl-11 text-sm text-[#0e1925] shadow-xs backdrop-blur-xl placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:bg-white focus:outline-none"
                     />
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -131,14 +131,14 @@ export function Faq({
                           className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                             active
                               ? "text-white"
-                              : "border border-white/85 bg-white/80 text-[#334155] hover:border-[#121212] hover:bg-white hover:text-[#121212]"
+                              : "border border-white/85 bg-white/80 text-[#334155] hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
                           }`}
                         >
                           {active && (
                             <motion.span
                               layoutId={`${uid}-faq-topic-pill`}
                               transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                              className="absolute inset-0 rounded-full bg-[#121212] shadow-md"
+                              className="absolute inset-0 rounded-full bg-[#0e1925] shadow-md"
                             />
                           )}
                           <span className="relative z-10">{t}</span>
@@ -159,7 +159,7 @@ export function Faq({
                         setTopic("All");
                         setQuery("");
                       }}
-                      className="cursor-pointer font-semibold text-[#121212] underline underline-offset-4"
+                      className="cursor-pointer font-semibold text-[#0e1925] underline underline-offset-4"
                     >
                       Reset filter
                     </button>
@@ -173,15 +173,15 @@ export function Faq({
                         layout
                         className={`group/faq relative overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
                           open
-                            ? "border-[#1b6aa7]/40 bg-white/95 shadow-[0_22px_52px_rgba(12,56,96,0.13)]"
-                            : "border-white/85 bg-white/84 shadow-[0_12px_34px_rgba(12,56,96,0.07)] hover:-translate-y-0.5 hover:border-[#1b6aa7]/35 hover:bg-white/95 hover:shadow-[0_18px_44px_rgba(12,56,96,0.12)]"
+                            ? "border-[#1c75ab]/40 bg-white/95 shadow-[0_22px_52px_rgba(12,56,96,0.13)]"
+                            : "border-white/85 bg-white/84 shadow-[0_12px_34px_rgba(12,56,96,0.07)] hover:-translate-y-0.5 hover:border-[#1c75ab]/35 hover:bg-white/95 hover:shadow-[0_18px_44px_rgba(12,56,96,0.12)]"
                         }`}
                       >
                         {/* Active Vertical Emerald Indicator Rail */}
                         <span
                           aria-hidden="true"
                           className={`absolute inset-y-0 left-0 w-1 transition-all duration-300 ${
-                            open ? "bg-gradient-to-b from-[#1b6aa7] to-[#0e9f6e] opacity-100" : "opacity-0"
+                            open ? "bg-gradient-to-b from-[#1c75ab] to-[#2a92ce] opacity-100" : "opacity-0"
                           }`}
                         />
 
@@ -192,10 +192,10 @@ export function Faq({
                           className="flex w-full cursor-pointer items-center justify-between gap-5 px-6 py-5 sm:px-7 sm:py-6 text-left"
                         >
                           <div className="flex items-baseline gap-3.5">
-                            <span className="font-mono text-[11px] font-semibold text-[#1b6aa7]/75 tabular-nums">
+                            <span className="font-mono text-[11px] font-semibold text-[#1c75ab]/75 tabular-nums">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <span className="text-[15.5px] sm:text-[17px] font-medium tracking-[-0.02em] text-[#121212] transition-colors group-hover/faq:text-[#0e9f6e]">
+                            <span className="text-[15.5px] sm:text-[17px] font-medium tracking-[-0.02em] text-[#0e1925] transition-colors group-hover/faq:text-[#2a92ce]">
                               {f.q}
                             </span>
                           </div>
@@ -203,8 +203,8 @@ export function Faq({
                             aria-hidden="true"
                             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                               open
-                                ? "border-[#121212] bg-[#121212] text-[#51fec0]"
-                                : "border-black/10 bg-white/90 text-[#121212] group-hover/faq:border-[#121212] group-hover/faq:bg-[#121212] group-hover/faq:text-[#51fec0]"
+                                ? "border-[#0e1925] bg-[#0e1925] text-[#60c6f4]"
+                                : "border-black/10 bg-white/90 text-[#0e1925] group-hover/faq:border-[#0e1925] group-hover/faq:bg-[#0e1925] group-hover/faq:text-[#60c6f4]"
                             }`}
                           >
                             {open ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}

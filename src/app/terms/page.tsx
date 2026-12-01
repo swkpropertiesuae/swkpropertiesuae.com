@@ -100,8 +100,8 @@ export default function TermsPage() {
 
       <article className="mx-auto my-12 max-w-4xl rounded-3xl border border-white/80 bg-white/88 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-9 text-[15px] leading-[1.75] text-[#334155]">
         {/* Prominent Executive Notice Box */}
-        <div className="rounded-2xl border border-[#0e9f6e]/30 bg-[#0e9f6e]/[0.06] p-5 sm:p-6 text-sm text-[#0f172a]">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0b7a55]">
+        <div className="rounded-2xl border border-[#2a92ce]/30 bg-[#2a92ce]/[0.06] p-5 sm:p-6 text-sm text-[#0f172a]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c75ab]">
             IMPORTANT MANDATORY NOTICE · DEVELOPER PRICING &amp; MARKET CONDITIONS
           </p>
           <p className="mt-2 leading-relaxed">
@@ -114,7 +114,7 @@ export default function TermsPage() {
 
         {TERMS_SECTIONS.map((item) => (
           <section key={item.h}>
-            <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+            <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
               {item.h}
             </h2>
             <p className="mt-3">{item.p}</p>
@@ -124,17 +124,17 @@ export default function TermsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-8 text-xs text-[#64748b]">
           <span>
             Related legal documents:{" "}
-            <Link href="/privacy" className="font-medium text-[#121212] underline underline-offset-4">
+            <Link href="/privacy" className="font-medium text-[#0e1925] underline underline-offset-4">
               Privacy Policy (UAE PDPL)
             </Link>{" "}
             ·{" "}
-            <Link href="/cookies" className="font-medium text-[#121212] underline underline-offset-4">
+            <Link href="/cookies" className="font-medium text-[#0e1925] underline underline-offset-4">
               Cookie Settings
             </Link>
           </span>
           <a
             href={`mailto:${SITE.email}`}
-            className="font-medium text-[#121212] underline underline-offset-4 hover:text-[#0e9f6e]"
+            className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]"
           >
             Legal &amp; Compliance Desk: {SITE.email}
           </a>

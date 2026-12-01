@@ -85,8 +85,8 @@ export default function OffPlanPage() {
               onClick={() => setEmirate(em)}
               className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                 emirate === em
-                  ? "bg-[#121212] text-white"
-                  : "border border-black/10 bg-white text-[#525252] hover:border-[#121212] hover:text-[#121212]"
+                  ? "bg-[#0e1925] text-white"
+                  : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925] hover:text-[#0e1925]"
               }`}
             >
               {em === "All" ? "All UAE" : em}
@@ -98,8 +98,8 @@ export default function OffPlanPage() {
             onClick={() => setOnlyPriority((v) => !v)}
             className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
               onlyPriority
-                ? "bg-[#121212] text-[#51fec0]"
-                : "border border-black/10 bg-[#f7f7f7] text-[#121212] hover:border-[#121212]"
+                ? "bg-[#0e1925] text-[#60c6f4]"
+                : "border border-black/10 bg-[#f4f8fb] text-[#0e1925] hover:border-[#0e1925]"
             }`}
           >
             Flagship Mandates
@@ -108,14 +108,14 @@ export default function OffPlanPage() {
 
         <div className="mt-8 grid grid-cols-1 gap-3 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-4 sm:grid-cols-12">
           <div className="relative sm:col-span-6">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8b8b8b]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7a8797]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search Palm, Mercedes-Benz, Bugatti, Creek Harbour, JVC, Lagoons, Azizi..."
               aria-label="Search off-plan projects"
-              className="w-full rounded-lg border border-black/10 bg-white py-2.5 pr-4 pl-10 text-sm text-[#121212] placeholder:text-[#a7a7a7] focus:border-[#121212] focus:outline-none"
+              className="w-full rounded-lg border border-black/10 bg-white py-2.5 pr-4 pl-10 text-sm text-[#0e1925] placeholder:text-[#9ba7b4] focus:border-[#0e1925] focus:outline-none"
             />
           </div>
 
@@ -123,7 +123,7 @@ export default function OffPlanPage() {
             aria-label="Filter by developer"
             value={devSlug}
             onChange={(e) => setDevSlug(e.target.value)}
-            className="sm:col-span-4 rounded-lg border border-black/10 bg-white px-3.5 py-2.5 text-sm text-[#121212] focus:border-[#121212] focus:outline-none"
+            className="sm:col-span-4 rounded-lg border border-black/10 bg-white px-3.5 py-2.5 text-sm text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
           >
             <option value="">All Master Developers</option>
             {developers.map((d) => (
@@ -133,8 +133,8 @@ export default function OffPlanPage() {
             ))}
           </select>
 
-          <div className="sm:col-span-2 flex items-center justify-between sm:justify-end gap-3 px-2 text-xs text-[#525252]">
-            <span aria-live="polite" className="font-medium text-[#121212]">{filtered.length} releases</span>
+          <div className="sm:col-span-2 flex items-center justify-between sm:justify-end gap-3 px-2 text-xs text-[#4a5768]">
+            <span aria-live="polite" className="font-medium text-[#0e1925]">{filtered.length} releases</span>
             {(query || devSlug || emirate !== "All" || onlyPriority) ? (
               <button
                 type="button"
@@ -155,10 +155,10 @@ export default function OffPlanPage() {
         {/* Project Grid */}
         {filtered.length === 0 ? (
           <div className="mt-12 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-12 text-center">
-            <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+            <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
               No matching off-plan launches
             </h2>
-            <p className="mt-2 text-sm text-[#737373]">
+            <p className="mt-2 text-sm text-[#687586]">
               Clear your search filter or ask our off-plan desk for upcoming private pre-launches.
             </p>
           </div>
@@ -172,7 +172,7 @@ export default function OffPlanPage() {
                     href={`/off-plan/${proj.slug}`}
                     className="group flex h-full flex-col"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ececec]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
                       <img
                         src={proj.image}
                         alt={`${proj.name} by ${proj.developer}`}
@@ -180,12 +180,12 @@ export default function OffPlanPage() {
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                       />
                       <div className="absolute top-3.5 left-3.5">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#121212]/82 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md">
-                          <span className="h-1.5 w-1.5 rounded-[2px] bg-[#51fec0]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0e1925]/82 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                          <span className="h-1.5 w-1.5 rounded-[2px] bg-[#60c6f4]" aria-hidden="true" />
                           {proj.priorityTarget ? "Flagship Release" : "Off-Plan"}
                         </span>
                       </div>
-                      <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-[#121212]">
+                      <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-[#0e1925]">
                         Architectural Visual
                       </span>
                     </div>
@@ -201,16 +201,16 @@ export default function OffPlanPage() {
                               className="h-6 w-auto max-w-[108px] object-contain"
                             />
                           ) : (
-                            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8b8b8b]">
+                            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]">
                               {proj.developer}
                             </span>
                           )}
-                          <span className="truncate text-[11px] text-[#8b8b8b]">{proj.community}</span>
+                          <span className="truncate text-[11px] text-[#7a8797]">{proj.community}</span>
                         </div>
-                        <h2 className="mt-3 text-[22px] font-medium tracking-[-0.03em] text-[#121212] group-hover:text-[#0e9f6e] transition-colors">
+                        <h2 className="mt-3 text-[22px] font-medium tracking-[-0.03em] text-[#0e1925] group-hover:text-[#2a92ce] transition-colors">
                           {proj.name}
                         </h2>
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#666666]">
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5d6a7a]">
                           {proj.summary}
                         </p>
                       </div>
@@ -220,13 +220,13 @@ export default function OffPlanPage() {
                           {proj.tags.slice(0, 2).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full bg-[#f5f5f5] px-2.5 py-1 text-[10px] font-medium text-[#525252]"
+                              className="rounded-full bg-[#eef4f9] px-2.5 py-1 text-[10px] font-medium text-[#4a5768]"
                             >
                               {tag}
                             </span>
                           ))}
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#121212] group-hover:text-[#0e9f6e]">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#0e1925] group-hover:text-[#2a92ce]">
                           <span>View</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </span>
@@ -260,7 +260,7 @@ export default function OffPlanPage() {
               <Link
                 key={area.slug}
                 href={`/off-plan/in/${area.slug}`}
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium text-[#121212] transition-colors hover:border-[#121212] hover:bg-[#121212] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium text-[#0e1925] transition-colors hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white"
               >
                 <span>{area.name}</span>
                 <span className="font-mono text-[11px] opacity-60">{area.projects.length}</span>

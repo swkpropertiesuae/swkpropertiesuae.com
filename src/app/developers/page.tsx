@@ -59,7 +59,7 @@ export default function DevelopersPage() {
                 muted="fits your brief?"
                 size="md"
               />
-              <p className="text-sm leading-relaxed text-[#525252]">
+              <p className="text-sm leading-relaxed text-[#4a5768]">
                 Tell us your budget in AED, handover horizon, and whether you prioritise net rental yield, waterfront capital appreciation, or immediate occupancy. We send a clean side-by-side comparison across 3 developers.
               </p>
             </div>

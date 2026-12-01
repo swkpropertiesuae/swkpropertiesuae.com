@@ -54,7 +54,7 @@ export function AvenloPageHeader({
           >
             <ol
               className={cn(
-                "flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#8b8b8b]",
+                "flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]",
                 align === "center" && "justify-center"
               )}
             >
@@ -64,11 +64,11 @@ export function AvenloPageHeader({
                   <li key={`${item.label}-${idx}`} className="inline-flex items-center gap-2">
                     {idx > 0 ? <span aria-hidden="true">/</span> : null}
                     {item.href && !isLast ? (
-                      <Link href={item.href} className="hover:text-[#121212] transition-colors">
+                      <Link href={item.href} className="hover:text-[#0e1925] transition-colors">
                         {item.label}
                       </Link>
                     ) : (
-                      <span aria-current={isLast ? "page" : undefined} className="text-[#121212]">
+                      <span aria-current={isLast ? "page" : undefined} className="text-[#0e1925]">
                         {item.label}
                       </span>
                     )}
@@ -90,13 +90,13 @@ export function AvenloPageHeader({
             initial={reduced ? false : { opacity: 0, y: 12, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-[38px] sm:text-[56px] md:text-[74px] font-medium leading-[1.01] tracking-[-0.045em] text-[#121212]"
+            className="mt-5 text-[38px] sm:text-[56px] md:text-[74px] font-medium leading-[1.01] tracking-[-0.045em] text-[#0e1925]"
           >
             <span>{title}</span>
             {italic ? (
               <>
                 {" "}
-                <span className="italic font-light text-[#121212]/90">{italic}</span>
+                <span className="italic font-light text-[#0e1925]/90">{italic}</span>
               </>
             ) : null}
           </motion.h1>
@@ -104,7 +104,7 @@ export function AvenloPageHeader({
           {meta ? (
             <div
               className={cn(
-                "mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-[#525252]",
+                "mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-[#4a5768]",
                 align === "center" && "justify-center"
               )}
             >
@@ -115,7 +115,7 @@ export function AvenloPageHeader({
           {lead ? (
             <p
               className={cn(
-                "mt-5 text-[15px] sm:text-[17px] leading-[1.6] text-[#525252]",
+                "mt-5 text-[15px] sm:text-[17px] leading-[1.6] text-[#4a5768]",
                 align === "center" ? "mx-auto max-w-2xl" : "max-w-2xl"
               )}
             >

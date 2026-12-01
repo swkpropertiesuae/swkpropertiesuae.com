@@ -210,14 +210,14 @@ export function HeroDubaiReel() {
         <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 p-3.5 sm:p-6">
           <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/25 bg-[#08131f]/74 px-2.5 sm:px-3 py-1.5 backdrop-blur-xl whitespace-nowrap">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#51fec0] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#51fec0]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#60c6f4] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#60c6f4]" />
             </span>
             <span className="font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-white">
               <span className="sm:hidden">DUBAI LANDMARKS</span>
               <span className="hidden sm:inline">DUBAI ICONIC LANDMARKS</span>
             </span>
-            <span className="font-mono text-[9.5px] sm:text-[10px] text-[#51fec0]">
+            <span className="font-mono text-[9.5px] sm:text-[10px] text-[#60c6f4]">
               · {String(activeIdx + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
             </span>
           </div>
@@ -227,7 +227,7 @@ export function HeroDubaiReel() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous Dubai landmark slide"
-              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-white/28 bg-[#08131f]/72 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-[#51fec0] hover:bg-[#51fec0] hover:text-[#08131f]"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-white/28 bg-[#08131f]/72 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-[#60c6f4] hover:bg-[#60c6f4] hover:text-[#08131f]"
             >
               <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
@@ -235,7 +235,7 @@ export function HeroDubaiReel() {
               type="button"
               onClick={() => setIsPlaying((v) => !v)}
               aria-label={isPlaying ? "Pause landmark slideshow" : "Play landmark slideshow"}
-              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-white/28 bg-[#08131f]/72 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-[#51fec0] hover:bg-[#51fec0] hover:text-[#08131f]"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-white/28 bg-[#08131f]/72 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-[#60c6f4] hover:bg-[#60c6f4] hover:text-[#08131f]"
             >
               {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 translate-x-0.5" />}
             </button>
@@ -243,7 +243,7 @@ export function HeroDubaiReel() {
               type="button"
               onClick={handleNext}
               aria-label="Next Dubai landmark slide"
-              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-white/28 bg-[#08131f]/72 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-[#51fec0] hover:bg-[#51fec0] hover:text-[#08131f]"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-white/28 bg-[#08131f]/72 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-[#60c6f4] hover:bg-[#60c6f4] hover:text-[#08131f]"
             >
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
@@ -263,13 +263,13 @@ export function HeroDubaiReel() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <p className="inline-flex items-center gap-2 font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#51fec0]">
-                    <span className="h-1.5 w-1.5 rounded-[2px] bg-[#51fec0]" aria-hidden="true" />
+                  <p className="inline-flex items-center gap-2 font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#60c6f4]">
+                    <span className="h-1.5 w-1.5 rounded-[2px] bg-[#60c6f4]" aria-hidden="true" />
                     <span className="truncate">{current.tag}</span>
                   </p>
                   <Link
                     href={current.href}
-                    className="group mt-1.5 inline-flex items-start gap-2 text-[17px] sm:text-2xl md:text-[27px] font-medium leading-[1.15] tracking-[-0.025em] text-white transition-colors hover:text-[#51fec0]"
+                    className="group mt-1.5 inline-flex items-start gap-2 text-[17px] sm:text-2xl md:text-[27px] font-medium leading-[1.15] tracking-[-0.025em] text-white transition-colors hover:text-[#60c6f4]"
                   >
                     <span>{current.title}</span>
                     <ArrowUpRight className="mt-1 h-4 w-4 sm:h-5 sm:w-5 shrink-0 opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
@@ -301,7 +301,7 @@ export function HeroDubaiReel() {
                       key={card.id}
                       type="button"
                       onClick={() => goTo(targetIdx, 1)}
-                      className="group relative flex h-[76px] w-[142px] cursor-pointer overflow-hidden rounded-xl border border-white/30 bg-[#0b1623] text-left shadow-[0_14px_34px_rgba(0,0,0,0.42)] transition-all duration-300 hover:-translate-y-1 hover:border-[#51fec0] hover:shadow-[0_18px_40px_rgba(81,254,192,0.22)]"
+                      className="group relative flex h-[76px] w-[142px] cursor-pointer overflow-hidden rounded-xl border border-white/30 bg-[#0b1623] text-left shadow-[0_14px_34px_rgba(0,0,0,0.42)] transition-all duration-300 hover:-translate-y-1 hover:border-[#60c6f4] hover:shadow-[0_18px_40px_rgba(96,198,244,0.22)]"
                     >
                       <img
                         src={card.image}
@@ -311,7 +311,7 @@ export function HeroDubaiReel() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#060f1a]/90 via-[#060f1a]/25 to-transparent" />
                       <div className="relative z-10 mt-auto w-full px-2.5 pb-2">
-                        <span className="block font-mono text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#51fec0]">
+                        <span className="block font-mono text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#60c6f4]">
                           NEXT · {String(targetIdx + 1).padStart(2, "0")}
                         </span>
                         <span className="block truncate text-[11.5px] font-medium text-white">
@@ -325,7 +325,7 @@ export function HeroDubaiReel() {
 
               <Link
                 href="#dubai-launches"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white backdrop-blur-md transition-all hover:border-[#51fec0] hover:bg-[#51fec0] hover:text-[#08131f]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white backdrop-blur-md transition-all hover:border-[#60c6f4] hover:bg-[#60c6f4] hover:text-[#08131f]"
               >
                 <span>Explore Iconic Projects</span>
                 <ArrowDown className="h-3.5 w-3.5" />
@@ -364,11 +364,11 @@ export function HeroDubaiReel() {
                             : { duration: 0.2 }
                         }
                         style={{ transformOrigin: "0% 50%" }}
-                        className="block h-full w-full rounded-full bg-[#51fec0]"
+                        className="block h-full w-full rounded-full bg-[#60c6f4]"
                       />
                     ) : (
                       <span
-                        className="block h-full rounded-full bg-[#51fec0]/85 transition-all duration-300"
+                        className="block h-full rounded-full bg-[#60c6f4]/85 transition-all duration-300"
                         style={{ width: isPast ? "100%" : "0%" }}
                       />
                     )}

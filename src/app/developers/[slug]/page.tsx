@@ -81,11 +81,11 @@ export default async function DeveloperDetailPage({
         meta={
           <>
             <span>Direct Allocation Desk</span>
-            <span className="text-[#cfcfcf]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>HQ: {dev.headquarters}</span>
             {dev.founded ? (
               <>
-                <span className="text-[#cfcfcf]">·</span>
+                <span className="text-[#c8d3de]">·</span>
                 <span>Est. {dev.founded}</span>
               </>
             ) : null}
@@ -116,17 +116,17 @@ export default async function DeveloperDetailPage({
                 />
               </div>
             ) : null}
-            <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#121212]">
+            <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
               About {dev.name}
             </h2>
-            <p className="text-[16px] leading-[1.7] text-[#4a4a4a]">{dev.about}</p>
-            <p className="text-sm leading-relaxed text-[#737373]">
-              <strong className="font-medium text-[#121212]">Known for:</strong> {dev.knownFor}
+            <p className="text-[16px] leading-[1.7] text-[#44515f]">{dev.about}</p>
+            <p className="text-sm leading-relaxed text-[#687586]">
+              <strong className="font-medium text-[#0e1925]">Known for:</strong> {dev.knownFor}
             </p>
           </div>
 
           <div className="lg:col-span-5 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
               PROFILE SNAPSHOT
             </p>
             <dl className="mt-4 divide-y divide-black/[0.08] text-sm">
@@ -137,8 +137,8 @@ export default async function DeveloperDetailPage({
                 ["Flagship Corridors", dev.flagshipAreas.join(", ") || "Dubai & UAE"],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-4 py-3.5">
-                  <dt className="shrink-0 text-[#737373]">{k}</dt>
-                  <dd className="text-right font-medium text-[#121212]">{v}</dd>
+                  <dt className="shrink-0 text-[#687586]">{k}</dt>
+                  <dd className="text-right font-medium text-[#0e1925]">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -163,32 +163,32 @@ export default async function DeveloperDetailPage({
               <Link
                 key={proj.slug}
                 href={`/off-plan/${proj.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all hover:border-black/20 hover:shadow-[0_20px_50px_rgba(18,18,18,0.08)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ececec]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
                   <img
                     src={proj.image}
                     alt={`${proj.name} by ${dev.name}`}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-[#121212]">
+                  <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-[#0e1925]">
                     Architectural Visual
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8b8b8b]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]">
                       {proj.community} · {proj.collection}
                     </p>
-                    <h3 className="mt-2 text-xl font-medium tracking-[-0.025em] text-[#121212]">
+                    <h3 className="mt-2 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
                       {proj.name}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#666666]">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5d6a7a]">
                       {proj.summary}
                     </p>
                   </div>
-                  <div className="mt-5 flex items-center justify-end border-t border-black/[0.06] pt-4 text-xs font-medium text-[#121212] group-hover:text-[#0e9f6e]">
+                  <div className="mt-5 flex items-center justify-end border-t border-black/[0.06] pt-4 text-xs font-medium text-[#0e1925] group-hover:text-[#2a92ce]">
                     <span>Inspect Project</span>
                     <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
                   </div>

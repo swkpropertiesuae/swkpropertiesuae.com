@@ -110,24 +110,24 @@ export default function CookieSettingsPage() {
         <section className="rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] p-6 sm:p-8 space-y-6">
           <div className="flex items-start justify-between gap-4 border-b border-black/[0.08] pb-5">
             <div>
-              <h2 className="text-base font-medium text-[#121212]">
+              <h2 className="text-base font-medium text-[#0e1925]">
                 1. Strictly Necessary &amp; Security Storage
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#666666]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
                 Required for form spam protection, duplicate-submission prevention, and saving your privacy consent choice.
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-[#121212] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#51fec0]">
+            <span className="shrink-0 rounded-full bg-[#0e1925] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#60c6f4]">
               Always Active
             </span>
           </div>
 
           <div className="flex items-start justify-between gap-4 border-b border-black/[0.08] pb-5">
             <div>
-              <h2 className="text-base font-medium text-[#121212]">
+              <h2 className="text-base font-medium text-[#0e1925]">
                 2. Functional Preferences (Currency, sq ft/sq m &amp; Shortlist)
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#666666]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
                 Remembers your preferred reference currency, area unit, saved searches, and shortlisted residences.
               </p>
             </div>
@@ -136,16 +136,16 @@ export default function CookieSettingsPage() {
               checked={preferences}
               onChange={(e) => setPreferences(e.target.checked)}
               aria-label="Enable Functional Preferences"
-              className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#121212]"
+              className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#0e1925]"
             />
           </div>
 
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-medium text-[#121212]">
+              <h2 className="text-base font-medium text-[#0e1925]">
                 3. Analytics &amp; Enquiry Attribution (Google Consent Mode v2)
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#666666]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
                 Measures anonymous search, calculator, and UTM performance without sharing personal contact details.
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function CookieSettingsPage() {
               checked={analytics}
               onChange={(e) => setAnalytics(e.target.checked)}
               aria-label="Enable Analytics"
-              className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#121212]"
+              className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#0e1925]"
             />
           </div>
 
@@ -162,26 +162,26 @@ export default function CookieSettingsPage() {
             <button
               type="button"
               onClick={() => persist(analytics, preferences)}
-              className="cursor-pointer rounded-full bg-[#121212] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#2b2b2b]"
+              className="cursor-pointer rounded-full bg-[#0e1925] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#22344a]"
             >
               Save Preferences
             </button>
             <button
               type="button"
               onClick={() => persist(true, true)}
-              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#121212] hover:bg-[#ececec]"
+              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
             >
               Accept All
             </button>
             <button
               type="button"
               onClick={() => persist(false, false)}
-              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#525252] hover:text-[#121212]"
+              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#4a5768] hover:text-[#0e1925]"
             >
               Essential Only
             </button>
             {savedToast ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0e9f6e]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2a92ce]">
                 <Check className="h-4 w-4" /> Preferences saved
               </span>
             ) : null}
@@ -190,12 +190,12 @@ export default function CookieSettingsPage() {
 
         {/* Storage Inventory Table */}
         <section className="space-y-4">
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             Complete Cookie &amp; Browser Storage Inventory
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-black/[0.08]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f7f7f7] text-[#121212]">
+              <thead className="bg-[#f4f8fb] text-[#0e1925]">
                 <tr>
                   <th className="p-4 font-medium">Key / Identifier</th>
                   <th className="p-4 font-medium">Category</th>
@@ -204,10 +204,10 @@ export default function CookieSettingsPage() {
                   <th className="p-4 font-medium">Retention</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.06] text-[#525252]">
+              <tbody className="divide-y divide-black/[0.06] text-[#4a5768]">
                 {TRACKER_INVENTORY.map((row) => (
                   <tr key={row.name}>
-                    <td className="p-4 font-mono text-[#121212]">{row.name}</td>
+                    <td className="p-4 font-mono text-[#0e1925]">{row.name}</td>
                     <td className="p-4">{row.category}</td>
                     <td className="p-4">{row.storage}</td>
                     <td className="p-4 leading-relaxed">{row.purpose}</td>

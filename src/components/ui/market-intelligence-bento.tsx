@@ -228,14 +228,14 @@ export function MarketIntelligenceBento() {
                 className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-medium transition-all duration-200 sm:hover:-translate-y-0.5 ${
                   isSelected
                     ? "text-white"
-                    : "border border-white/85 bg-white/80 text-[#1e293b] shadow-xs backdrop-blur-xl hover:border-[#121212] hover:bg-white hover:text-[#121212]"
+                    : "border border-white/85 bg-white/80 text-[#1e293b] shadow-xs backdrop-blur-xl hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
                 }`}
               >
                 {isSelected && (
                   <motion.span
                     layoutId="market-intel-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#121212] shadow-[0_12px_28px_rgba(12,35,58,0.28)]"
+                    className="absolute inset-0 rounded-full bg-[#0e1925] shadow-[0_12px_28px_rgba(12,35,58,0.28)]"
                   />
                 )}
                 <span className="relative z-10">{dist.name}</span>
@@ -257,20 +257,20 @@ export function MarketIntelligenceBento() {
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#0e9f6e]/25 bg-[#0e9f6e]/[0.08] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e9f6e]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0e9f6e]" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#2a92ce]/25 bg-[#2a92ce]/[0.08] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2a92ce]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2a92ce]" />
                     {active.tier}
                   </span>
                   <Link
                     href={`/communities/${active.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#121212] underline underline-offset-4 transition-colors hover:text-[#0e9f6e]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#2a92ce]"
                   >
                     <span>Explore {active.name}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
 
-                <h3 className="mt-4 text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#121212]">
+                <h3 className="mt-4 text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
                   {active.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{active.summary}</p>
@@ -285,10 +285,10 @@ export function MarketIntelligenceBento() {
                   ].map((kpi) => (
                     <div
                       key={kpi.label}
-                      className="rounded-2xl border border-black/[0.06] bg-white/95 p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1b6aa7]/35 hover:shadow-md"
+                      className="rounded-2xl border border-black/[0.06] bg-white/95 p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1c75ab]/35 hover:shadow-md"
                     >
-                      <kpi.icon className="h-4 w-4 text-[#1b6aa7]" />
-                      <p className="mt-2.5 text-lg sm:text-xl font-semibold tracking-[-0.03em] text-[#121212] tabular-nums">
+                      <kpi.icon className="h-4 w-4 text-[#1c75ab]" />
+                      <p className="mt-2.5 text-lg sm:text-xl font-semibold tracking-[-0.03em] text-[#0e1925] tabular-nums">
                         {kpi.value}
                       </p>
                       <p className="mt-0.5 text-[11px] text-[#64748b]">{kpi.label}</p>
@@ -299,10 +299,10 @@ export function MarketIntelligenceBento() {
                 {/* Interactive Luminous SVG Demand Curve (2021-2026) */}
                 <div className="mt-6 rounded-2xl border border-black/[0.06] bg-gradient-to-b from-[#f8fbff] to-white p-4 sm:p-5">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px]">
-                    <span className="font-mono font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#1b6aa7]">
+                    <span className="font-mono font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#1c75ab]">
                       2021–2026 ILLUSTRATIVE DEMAND INDEX · <span className="sm:hidden">TAP POINTS</span><span className="hidden sm:inline">HOVER OR FOCUS POINTS</span>
                     </span>
-                    <span className="font-mono font-semibold text-[#0e9f6e]">
+                    <span className="font-mono font-semibold text-[#2a92ce]">
                       {hoveredYearIdx !== null
                         ? `${active.years[hoveredYearIdx]} · Index ${Math.round(active.trendPoints[hoveredYearIdx] * 1.9)}`
                         : `Liquidity: ${active.liquidity}`}
@@ -316,12 +316,12 @@ export function MarketIntelligenceBento() {
                   >
                     <defs>
                       <linearGradient id={areaGradId} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0e9f6e" stopOpacity="0.24" />
-                        <stop offset="100%" stopColor="#1b6aa7" stopOpacity="0.01" />
+                        <stop offset="0%" stopColor="#2a92ce" stopOpacity="0.24" />
+                        <stop offset="100%" stopColor="#1c75ab" stopOpacity="0.01" />
                       </linearGradient>
                       <linearGradient id={strokeGradId} x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#1b6aa7" />
-                        <stop offset="100%" stopColor="#0e9f6e" />
+                        <stop offset="0%" stopColor="#1c75ab" />
+                        <stop offset="100%" stopColor="#2a92ce" />
                       </linearGradient>
                     </defs>
 
@@ -375,8 +375,8 @@ export function MarketIntelligenceBento() {
                             cx={pt.x}
                             cy={pt.y}
                             r={isHot ? 6.5 : 4.5}
-                            fill={isHot ? "#0e9f6e" : "#ffffff"}
-                            stroke={isHot ? "#121212" : "#1b6aa7"}
+                            fill={isHot ? "#2a92ce" : "#ffffff"}
+                            stroke={isHot ? "#0e1925" : "#1c75ab"}
                             strokeWidth="2.5"
                           />
                           <text
@@ -400,7 +400,7 @@ export function MarketIntelligenceBento() {
                       key={hl}
                       className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-xs font-medium text-[#334155]"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#0e9f6e]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#2a92ce]" />
                       {hl}
                     </span>
                   ))}
@@ -412,10 +412,10 @@ export function MarketIntelligenceBento() {
           {/* Right Column: Live Interactive Yield Comparison Bar Leaderboard */}
           <div className="lg:col-span-5 flex flex-col justify-between rounded-[28px] border border-white/85 bg-white/84 p-6 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.11)] backdrop-blur-2xl">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1b6aa7]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c75ab]">
                 INDICATIVE GROSS YIELD LEADERBOARD
               </p>
-              <h3 className="mt-2 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+              <h3 className="mt-2 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
                 Click any corridor to compare
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#64748b]">
@@ -433,14 +433,14 @@ export function MarketIntelligenceBento() {
                       onClick={() => setSelectedSlug(bar.slug)}
                       className={`group w-full cursor-pointer rounded-2xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 ${
                         isSelected
-                          ? "border-[#121212] bg-[#121212] text-white shadow-md"
-                          : "border-black/[0.06] bg-white/90 text-[#121212] hover:border-[#1b6aa7]/45 hover:bg-white hover:shadow-sm"
+                          ? "border-[#0e1925] bg-[#0e1925] text-white shadow-md"
+                          : "border-black/[0.06] bg-white/90 text-[#0e1925] hover:border-[#1c75ab]/45 hover:bg-white hover:shadow-sm"
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs font-medium">
                         <span>{bar.name}</span>
                         <span className="font-mono tabular-nums">
-                          <strong className={isSelected ? "text-[#51fec0]" : "text-[#0e9f6e]"}>
+                          <strong className={isSelected ? "text-[#60c6f4]" : "text-[#2a92ce]"}>
                             {bar.yieldVal.toFixed(1)}%
                           </strong>
                           <span className={`ml-2 text-[10.5px] ${isSelected ? "text-white/65" : "text-[#64748b]"}`}>
@@ -459,8 +459,8 @@ export function MarketIntelligenceBento() {
                           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                           className={`h-full rounded-full ${
                             isSelected
-                              ? "bg-gradient-to-r from-[#51fec0] to-[#57d2f4]"
-                              : "bg-gradient-to-r from-[#1b6aa7] to-[#0e9f6e]"
+                              ? "bg-gradient-to-r from-[#60c6f4] to-[#60c6f4]"
+                              : "bg-gradient-to-r from-[#1c75ab] to-[#2a92ce]"
                           }`}
                         />
                       </div>
@@ -470,7 +470,7 @@ export function MarketIntelligenceBento() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-[#1b6aa7]/15 bg-[#f0f8fe]/80 p-4 text-[11.5px] leading-relaxed text-[#334155]">
+            <div className="mt-6 rounded-2xl border border-[#1c75ab]/15 bg-[#f0f8fe]/80 p-4 text-[11.5px] leading-relaxed text-[#334155]">
               <strong className="font-semibold text-[#0c233a]">RERA Benchmark Note:</strong> Indicative figures compiled for orientation only—not guaranteed yields or formal valuations. Request a building-specific DLD &amp; Mollak net-yield worksheet from our Sheikh Zayed Road desk.
             </div>
           </div>

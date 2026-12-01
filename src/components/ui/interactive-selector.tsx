@@ -32,35 +32,35 @@ const DEFAULT_OPTIONS: SelectorOption[] = [
     description: "Nakheel Jumeirah Park & private coastal villas",
     image: "/img/projects/nakheel/jumeirah-park.webp",
     href: "/off-plan/jumeirah-park",
-    icon: <Waves className="h-5 w-5 text-[#51fec0]" />,
+    icon: <Waves className="h-5 w-5 text-[#60c6f4]" />,
   },
   {
     title: "Sculptural Sky Towers",
     description: "Binghatti Skyrise architectural supertalls",
     image: "/img/projects/binghatti/binghatti-skyrise.webp",
     href: "/off-plan/binghatti-skyrise",
-    icon: <Building2 className="h-5 w-5 text-[#51fec0]" />,
+    icon: <Building2 className="h-5 w-5 text-[#60c6f4]" />,
   },
   {
     title: "Parkland Residences",
     description: "Emaar Greencrest serene sanctuary living",
     image: "/img/projects/emaar/greencrest.webp",
     href: "/off-plan/greencrest",
-    icon: <Compass className="h-5 w-5 text-[#51fec0]" />,
+    icon: <Compass className="h-5 w-5 text-[#60c6f4]" />,
   },
   {
     title: "Championship Golf Views",
     description: "Emaar Golf Vale fairway-facing residences",
     image: "/img/projects/emaar/golf-vale.webp",
     href: "/off-plan/golf-vale",
-    icon: <Crown className="h-5 w-5 text-[#51fec0]" />,
+    icon: <Crown className="h-5 w-5 text-[#60c6f4]" />,
   },
   {
     title: "Cultural Island Living",
     description: "Aldar Saadiyat Grove museum district, Abu Dhabi",
     image: "/img/projects/aldar/saadiyat-grove.webp",
     href: "/off-plan/saadiyat-grove",
-    icon: <Landmark className="h-5 w-5 text-[#51fec0]" />,
+    icon: <Landmark className="h-5 w-5 text-[#60c6f4]" />,
   },
 ];
 
@@ -95,7 +95,7 @@ export function InteractiveSelector({
     >
       {/* Header */}
       <div className="mx-auto mb-8 sm:mb-10 max-w-2xl text-center">
-        <p className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#51fec0]">
+        <p className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#60c6f4]">
           ARCHITECTURAL CORRIDORS · UAE
         </p>
         <h3 className="mt-2.5 sm:mt-3 text-[26px] sm:text-4xl md:text-[44px] font-medium leading-[1.08] tracking-[-0.035em] text-white">
@@ -121,7 +121,7 @@ export function InteractiveSelector({
               )}
               style={{
                 borderColor: isActive
-                  ? "rgba(81,254,192,0.85)"
+                  ? "rgba(96,198,244,0.85)"
                   : "rgba(255,255,255,0.14)",
                 boxShadow: isActive
                   ? "0 20px 60px rgba(0,0,0,0.52)"
@@ -136,7 +136,7 @@ export function InteractiveSelector({
                 aria-expanded={isActive}
                 aria-label={`Select ${option.title}`}
                 onClick={() => setActiveIndex(index)}
-                className="absolute inset-0 z-[5] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#51fec0]"
+                className="absolute inset-0 z-[5] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#60c6f4]"
               />
               <img
                 src={option.image}
@@ -183,13 +183,13 @@ export function InteractiveSelector({
                 {isActive ? (
                   <Link
                     href={option.href}
-                    className="pointer-events-auto relative z-20 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#51fec0] sm:bg-white px-3.5 py-2 sm:px-4 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a1624] transition-colors hover:bg-[#51fec0]"
+                    className="pointer-events-auto relative z-20 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#60c6f4] sm:bg-white px-3.5 py-2 sm:px-4 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a1624] transition-colors hover:bg-[#60c6f4]"
                   >
                     <span>View</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 ) : (
-                  <span className="sm:hidden shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[#51fec0]">
+                  <span className="sm:hidden shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[#60c6f4]">
                     Tap
                   </span>
                 )}

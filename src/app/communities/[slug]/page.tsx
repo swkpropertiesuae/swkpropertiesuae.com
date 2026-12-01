@@ -119,7 +119,7 @@ export default async function CommunityDetailPage({
 
       {/* Full-Width Community Image */}
       <section className="mx-auto max-w-[1260px] px-4 py-12 sm:px-8">
-        <div className="overflow-hidden rounded-2xl bg-[#f5f5f5]">
+        <div className="overflow-hidden rounded-2xl bg-[#eef4f9]">
           <img
             src={comm.image}
             alt={comm.name}
@@ -131,24 +131,24 @@ export default async function CommunityDetailPage({
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-5">
             <SectionEyebrow>NEIGHBOURHOOD OVERVIEW</SectionEyebrow>
-            <h2 className="text-3xl font-medium tracking-[-0.035em] text-[#121212]">
+            <h2 className="text-3xl font-medium tracking-[-0.035em] text-[#0e1925]">
               Living &amp; investing in {comm.name}
             </h2>
-            <p className="text-[16px] leading-[1.7] text-[#4a4a4a]">{comm.overview}</p>
-            <p className="text-sm leading-relaxed text-[#737373]">
-              <strong className="font-medium text-[#121212]">Lifestyle:</strong> {comm.lifestyle}
+            <p className="text-[16px] leading-[1.7] text-[#44515f]">{comm.overview}</p>
+            <p className="text-sm leading-relaxed text-[#687586]">
+              <strong className="font-medium text-[#0e1925]">Lifestyle:</strong> {comm.lifestyle}
             </p>
           </div>
 
           <div className="lg:col-span-5 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                 PROPERTY TYPES
               </p>
-              <ul className="mt-3 space-y-2 text-sm text-[#121212]">
+              <ul className="mt-3 space-y-2 text-sm text-[#0e1925]">
                 {comm.propertyTypes.map((pt) => (
                   <li key={pt} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#121212]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0e1925]" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -156,14 +156,14 @@ export default async function CommunityDetailPage({
             </div>
 
             <div className="border-t border-black/[0.08] pt-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                 BEST SUITED FOR
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {comm.bestFor.map((bf) => (
                   <span
                     key={bf}
-                    className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#121212]"
+                    className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#0e1925]"
                   >
                     {bf}
                   </span>
@@ -176,13 +176,13 @@ export default async function CommunityDetailPage({
         {/* Balanced Pros & Practical Considerations */}
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#0e9f6e]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#2a92ce]">
               KEY ADVANTAGES
             </p>
-            <ul className="mt-5 space-y-3 text-sm text-[#121212]">
+            <ul className="mt-5 space-y-3 text-sm text-[#0e1925]">
               {comm.pros.map((p) => (
                 <li key={p} className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0e9f6e]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
                   <span>{p}</span>
                 </li>
               ))}
@@ -190,13 +190,13 @@ export default async function CommunityDetailPage({
           </div>
 
           <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
               PRACTICAL CONSIDERATIONS
             </p>
-            <ul className="mt-5 space-y-3 text-sm text-[#525252]">
+            <ul className="mt-5 space-y-3 text-sm text-[#4a5768]">
               {comm.drawbacks.map((d) => (
                 <li key={d} className="flex items-start gap-2.5">
-                  <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#8b8b8b]" />
+                  <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#7a8797]" />
                   <span>{d}</span>
                 </li>
               ))}
@@ -215,8 +215,8 @@ export default async function CommunityDetailPage({
               key={box.title}
               className="rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-6"
             >
-              <h3 className="text-base font-medium text-[#121212]">{box.title}</h3>
-              <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#525252]">
+              <h3 className="text-base font-medium text-[#0e1925]">{box.title}</h3>
+              <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#4a5768]">
                 {box.list.map((item) => (
                   <li key={item}>• {item}</li>
                 ))}
@@ -269,7 +269,7 @@ export default async function CommunityDetailPage({
                 href={`/off-plan/${p.slug}`}
                 className="group overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] hover:border-black/20"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#ececec]">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
                   <img
                     src={p.image}
                     alt={p.name}
@@ -279,12 +279,12 @@ export default async function CommunityDetailPage({
                 </div>
                 <div className="p-5 flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#8b8b8b]">
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">
                       {p.developer}
                     </p>
-                    <h3 className="mt-1 text-lg font-medium text-[#121212]">{p.name}</h3>
+                    <h3 className="mt-1 text-lg font-medium text-[#0e1925]">{p.name}</h3>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#8b8b8b] group-hover:text-[#121212]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#7a8797] group-hover:text-[#0e1925]" />
                 </div>
               </Link>
             ))}
