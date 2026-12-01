@@ -19,6 +19,7 @@ import { LISTINGS, permitLabel } from "@/lib/listings";
 import { projects } from "@/lib/developers";
 import { faqs, SITE } from "@/lib/swk";
 import { usePrefs } from "@/lib/prefs";
+import { BrandIcon } from "@/components/site/brand-lockup";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { useDeskContact } from "@/lib/use-desk";
 
@@ -362,14 +363,7 @@ export function FloatingChrome() {
           className="inline-flex h-11 sm:h-12 min-w-[180px] sm:min-w-[220px] cursor-pointer items-center justify-between gap-4 sm:gap-6 rounded-xl border border-white/18 bg-[#0b1522]/88 px-3.5 sm:px-4 text-xs font-medium text-white backdrop-blur-xl shadow-[0_14px_34px_rgba(8,22,38,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51fec0]/50 hover:bg-[#0b1522]/96 hover:shadow-[0_18px_42px_rgba(8,22,38,0.48)]"
         >
           <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
-            <img
-              src="/brand/swk-mark-960.webp?v=9"
-              width={1896}
-              height={796}
-              alt=""
-              decoding="async"
-              className="h-6 sm:h-7 w-auto shrink-0 object-contain"
-            />
+            <BrandIcon tone="dark" className="h-7 sm:h-8 w-auto shrink-0" />
             <span className="font-semibold tracking-[-0.01em] whitespace-nowrap">SWK Properties</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -419,14 +413,7 @@ export function FloatingChrome() {
         >
           <div className="flex items-center justify-between bg-[#121212] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
-              <img
-                src="/brand/swk-mark-960.webp?v=9"
-                width={1896}
-                height={796}
-                alt=""
-                decoding="async"
-                className="h-6 w-auto object-contain"
-              />
+              <BrandIcon tone="dark" className="h-7 w-auto shrink-0" />
               <div>
                 <p className="text-sm font-medium">SWK Advisory Concierge</p>
                 <p className="text-[11px] text-[#8b8b8b]">

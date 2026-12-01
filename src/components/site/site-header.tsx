@@ -199,13 +199,13 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[88px] sm:h-[96px] max-w-[1260px] items-center justify-between gap-4 px-4 sm:px-8">
-        {/* Left: SWK brand lockup — mark | SWK PROPERTIES / OWN THE DUBAI SKYLINE. */}
+        {/* Left: SWK Properties vector brand lockup */}
         <Link
           href="/"
           className="group flex shrink-0 items-center rounded-2xl px-2 py-1.5 transition-colors duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
-          aria-label="SWK Properties — Own the Dubai Skyline. Home"
+          aria-label="SWK Properties — Home"
         >
-          <BrandLockup priority className="text-[11.5px] sm:text-[14px] lg:text-[11px] xl:text-[14px]" />
+          <BrandLockup priority className="text-[13px] sm:text-[15.5px] lg:text-[14px] xl:text-[16px]" />
         </Link>
 
         {/* Center-Right: Avenlo "+ LINK" Architectural Navigation */}
