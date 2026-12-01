@@ -106,7 +106,7 @@ export default async function AgentProfilePage({
         meta={
           <>
             <span>{member.experienceYears}</span>
-            <span className="text-[#cfcfcf]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>
               {member.languages.join(", ")}
               {member.addonLanguages.length > 0
@@ -115,14 +115,14 @@ export default async function AgentProfilePage({
             </span>
             {member.brn ? (
               <>
-                <span className="text-[#cfcfcf]">·</span>
+                <span className="text-[#c8d3de]">·</span>
                 <span>RERA BRN {member.brn}</span>
               </>
             ) : null}
             {member.bayutUrl ? (
               <>
-                <span className="text-[#cfcfcf]">·</span>
-                <a href={member.bayutUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#121212]">
+                <span className="text-[#c8d3de]">·</span>
+                <a href={member.bayutUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#0e1925]">
                   Bayut TruBroker profile
                 </a>
               </>
@@ -135,7 +135,7 @@ export default async function AgentProfilePage({
       <section className="mx-auto max-w-[1260px] px-4 py-14 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-[#f5f5f5]">
+            <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-[#eef4f9]">
               <img
                 src={member.photo}
                 alt={member.name}
@@ -147,18 +147,18 @@ export default async function AgentProfilePage({
           <div className="lg:col-span-7 space-y-8">
             <div>
               <SectionEyebrow>ABOUT</SectionEyebrow>
-              <p className="mt-4 text-[17px] leading-[1.7] text-[#333333]">{member.bio}</p>
+              <p className="mt-4 text-[17px] leading-[1.7] text-[#253649]">{member.bio}</p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 border-y border-black/[0.08] py-7">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                   CORE SPECIALTIES
                 </p>
-                <ul className="mt-3.5 space-y-2.5 text-sm text-[#121212]">
+                <ul className="mt-3.5 space-y-2.5 text-sm text-[#0e1925]">
                   {member.specialties.map((s) => (
                     <li key={s} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0e9f6e]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
                       <span>{s}</span>
                     </li>
                   ))}
@@ -166,34 +166,34 @@ export default async function AgentProfilePage({
               </div>
 
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                   FOCUS DEVELOPERS &amp; AREAS
                 </p>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {member.topDevelopers.map((dev) => (
                     <span
                       key={dev}
-                      className="rounded-full border border-black/10 bg-[#f7f7f7] px-3 py-1 text-xs font-medium text-[#121212]"
+                      className="rounded-full border border-black/10 bg-[#f4f8fb] px-3 py-1 text-xs font-medium text-[#0e1925]"
                     >
                       {dev}
                     </span>
                   ))}
                 </div>
-                <p className="mt-4 text-xs text-[#737373]">
-                  Corridors: <strong className="font-medium text-[#121212]">{areas.join(" · ")}</strong>
+                <p className="mt-4 text-xs text-[#687586]">
+                  Corridors: <strong className="font-medium text-[#0e1925]">{areas.join(" · ")}</strong>
                 </p>
               </div>
             </div>
 
             {/* Language Skills */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#8b8b8b] mr-1">
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#7a8797] mr-1">
                 Languages:
               </span>
               {member.languages.map((lang) => (
                 <span
                   key={lang}
-                  className="rounded-full border border-black/10 bg-white px-3 py-1 font-medium text-[#121212]"
+                  className="rounded-full border border-black/10 bg-white px-3 py-1 font-medium text-[#0e1925]"
                 >
                   {lang}
                 </span>
@@ -201,7 +201,7 @@ export default async function AgentProfilePage({
               {member.addonLanguages.map((lang) => (
                 <span
                   key={lang}
-                  className="rounded-full border border-[#0e9f6e]/30 bg-[#0e9f6e]/10 px-3 py-1 font-medium text-[#0b7a55]"
+                  className="rounded-full border border-[#2a92ce]/30 bg-[#2a92ce]/10 px-3 py-1 font-medium text-[#1c75ab]"
                 >
                   + {lang} (Add-on)
                 </span>
@@ -215,7 +215,7 @@ export default async function AgentProfilePage({
               </BracketLink>
               <a
                 href={`tel:${member.phoneRaw}`}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#121212] hover:text-[#0e9f6e]"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#0e1925] hover:text-[#2a92ce]"
               >
                 <Phone className="h-4 w-4" />
                 <span>{member.phoneDisplay}</span>
@@ -226,14 +226,14 @@ export default async function AgentProfilePage({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#0e9f6e]/30 bg-[#0e9f6e]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#0b7a55] transition-colors hover:bg-[#0e9f6e] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#2a92ce]/30 bg-[#2a92ce]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#1c75ab] transition-colors hover:bg-[#2a92ce] hover:text-white"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="inline-flex items-center gap-2 text-sm text-[#525252] hover:text-[#121212]"
+                className="inline-flex items-center gap-2 text-sm text-[#4a5768] hover:text-[#0e1925]"
               >
                 <Mail className="h-4 w-4" />
                 <span>{SITE.email}</span>
@@ -259,7 +259,7 @@ export default async function AgentProfilePage({
             </div>
             <Link
               href="/properties"
-              className="text-xs font-medium uppercase tracking-[0.14em] text-[#121212] underline underline-offset-4"
+              className="text-xs font-medium uppercase tracking-[0.14em] text-[#0e1925] underline underline-offset-4"
             >
               All Properties →
             </Link>

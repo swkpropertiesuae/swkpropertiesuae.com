@@ -104,7 +104,7 @@ export const communities = communitiesJson.map((c) => {
 
 const TEAM_LANGUAGES: Record<string, string[]> = {
   "mohammad-haseeb": ["English", "Urdu", "Hindi", "Punjabi"],
-  "mohammed-islam": ["English", "Bengali", "Hindi", "Urdu", "Punjabi"],
+  "mohammed-islam": ["English", "Bengali", "Hindi", "Urdu"],
   "talha-shabbir": ["English", "Urdu", "Punjabi"],
   "fareed-choudhary": ["English", "Urdu", "Hindi"],
   "issaadi-chahrazed": ["English", "French", "Arabic", "Dutch", "Turkish"],
@@ -114,9 +114,7 @@ const TEAM_LANGUAGES: Record<string, string[]> = {
   "mohd-shahid-khan": ["English", "Hindi", "Urdu", "Malayalam", "Arabic"],
 };
 
-const TEAM_ADDON_LANGUAGES: Record<string, string[]> = {
-  "mohammed-islam": ["Arabic"],
-};
+const TEAM_ADDON_LANGUAGES: Record<string, string[]> = {};
 
 type RawTeamMember = (typeof teamJson)[number] & {
   phone?: string;

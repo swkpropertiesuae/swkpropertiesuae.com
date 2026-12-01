@@ -647,8 +647,8 @@ export function CalendlyCarousel({
                     <div className="order-2 md:order-1 flex-1 min-w-0 flex flex-col items-center md:items-start text-center md:text-left justify-between py-0.5 md:py-1 gap-2 sm:gap-3">
                       <div className="w-full space-y-1.5 sm:space-y-2">
                         {item.badge ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0e9f6e]/25 bg-[#0e9f6e]/[0.07] px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0e9f6e]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#0e9f6e]" />
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2a92ce]/25 bg-[#2a92ce]/[0.07] px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2a92ce]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#2a92ce]" />
                             {item.badge}
                           </span>
                         ) : null}
@@ -706,7 +706,7 @@ export function CalendlyCarousel({
                             tabIndex={isActive ? 0 : -1}
                             aria-hidden={!isActive}
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/15 bg-white px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.13em] text-[#121212] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121212] hover:bg-[#121212] hover:text-white hover:shadow-md"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/15 bg-white px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.13em] text-[#0e1925] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-md"
                           >
                             <span>View Profile</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -740,7 +740,7 @@ export function CalendlyCarousel({
           type="button"
           onClick={handlePrev}
           aria-label="Previous advisor profile"
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/85 text-[#121212] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121212] hover:bg-[#121212] hover:text-white hover:shadow-md"
+          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/85 text-[#0e1925] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-md"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
         </button>
@@ -775,7 +775,7 @@ export function CalendlyCarousel({
                 {isSelected && (
                   <div
                     ref={progressBarRef}
-                    className="h-full rounded-[4px] bg-gradient-to-r from-[#121212] via-[#1b6aa7] to-[#0e9f6e]"
+                    className="h-full rounded-[4px] bg-gradient-to-r from-[#0e1925] via-[#1c75ab] to-[#2a92ce]"
                     style={{
                       transformOrigin: "0% 50%",
                       transform: "scaleX(0)",
@@ -791,7 +791,7 @@ export function CalendlyCarousel({
           type="button"
           onClick={handleNext}
           aria-label="Next advisor profile"
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/85 text-[#121212] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121212] hover:bg-[#121212] hover:text-white hover:shadow-md"
+          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/85 text-[#0e1925] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-md"
         >
           <ArrowRight className="h-3.5 w-3.5" />
         </button>

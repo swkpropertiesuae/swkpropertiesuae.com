@@ -247,53 +247,53 @@ export function FloatingChrome() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-24 right-4 z-[85] flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2.5 text-xs font-medium text-[#121212] shadow-lg"
+          className="fixed top-24 right-4 z-[85] flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-[11px] font-medium text-[#0e1925] shadow-md"
         >
-          <CheckCircle2 className="h-4 w-4 text-[#0e9f6e]" />
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#2a92ce]" />
           <span>{toastMessage}</span>
         </div>
       ) : null}
 
       {/* 2. UAE PDPL Cookie Consent Card (Hydration-gated to prevent SSR flash) */}
       {hydrated && !cookieConsent.decided ? (
-        <div className="fixed bottom-[122px] sm:bottom-24 left-3 right-3 sm:left-6 sm:right-auto sm:max-w-sm z-50 rounded-2xl border border-black/10 bg-white/96 p-3.5 sm:p-5 text-[#121212] shadow-[0_18px_46px_rgba(18,18,18,0.18)] backdrop-blur-xl max-w-[360px] mx-auto sm:mx-0">
+        <div className="fixed bottom-[122px] sm:bottom-24 left-3 right-3 sm:left-6 sm:right-auto sm:max-w-[290px] z-50 rounded-xl border border-black/10 bg-white/96 p-3 sm:p-3.5 text-[#0e1925] shadow-[0_12px_32px_rgba(14,25,37,0.16)] backdrop-blur-xl max-w-[300px] mx-auto sm:mx-0">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#525252]">
-              <Cookie className="h-3.5 w-3.5 text-[#121212] shrink-0" />
-              <span>Privacy &amp; Cookies (UAE PDPL)</span>
+            <div className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#4a5768]">
+              <Cookie className="h-3 w-3 text-[#0e1925] shrink-0" />
+              <span>Cookies (UAE PDPL)</span>
             </div>
             <button
               type="button"
               aria-label="Close cookie banner (essential only)"
               onClick={() => updateCookieConsent({ analytics: false, preferences: true })}
-              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/[0.08] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+              className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/[0.08] text-[#0e1925] transition-colors hover:bg-[#0e1925] hover:text-white"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-3 w-3" />
             </button>
           </div>
-          <p className="mt-1.5 sm:mt-2 text-[11.5px] sm:text-xs leading-relaxed text-[#525252]">
+          <p className="mt-1 text-[11px] leading-snug text-[#4a5768]">
             Essential storage keeps your shortlist and currency working. See{" "}
-            <Link href="/cookies" className="font-medium text-[#121212] underline underline-offset-2">
+            <Link href="/cookies" className="font-medium text-[#0e1925] underline underline-offset-2">
               Cookies
             </Link>{" "}
             &amp;{" "}
-            <Link href="/privacy" className="font-medium text-[#121212] underline underline-offset-2">
+            <Link href="/privacy" className="font-medium text-[#0e1925] underline underline-offset-2">
               Privacy
             </Link>
             .
           </p>
-          <div className="mt-2.5 sm:mt-4 flex items-center gap-2">
+          <div className="mt-2 flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => updateCookieConsent({ analytics: true, preferences: true })}
-              className="flex-1 sm:flex-initial cursor-pointer rounded-full bg-[#121212] px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-white transition-colors hover:bg-[#2b2b2b]"
+              className="flex-1 cursor-pointer rounded-full bg-[#0e1925] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#22344a]"
             >
               Accept All
             </button>
             <button
               type="button"
               onClick={() => updateCookieConsent({ analytics: false, preferences: true })}
-              className="flex-1 sm:flex-initial cursor-pointer rounded-full border border-black/15 bg-[#f7f7f7] px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-[#121212] transition-colors hover:bg-[#ececec]"
+              className="flex-1 cursor-pointer rounded-full border border-black/15 bg-[#f4f8fb] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#0e1925] transition-colors hover:bg-[#e4ecf3]"
             >
               Essential Only
             </button>
@@ -314,7 +314,7 @@ export function FloatingChrome() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-2.5 w-[290px] sm:w-[340px] rounded-2xl border border-white/15 bg-[#121212]/92 p-4 text-white backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+              className="mb-2.5 w-[290px] sm:w-[340px] rounded-2xl border border-white/15 bg-[#0e1925]/92 p-4 text-white backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
             >
               <div className="grid grid-cols-2 gap-1.5">
                 {QUICK_PILL_LINKS.map((item) => (
@@ -335,7 +335,7 @@ export function FloatingChrome() {
                     setPillOpen(false);
                     setDrawerOpen(true);
                   }}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-white/80 hover:text-[#51fec0]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-white/80 hover:text-[#60c6f4]"
                 >
                   <Heart className="h-3.5 w-3.5" />
                   <span>Shortlist ({shortlistCount})</span>
@@ -345,7 +345,7 @@ export function FloatingChrome() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent("whatsapp_click", { location: "bottom_pill", desk: desk.desk })}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#51fec0] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#60c6f4] hover:underline"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5" />
                   <span>WhatsApp</span>
@@ -360,7 +360,7 @@ export function FloatingChrome() {
           onClick={() => setPillOpen((v) => !v)}
           aria-expanded={pillOpen}
           aria-label="Open quick navigation menu"
-          className="inline-flex h-11 sm:h-12 min-w-[180px] sm:min-w-[220px] cursor-pointer items-center justify-between gap-4 sm:gap-6 rounded-xl border border-white/18 bg-[#0b1522]/88 px-3.5 sm:px-4 text-xs font-medium text-white backdrop-blur-xl shadow-[0_14px_34px_rgba(8,22,38,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51fec0]/50 hover:bg-[#0b1522]/96 hover:shadow-[0_18px_42px_rgba(8,22,38,0.48)]"
+          className="inline-flex h-11 sm:h-12 min-w-[180px] sm:min-w-[220px] cursor-pointer items-center justify-between gap-4 sm:gap-6 rounded-xl border border-white/18 bg-[#0b1522]/88 px-3.5 sm:px-4 text-xs font-medium text-white backdrop-blur-xl shadow-[0_14px_34px_rgba(8,22,38,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#60c6f4]/50 hover:bg-[#0b1522]/96 hover:shadow-[0_18px_42px_rgba(8,22,38,0.48)]"
         >
           <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
             <BrandIcon tone="dark" className="h-7 sm:h-8 w-auto shrink-0" />
@@ -368,7 +368,7 @@ export function FloatingChrome() {
           </span>
           <span className="inline-flex items-center gap-1.5">
             {shortlistCount > 0 ? (
-              <span className="h-1.5 w-1.5 rounded-full bg-[#51fec0]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#60c6f4]" aria-hidden="true" />
             ) : null}
             {pillOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </span>
@@ -385,7 +385,7 @@ export function FloatingChrome() {
           onClick={() => setAssistantOpen(!assistantOpen)}
           aria-label="Open SWK Property Concierge"
           title="Ask SWK Concierge"
-          className="hidden sm:inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/80 bg-white/92 text-[#121212] shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-[#121212] hover:bg-[#121212] hover:text-[#51fec0] hover:shadow-xl"
+          className="hidden sm:inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/80 bg-white/92 text-[#0e1925] shadow-md backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#60c6f4] hover:shadow-xl"
         >
           <MessageSquare className="h-4 w-4" />
         </button>
@@ -409,14 +409,14 @@ export function FloatingChrome() {
           role="dialog"
           aria-modal="false"
           aria-label="SWK Advisory Concierge"
-          className="fixed bottom-20 right-3 sm:right-6 z-[80] flex h-[70dvh] max-h-[500px] w-[calc(100vw-1.5rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-black/12 bg-white text-[#121212] shadow-[0_24px_70px_rgba(18,18,18,0.22)]"
+          className="fixed bottom-20 right-3 sm:right-6 z-[80] flex h-[70dvh] max-h-[500px] w-[calc(100vw-1.5rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-black/12 bg-white text-[#0e1925] shadow-[0_24px_70px_rgba(14,25,37,0.22)]"
         >
-          <div className="flex items-center justify-between bg-[#121212] px-5 py-4 text-white">
+          <div className="flex items-center justify-between bg-[#0e1925] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <BrandIcon tone="dark" className="h-7 w-auto shrink-0" />
               <div>
                 <p className="text-sm font-medium">SWK Advisory Concierge</p>
-                <p className="text-[11px] text-[#8b8b8b]">
+                <p className="text-[11px] text-[#7a8797]">
                   Dubai &amp; UAE Inventory · RERA ORN {SITE.reraOrn}
                 </p>
               </div>
@@ -431,7 +431,7 @@ export function FloatingChrome() {
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#f7f7f7] p-4 text-xs">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#f4f8fb] p-4 text-xs">
             {chatMessages.map((m) => (
               <div
                 key={m.id}
@@ -440,8 +440,8 @@ export function FloatingChrome() {
                 <div
                   className={`max-w-[88%] whitespace-pre-line rounded-2xl px-4 py-3 leading-relaxed ${
                     m.role === "user"
-                      ? "bg-[#121212] text-white"
-                      : "border border-black/[0.07] bg-white text-[#121212]"
+                      ? "bg-[#0e1925] text-white"
+                      : "border border-black/[0.07] bg-white text-[#0e1925]"
                   }`}
                 >
                   {m.text}
@@ -453,7 +453,7 @@ export function FloatingChrome() {
                         key={lnk.href + lnk.label}
                         href={lnk.href}
                         onClick={() => setAssistantOpen(false)}
-                        className="rounded-full border border-black/12 bg-white px-3 py-1 text-[11px] font-medium text-[#121212] hover:bg-[#121212] hover:text-white transition-colors"
+                        className="rounded-full border border-black/12 bg-white px-3 py-1 text-[11px] font-medium text-[#0e1925] hover:bg-[#0e1925] hover:text-white transition-colors"
                       >
                         {lnk.label} →
                       </Link>
@@ -469,7 +469,7 @@ export function FloatingChrome() {
                   key={chip}
                   type="button"
                   onClick={() => sendQuery(chip)}
-                  className="cursor-pointer rounded-full border border-black/10 bg-white px-3 py-1 text-[11px] text-[#525252] hover:border-[#121212] hover:text-[#121212]"
+                  className="cursor-pointer rounded-full border border-black/10 bg-white px-3 py-1 text-[11px] text-[#4a5768] hover:border-[#0e1925] hover:text-[#0e1925]"
                 >
                   {chip}
                 </button>
@@ -477,20 +477,20 @@ export function FloatingChrome() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-black/[0.07] bg-[#f7f7f7] px-4 py-2 text-[11px] text-[#525252]">
+          <div className="flex items-center justify-between border-t border-black/[0.07] bg-[#f4f8fb] px-4 py-2 text-[11px] text-[#4a5768]">
             <span>Speak to our desk</span>
             <div className="flex items-center gap-3">
               <a
                 href={desk.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#0e9f6e] hover:underline"
+                className="font-medium text-[#2a92ce] hover:underline"
               >
                 WhatsApp
               </a>
               <a
                 href={`tel:${desk.phoneRaw}`}
-                className="inline-flex items-center gap-1 font-medium text-[#121212] hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-[#0e1925] hover:underline"
               >
                 <Phone className="h-3 w-3" />
                 Call
@@ -504,12 +504,12 @@ export function FloatingChrome() {
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               placeholder="Ask about a project, community, or DLD fees..."
-              className="flex-1 rounded-lg border border-black/12 bg-[#f7f7f7] px-3.5 py-2 text-xs text-[#121212] placeholder:text-[#8b8b8b] focus:border-[#121212] focus:outline-none"
+              className="flex-1 rounded-lg border border-black/12 bg-[#f4f8fb] px-3.5 py-2 text-xs text-[#0e1925] placeholder:text-[#7a8797] focus:border-[#0e1925] focus:outline-none"
             />
             <button
               type="submit"
               aria-label="Send message"
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-[#121212] text-white hover:bg-[#2b2b2b]"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-[#0e1925] text-white hover:bg-[#22344a]"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -520,7 +520,7 @@ export function FloatingChrome() {
       {/* 6. Saved Shortlist & Side-by-Side Comparison Drawer */}
       {drawerOpen ? (
         <div
-          className="fixed inset-0 z-[90] flex justify-end bg-[#121212]/45 backdrop-blur-xs"
+          className="fixed inset-0 z-[90] flex justify-end bg-[#0e1925]/45 backdrop-blur-xs"
           onClick={() => setDrawerOpen(false)}
         >
           <div
@@ -528,14 +528,14 @@ export function FloatingChrome() {
             aria-modal="true"
             aria-label="Shortlist and Property Comparison"
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-3xl flex-col bg-white text-[#121212] border-l border-black/10 shadow-2xl"
+            className="flex h-full w-full max-w-3xl flex-col bg-white text-[#0e1925] border-l border-black/10 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-black/[0.08] bg-[#f7f7f7] px-6 py-5">
+            <div className="flex items-center justify-between border-b border-black/[0.08] bg-[#f4f8fb] px-6 py-5">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
                   CLIENT WORKSPACE
                 </p>
-                <h3 className="mt-1 text-xl font-medium tracking-[-0.02em] text-[#121212]">
+                <h3 className="mt-1 text-xl font-medium tracking-[-0.02em] text-[#0e1925]">
                   Shortlist ({savedListings.length}) &amp; Compare ({comparedListings.length}/4)
                 </h3>
               </div>
@@ -543,7 +543,7 @@ export function FloatingChrome() {
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close shortlist drawer"
-                className="cursor-pointer rounded-full border border-black/12 bg-white p-2 text-[#525252] hover:text-[#121212]"
+                className="cursor-pointer rounded-full border border-black/12 bg-white p-2 text-[#4a5768] hover:text-[#0e1925]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -552,8 +552,8 @@ export function FloatingChrome() {
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
               <div>
                 <div className="mb-3 flex items-center justify-between">
-                  <h4 className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
-                    <Scale className="h-4 w-4 text-[#121212]" />
+                  <h4 className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+                    <Scale className="h-4 w-4 text-[#0e1925]" />
                     <span>Side-by-Side Comparison</span>
                   </h4>
                   {comparedListings.length > 0 ? (
@@ -569,13 +569,13 @@ export function FloatingChrome() {
                 </div>
 
                 {comparedListings.length === 0 ? (
-                  <div className="rounded-2xl border border-black/[0.07] bg-[#f7f7f7] p-6 text-center text-xs text-[#525252]">
+                  <div className="rounded-2xl border border-black/[0.07] bg-[#f4f8fb] p-6 text-center text-xs text-[#4a5768]">
                     Tap the compare icon on any property card to compare prices, areas, service charges, and payment schedules side by side.
                   </div>
                 ) : (
                   <div className="overflow-x-auto rounded-2xl border border-black/[0.08]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#f7f7f7] text-[#121212]">
+                      <thead className="bg-[#f4f8fb] text-[#0e1925]">
                         <tr>
                           <th className="p-3 font-medium">Metric</th>
                           {comparedListings.map((item) => (
@@ -592,7 +592,7 @@ export function FloatingChrome() {
                                   type="button"
                                   aria-label={`Remove ${item.title} from comparison`}
                                   onClick={() => toggleCompare(item.slug)}
-                                  className="cursor-pointer text-[#8b8b8b] hover:text-[#121212]"
+                                  className="cursor-pointer text-[#7a8797] hover:text-[#0e1925]"
                                 >
                                   <X className="h-3.5 w-3.5" />
                                 </button>
@@ -603,15 +603,15 @@ export function FloatingChrome() {
                       </thead>
                       <tbody className="divide-y divide-black/[0.06]">
                         <tr>
-                          <td className="p-3 text-[#8b8b8b]">Price</td>
+                          <td className="p-3 text-[#7a8797]">Price</td>
                           {comparedListings.map((item) => (
-                            <td key={item.slug} className="p-3 font-medium text-[#121212]">
+                            <td key={item.slug} className="p-3 font-medium text-[#0e1925]">
                               {formatPrice(item.priceAed)}
                             </td>
                           ))}
                         </tr>
                         <tr>
-                          <td className="p-3 text-[#8b8b8b]">Location</td>
+                          <td className="p-3 text-[#7a8797]">Location</td>
                           {comparedListings.map((item) => (
                             <td key={item.slug} className="p-3">
                               {item.community} · {item.developer}
@@ -619,7 +619,7 @@ export function FloatingChrome() {
                           ))}
                         </tr>
                         <tr>
-                          <td className="p-3 text-[#8b8b8b]">Specs</td>
+                          <td className="p-3 text-[#7a8797]">Specs</td>
                           {comparedListings.map((item) => (
                             <td key={item.slug} className="p-3">
                               {item.bedrooms === 0 ? "Studio" : `${item.bedrooms} BR`} · {item.bathrooms} Bath · {formatArea(item.areaSqFt)}
@@ -627,7 +627,7 @@ export function FloatingChrome() {
                           ))}
                         </tr>
                         <tr>
-                          <td className="p-3 text-[#8b8b8b]">Handover / Plan</td>
+                          <td className="p-3 text-[#7a8797]">Handover / Plan</td>
                           {comparedListings.map((item) => (
                             <td key={item.slug} className="p-3">
                               {item.paymentPlan || item.handover}
@@ -641,12 +641,12 @@ export function FloatingChrome() {
               </div>
 
               <div>
-                <h4 className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#8b8b8b]">
-                  <Heart className="h-4 w-4 text-[#121212]" />
+                <h4 className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+                  <Heart className="h-4 w-4 text-[#0e1925]" />
                   <span>Saved Shortlist</span>
                 </h4>
                 {savedListings.length === 0 ? (
-                  <div className="rounded-2xl border border-black/[0.07] bg-[#f7f7f7] p-6 text-center text-xs text-[#525252]">
+                  <div className="rounded-2xl border border-black/[0.07] bg-[#f4f8fb] p-6 text-center text-xs text-[#4a5768]">
                     No properties saved yet. Tap the heart icon on any listing to build your shortlist.
                   </div>
                 ) : (
@@ -654,20 +654,20 @@ export function FloatingChrome() {
                     {savedListings.map((item) => (
                       <div
                         key={item.slug}
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-[#f7f7f7] p-4"
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-[#f4f8fb] p-4"
                       >
                         <div className="min-w-0">
                           <Link
                             href={`/properties/${item.slug}`}
                             onClick={() => setDrawerOpen(false)}
-                            className="block truncate text-sm font-medium text-[#121212] hover:underline"
+                            className="block truncate text-sm font-medium text-[#0e1925] hover:underline"
                           >
                             {item.title}
                           </Link>
-                          <p className="mt-0.5 text-xs font-medium text-[#525252]">
+                          <p className="mt-0.5 text-xs font-medium text-[#4a5768]">
                             {formatPrice(item.priceAed)}
                           </p>
-                          <p className="text-[11px] text-[#8b8b8b]">
+                          <p className="text-[11px] text-[#7a8797]">
                             {item.community} · {item.reference}
                           </p>
                         </div>
@@ -675,7 +675,7 @@ export function FloatingChrome() {
                           type="button"
                           onClick={() => toggleSaved(item.slug)}
                           aria-label="Remove from shortlist"
-                          className="cursor-pointer rounded-full p-2 text-[#8b8b8b] hover:text-rose-600"
+                          className="cursor-pointer rounded-full p-2 text-[#7a8797] hover:text-rose-600"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -686,14 +686,14 @@ export function FloatingChrome() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] bg-[#f7f7f7] px-6 py-4">
-              <span className="text-xs text-[#525252]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] bg-[#f4f8fb] px-6 py-4">
+              <span className="text-xs text-[#4a5768]">
                 Request DLD cost sheets &amp; floor plans for your shortlist
               </span>
               <Link
                 href="/contact"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-full bg-[#121212] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white hover:bg-[#2b2b2b]"
+                className="rounded-full bg-[#0e1925] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white hover:bg-[#22344a]"
               >
                 Send to Advisory Desk
               </Link>

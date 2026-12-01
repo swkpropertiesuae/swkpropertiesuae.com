@@ -107,13 +107,13 @@ export default function ListYourPropertyPage() {
                 key={s.num}
                 className={`rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7 ${s.offset}`}
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[#cfcfcf] font-mono text-xs font-medium text-[#121212]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[#c8d3de] font-mono text-xs font-medium text-[#0e1925]">
                   {s.num}
                 </span>
-                <h2 className="mt-8 text-xl font-medium tracking-[-0.025em] text-[#121212]">
+                <h2 className="mt-8 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
                   {s.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#737373]">{s.desc}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#687586]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -130,7 +130,7 @@ export default function ListYourPropertyPage() {
               muted="for Form A & Trakheesi"
               size="md"
             />
-            <p className="text-sm leading-relaxed text-[#525252]">
+            <p className="text-sm leading-relaxed text-[#4a5768]">
               Do not upload IDs or Title Deeds via this web form. Once our advisor contacts you, we verify documents directly through official RERA / Dubai REST channels.
             </p>
             <div className="space-y-3">
@@ -139,11 +139,11 @@ export default function ListYourPropertyPage() {
                   key={doc.title}
                   className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5"
                 >
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#121212]">
-                    <Check className="h-4 w-4 text-[#0e9f6e]" />
+                  <div className="flex items-center gap-2 text-sm font-medium text-[#0e1925]">
+                    <Check className="h-4 w-4 text-[#2a92ce]" />
                     <span>{doc.title}</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#737373]">{doc.detail}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#687586]">{doc.detail}</p>
                 </div>
               ))}
             </div>

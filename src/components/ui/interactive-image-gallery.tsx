@@ -94,7 +94,7 @@ export function InteractiveImageGallery({
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-3.5 text-white">
                     <div className="min-w-0">
                       {item.sublabel ? (
-                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#51fec0] truncate">
+                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#60c6f4] truncate">
                           {item.sublabel}
                         </span>
                       ) : null}
@@ -102,7 +102,7 @@ export function InteractiveImageGallery({
                         {item.label}
                       </span>
                     </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/85 transition-transform sm:group-hover:translate-x-0.5 sm:group-hover:-translate-y-0.5 sm:group-hover:text-[#51fec0]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/85 transition-transform sm:group-hover:translate-x-0.5 sm:group-hover:-translate-y-0.5 sm:group-hover:text-[#60c6f4]" />
                   </div>
                 ) : null}
               </Link>
@@ -121,7 +121,7 @@ export function InteractiveImageGallery({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08131f]/80 via-transparent to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 text-white">
                       {item.sublabel ? (
-                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#51fec0]">
+                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#60c6f4]">
                           {item.sublabel}
                         </span>
                       ) : null}
@@ -145,11 +145,11 @@ export function InteractiveImageGallery({
           >
             <CardContent className="p-4 sm:p-6">
               {item.eyebrow ? (
-                <p className="mb-1.5 sm:mb-2 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1b6aa7]">
+                <p className="mb-1.5 sm:mb-2 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1c75ab]">
                   {item.eyebrow}
                 </p>
               ) : null}
-              <p className="text-[13.5px] sm:text-[14.5px] leading-[1.58] font-medium text-[#121212]">
+              <p className="text-[13.5px] sm:text-[14.5px] leading-[1.58] font-medium text-[#0e1925]">
                 {item.text}
               </p>
             </CardContent>

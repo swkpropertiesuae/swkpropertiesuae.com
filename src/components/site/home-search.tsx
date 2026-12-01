@@ -44,7 +44,7 @@ const T = {
 const BED_VALUES = ["", "0", "1", "2", "3", "4"];
 
 const fieldClass =
-  "h-12 w-full cursor-pointer appearance-none rounded-xl border border-black/10 bg-white px-3.5 text-sm text-[#121212] outline-none transition-colors focus:border-[#121212]";
+  "h-12 w-full cursor-pointer appearance-none rounded-xl border border-black/10 bg-white px-3.5 text-sm text-[#0e1925] outline-none transition-colors focus:border-[#0e1925]";
 
 /** Homepage property search: purpose tabs, then area, beds and budget, sent to /properties as URL filters. */
 export function HomeSearch({ locale = "en" }: { locale?: Locale }) {
@@ -103,7 +103,7 @@ export function HomeSearch({ locale = "en" }: { locale?: Locale }) {
             aria-selected={purpose === t.id}
             onClick={() => choosePurpose(t.id)}
             className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-              purpose === t.id ? "bg-[#121212] text-white" : "text-[#525252] hover:text-[#121212]"
+              purpose === t.id ? "bg-[#0e1925] text-white" : "text-[#4a5768] hover:text-[#0e1925]"
             }`}
           >
             {t.label}
@@ -142,7 +142,7 @@ export function HomeSearch({ locale = "en" }: { locale?: Locale }) {
 
         <button
           type="submit"
-          className="col-span-2 sm:col-span-1 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#121212] px-6 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#0e9f6e]"
+          className="col-span-2 sm:col-span-1 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0e1925] px-6 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#2a92ce]"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           {t.search}

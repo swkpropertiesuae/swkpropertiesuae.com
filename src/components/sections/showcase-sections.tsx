@@ -20,7 +20,7 @@ const SPOTLIGHT_DESTINATIONS = [
       "Private waterfront villa clusters framed by shimmering freshwater lagoons and lush landscaped boardwalks across New Dubai.",
     image: "/img/projects/nakheel/jumeirah-islands.webp",
     href: "/off-plan/jumeirah-islands",
-    gradientClass: "from-[#7dd3fc] via-[#e0f2fe] to-[#51fec0]",
+    gradientClass: "from-[#60c6f4] via-[#e0f2fe] to-[#60c6f4]",
   },
   {
     titleTop: "CREEK",
@@ -30,7 +30,7 @@ const SPOTLIGHT_DESTINATIONS = [
       "Waterfront towers overlooking the Ras Al Khor skyline sanctuary, private creek marina promenade, and future central park.",
     image: "/img/projects/emaar/grove-ridge.webp",
     href: "/off-plan/grove-ridge",
-    gradientClass: "from-[#93c5fd] via-[#c7d2fe] to-[#67e8f9]",
+    gradientClass: "from-[#8fd5f7] via-[#c7d2fe] to-[#60c6f4]",
   },
   {
     titleTop: "VELA",
@@ -40,7 +40,7 @@ const SPOTLIGHT_DESTINATIONS = [
       "Architectural waterfront residences curated by Dorchester Collection along Marasi Bay with cantilevered marina sky pools.",
     image: "/img/projects/omniyat/vela.webp",
     href: "/off-plan/vela",
-    gradientClass: "from-[#67e8f9] via-[#a5f3fc] to-[#51fec0]",
+    gradientClass: "from-[#60c6f4] via-[#a5f3fc] to-[#60c6f4]",
   },
 ];
 

@@ -51,7 +51,7 @@ export function AvenloPreloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none fixed inset-0 z-[120] flex flex-col items-center justify-between bg-[#121212] px-6 py-10 text-white"
+          className="pointer-events-none fixed inset-0 z-[120] flex flex-col items-center justify-between bg-[#0e1925] px-6 py-10 text-white"
           aria-hidden="true"
         >
           <div className="text-[11px] font-medium uppercase tracking-[0.26em] text-white/45">

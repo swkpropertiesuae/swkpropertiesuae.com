@@ -93,13 +93,13 @@ export default function ArabicHomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden pt-14 pb-12 sm:pt-20">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8 text-center">
-          <p className="text-sm text-[#525252]">
-            <Link href="/" hrefLang="en" className="underline underline-offset-4 hover:text-[#121212]">
+          <p className="text-sm text-[#4a5768]">
+            <Link href="/" hrefLang="en" className="underline underline-offset-4 hover:text-[#0e1925]">
               English
             </Link>
           </p>
           <div className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/72 px-4 py-1.5 shadow-[0_8px_24px_rgba(12,56,96,0.08)] backdrop-blur-xl">
-            <span className="h-2 w-2 rounded-full bg-[#0e9f6e]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#2a92ce]" aria-hidden="true" />
             <span className="text-xs font-semibold text-[#0c233a]">
               وسيط عقاري مرخّص من مؤسسة التنظيم العقاري (ريرا) · رقم المكتب {ltr(SITE.orn)}
             </span>
@@ -114,13 +114,13 @@ export default function ArabicHomePage() {
           <div className="mt-9">
             <HomeSearch locale="ar" />
           </div>
-          <p className="mt-3 text-xs text-[#737373]">تفاصيل العقارات معروضة باللغة الإنجليزية.</p>
+          <p className="mt-3 text-xs text-[#687586]">تفاصيل العقارات معروضة باللغة الإنجليزية.</p>
         </div>
       </section>
 
       {/* Services */}
       <section className="mx-auto max-w-[1260px] px-4 py-14 sm:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-[#121212]">خدماتنا</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-[#0e1925]">خدماتنا</h2>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ Icon, title, text, href }) => (
             <Link
@@ -128,9 +128,9 @@ export default function ArabicHomePage() {
               href={href}
               className="group rounded-2xl border border-white/85 bg-white/86 p-6 shadow-[0_14px_40px_rgba(12,56,96,0.08)] backdrop-blur-xl transition-transform hover:-translate-y-1"
             >
-              <Icon className="h-6 w-6 text-[#0e9f6e]" aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-semibold text-[#121212]">{title}</h3>
-              <p className="mt-2 text-[15px] leading-[1.8] text-[#525252]">{text}</p>
+              <Icon className="h-6 w-6 text-[#2a92ce]" aria-hidden="true" />
+              <h3 className="mt-4 text-lg font-semibold text-[#0e1925]">{title}</h3>
+              <p className="mt-2 text-[15px] leading-[1.8] text-[#4a5768]">{text}</p>
             </Link>
           ))}
         </div>
@@ -144,7 +144,7 @@ export default function ArabicHomePage() {
             ["في قلب دبي", "مكتبنا في الطابق 25، مبنى الصقر، شارع الشيخ زايد."],
             ["فريق متعدد اللغات", "مستشارون يتحدثون العربية والإنجليزية والفرنسية والهندية والأردية والبنغالية وغيرها."],
           ].map(([t, d]) => (
-            <div key={t} className="rounded-2xl bg-[#121212] p-6 text-white">
+            <div key={t} className="rounded-2xl bg-[#0e1925] p-6 text-white">
               <h3 className="text-lg font-semibold">{t}</h3>
               <p className="mt-2 text-[15px] leading-[1.8] text-white/80">{d}</p>
             </div>
@@ -154,15 +154,15 @@ export default function ArabicHomePage() {
 
       {/* Desks */}
       <section className="mx-auto max-w-[1260px] px-4 py-14 sm:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-[#121212]">تواصل مع المكتب المناسب</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-[#0e1925]">تواصل مع المكتب المناسب</h2>
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {[
             { d: sales, title: "مكتب المبيعات", scope: "مشاريع على الخارطة، السوق الثانوي، التسليم، التمويل العقاري", msg: salesMsg },
             { d: general, title: "مكتب الإيجار والاستفسارات العامة", scope: "الإيجار، الملاك، إدارة العقارات، الاستفسارات العامة", msg: generalMsg },
           ].map(({ d, title, scope, msg }) => (
             <div key={title} className="rounded-2xl border border-black/[0.08] bg-white p-6">
-              <h3 className="text-lg font-semibold text-[#121212]">{title}</h3>
-              <p className="mt-1 text-sm text-[#525252]">{scope}</p>
+              <h3 className="text-lg font-semibold text-[#0e1925]">{title}</h3>
+              <p className="mt-1 text-sm text-[#4a5768]">{scope}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={`${d.whatsappUrl}?text=${msg}`}
@@ -174,7 +174,7 @@ export default function ArabicHomePage() {
                 </a>
                 <a
                   href={`tel:${d.phoneRaw}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold text-[#121212]"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold text-[#0e1925]"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" /> {ltr(d.phone)}
                 </a>
@@ -182,9 +182,9 @@ export default function ArabicHomePage() {
             </div>
           ))}
         </div>
-        <p className="mt-5 text-sm text-[#525252]">
+        <p className="mt-5 text-sm text-[#4a5768]">
           ساعات العمل: الاثنين إلى الجمعة 10:00 – 19:00 · السبت 10:00 – 16:00 · الأحد مغلق (بتوقيت الإمارات).{" "}
-          <Link href="/ar/contact" className="font-semibold text-[#121212] underline underline-offset-4">
+          <Link href="/ar/contact" className="font-semibold text-[#0e1925] underline underline-offset-4">
             كل طرق التواصل
           </Link>
         </p>
@@ -192,12 +192,12 @@ export default function ArabicHomePage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-[1260px] px-4 pb-20 pt-6 sm:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-[#121212]">أسئلة شائعة</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-[#0e1925]">أسئلة شائعة</h2>
         <div className="mt-6 divide-y divide-black/[0.08] rounded-2xl border border-black/[0.08] bg-white">
           {FAQS.map((f) => (
             <details key={f.q} className="group p-5">
-              <summary className="cursor-pointer list-none text-[17px] font-semibold text-[#121212]">{f.q}</summary>
-              <p className="mt-3 text-[15px] leading-[1.9] text-[#525252]">{f.a}</p>
+              <summary className="cursor-pointer list-none text-[17px] font-semibold text-[#0e1925]">{f.q}</summary>
+              <p className="mt-3 text-[15px] leading-[1.9] text-[#4a5768]">{f.a}</p>
             </details>
           ))}
         </div>

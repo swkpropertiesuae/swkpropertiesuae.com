@@ -23,17 +23,17 @@ const SIZE_CLASSES: Record<BracketSize, string> = {
 
 const SURFACE_CLASSES: Record<BracketVariant, string> = {
   light:
-    "bg-white/90 text-[#121212] backdrop-blur-md shadow-[0_10px_28px_rgba(12,56,96,0.1)] hover:-translate-y-0.5 hover:bg-[#121212] hover:text-white hover:shadow-[0_16px_36px_rgba(12,35,58,0.28)] active:translate-y-0 active:scale-[0.98]",
+    "bg-white/90 text-[#0e1925] backdrop-blur-md shadow-[0_10px_28px_rgba(12,56,96,0.1)] hover:-translate-y-0.5 hover:bg-[#0e1925] hover:text-white hover:shadow-[0_16px_36px_rgba(12,35,58,0.28)] active:translate-y-0 active:scale-[0.98]",
   dark:
-    "bg-[#121212]/88 text-white backdrop-blur-md hover:-translate-y-0.5 hover:bg-[#51fec0] hover:text-[#0a1624] hover:shadow-[0_14px_34px_rgba(81,254,192,0.3)] active:translate-y-0 active:scale-[0.98]",
+    "bg-[#0e1925]/88 text-white backdrop-blur-md hover:-translate-y-0.5 hover:bg-[#60c6f4] hover:text-[#0a1624] hover:shadow-[0_14px_34px_rgba(96,198,244,0.3)] active:translate-y-0 active:scale-[0.98]",
   white:
-    "bg-white text-[#121212] shadow-[0_10px_28px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 hover:bg-[#51fec0] hover:text-[#0a1624] hover:shadow-[0_16px_38px_rgba(81,254,192,0.34)] active:translate-y-0 active:scale-[0.98]",
+    "bg-white text-[#0e1925] shadow-[0_10px_28px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 hover:bg-[#60c6f4] hover:text-[#0a1624] hover:shadow-[0_16px_38px_rgba(96,198,244,0.34)] active:translate-y-0 active:scale-[0.98]",
 };
 
 const BRACKET_BORDER: Record<BracketVariant, string> = {
-  light: "border-[#0b2640]/35 group-hover/brk:border-[#51fec0]",
-  dark: "border-white/45 group-hover/brk:border-[#51fec0]",
-  white: "border-white/60 group-hover/brk:border-[#51fec0]",
+  light: "border-[#0b2640]/35 group-hover/brk:border-[#60c6f4]",
+  dark: "border-white/45 group-hover/brk:border-[#60c6f4]",
+  white: "border-white/60 group-hover/brk:border-[#60c6f4]",
 };
 
 function CornerTicks({ variant }: { variant: BracketVariant }) {
@@ -103,7 +103,7 @@ export function BracketLink({
 
   const innerClass = cn(
     "group/brk relative inline-flex items-center justify-center gap-2 font-medium uppercase whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4",
-    variant === "light" ? "focus-visible:outline-[#121212]" : "focus-visible:outline-[#51fec0]",
+    variant === "light" ? "focus-visible:outline-[#0e1925]" : "focus-visible:outline-[#60c6f4]",
     SIZE_CLASSES[size],
     SURFACE_CLASSES[variant],
     fullWidth && "w-full",
@@ -173,7 +173,7 @@ export function BracketButton({
       onClick={onClick}
       aria-label={ariaLabel}
       className={cn(
-        "group/brk relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium uppercase whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]",
+        "group/brk relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium uppercase whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e1925]",
         SIZE_CLASSES[size],
         SURFACE_CLASSES[variant],
         fullWidth && "w-full",

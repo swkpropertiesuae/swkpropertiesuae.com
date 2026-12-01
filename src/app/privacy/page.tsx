@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
 
       <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-10 text-[15px] leading-[1.75] text-[#334155]">
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             1. Who We Are &amp; Regulatory Scope
           </h2>
           <p className="mt-3">
@@ -50,19 +50,19 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             2. Personal Data We Collect
           </h2>
           <ul className="mt-3 list-disc pl-5 space-y-2">
             <li>
-              <strong className="font-medium text-[#121212]">Enquiry &amp; Viewing Data:</strong> Full name, phone/WhatsApp number, email address, property interest, preferred viewing dates/times (GST), and optional budget notes when you submit a form or subscribe to monthly launch notes.
+              <strong className="font-medium text-[#0e1925]">Enquiry &amp; Viewing Data:</strong> Full name, phone/WhatsApp number, email address, property interest, preferred viewing dates/times (GST), and optional budget notes when you submit a form or subscribe to monthly launch notes.
             </li>
             <li>
-              <strong className="font-medium text-[#121212]">Regulatory Transaction Documents (Offline / Secure Channels Only):</strong> When you formally instruct SWK to buy, sell, or lease a property, Dubai Land Department (DLD) and UAE Anti-Money Laundering (AML) regulations require identity, passport, Emirates ID, or Title Deed verification through official channels. Never send passport scans or banking details through website forms or chat.
+              <strong className="font-medium text-[#0e1925]">Regulatory Transaction Documents (Offline / Secure Channels Only):</strong> When you formally instruct SWK to buy, sell, or lease a property, Dubai Land Department (DLD) and UAE Anti-Money Laundering (AML) regulations require identity, passport, Emirates ID, or Title Deed verification through official channels. Never send passport scans or banking details through website forms or chat.
             </li>
             <li>
-              <strong className="font-medium text-[#121212]">Technical &amp; Attribution Data:</strong> First-touch and latest-touch referral parameters (UTM tags), display preferences stored in your browser, and—only where you grant consent via{" "}
-              <Link href="/cookies" className="text-[#121212] underline underline-offset-4">
+              <strong className="font-medium text-[#0e1925]">Technical &amp; Attribution Data:</strong> First-touch and latest-touch referral parameters (UTM tags), display preferences stored in your browser, and—only where you grant consent via{" "}
+              <Link href="/cookies" className="text-[#0e1925] underline underline-offset-4">
                 Cookie Settings
               </Link>
               —anonymous page interaction events.
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             3. Lawful Basis &amp; Purpose of Processing
           </h2>
           <p className="mt-3">
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             4. Data Sharing &amp; Cross-Border Safeguards
           </h2>
           <p className="mt-3">
@@ -92,16 +92,16 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             5. Data Retention &amp; Your Rights Under UAE PDPL
           </h2>
           <p className="mt-3">
             Website enquiry records that do not progress to a regulated real estate transaction are retained for up to 24 months unless you request earlier deletion. Tax invoices and accounting records are kept as required by UAE tax law. You may request access to, correction of, or erasure of your personal data, or withdraw marketing consent at any time by emailing{" "}
-            <a href={`mailto:${SITE.email}`} className="text-[#121212] underline underline-offset-4">
+            <a href={`mailto:${SITE.email}`} className="text-[#0e1925] underline underline-offset-4">
               {SITE.email}
             </a>{" "}
             or calling{" "}
-            <a href={`tel:${SITE.phoneTel}`} className="text-[#121212] underline underline-offset-4">
+            <a href={`tel:${SITE.phoneTel}`} className="text-[#0e1925] underline underline-offset-4">
               {SITE.phone}
             </a>
             .
@@ -109,22 +109,22 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             6. Service Providers (Processors)
           </h2>
           <ul className="mt-3 list-disc pl-5 space-y-2">
-            <li><strong className="font-medium text-[#121212]">Hosting &amp; security:</strong> Cloudflare (website delivery, DDoS protection, encrypted storage of enquiry records).</li>
-            <li><strong className="font-medium text-[#121212]">Enquiry handling:</strong> Email and CRM providers used solely to respond to and manage your enquiry.</li>
-            <li><strong className="font-medium text-[#121212]">Maps:</strong> Google Maps embeds on contact, community, and property pages. Google may set cookies when a map loads.</li>
-            <li><strong className="font-medium text-[#121212]">Analytics (with consent only):</strong> Google Tag Manager and Google Analytics configured in Google Consent Mode v2, remaining disabled until you accept analytics cookies.</li>
-            <li><strong className="font-medium text-[#121212]">Messaging:</strong> WhatsApp (Meta) when you choose to message us there; Meta&apos;s own privacy policy applies.</li>
-            <li><strong className="font-medium text-[#121212]">AI service providers:</strong> our software may use AI to draft replies or summarise notes. Phone numbers, identity numbers, bank details and email addresses are removed before any request is sent, and we do not use AI providers that store data without adequate safeguards.</li>
-            <li><strong className="font-medium text-[#121212]">Phone calls:</strong> if our AI receptionist answers your call, you are told at the start and what you say is transcribed to pass your request to an advisor; transcripts are deleted after 90 days.</li>
+            <li><strong className="font-medium text-[#0e1925]">Hosting &amp; security:</strong> Cloudflare (website delivery, DDoS protection, encrypted storage of enquiry records).</li>
+            <li><strong className="font-medium text-[#0e1925]">Enquiry handling:</strong> Email and CRM providers used solely to respond to and manage your enquiry.</li>
+            <li><strong className="font-medium text-[#0e1925]">Maps:</strong> Google Maps embeds on contact, community, and property pages. Google may set cookies when a map loads.</li>
+            <li><strong className="font-medium text-[#0e1925]">Analytics (with consent only):</strong> Google Tag Manager and Google Analytics configured in Google Consent Mode v2, remaining disabled until you accept analytics cookies.</li>
+            <li><strong className="font-medium text-[#0e1925]">Messaging:</strong> WhatsApp (Meta) when you choose to message us there; Meta&apos;s own privacy policy applies.</li>
+            <li><strong className="font-medium text-[#0e1925]">AI service providers:</strong> our software may use AI to draft replies or summarise notes. Phone numbers, identity numbers, bank details and email addresses are removed before any request is sent, and we do not use AI providers that store data without adequate safeguards.</li>
+            <li><strong className="font-medium text-[#0e1925]">Phone calls:</strong> if our AI receptionist answers your call, you are told at the start and what you say is transcribed to pass your request to an advisor; transcripts are deleted after 90 days.</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             7. Anti-Money-Laundering (AML) Records
           </h2>
           <p className="mt-3">
@@ -133,12 +133,12 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+          <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             8. Security, Children &amp; Complaints
           </h2>
           <p className="mt-3">
             Data is transmitted over HTTPS and restricted to authorised SWK personnel. This website is intended for adults aged 18 and over. If you have concerns regarding data handling, contact{" "}
-            <a href={`mailto:${SITE.email}`} className="text-[#121212] underline underline-offset-4">
+            <a href={`mailto:${SITE.email}`} className="text-[#0e1925] underline underline-offset-4">
               {SITE.email}
             </a>{" "}
             or the UAE Data Office.

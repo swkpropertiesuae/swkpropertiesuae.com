@@ -60,7 +60,7 @@ export default function ServicesPage() {
       />
 
       {/* Avenlo Dark Numbered 01-08 Interactive List */}
-      <section className="bg-[#121212] py-20 sm:py-24 text-white">
+      <section className="bg-[#0e1925] py-20 sm:py-24 text-white">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -73,7 +73,7 @@ export default function ServicesPage() {
               />
             </div>
             <div className="text-left sm:text-right">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8b8b8b]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
                 DESKS
               </p>
               <p className="mt-1 text-3xl font-medium tracking-[-0.04em] text-white tabular-nums">
@@ -90,28 +90,28 @@ export default function ServicesPage() {
                 className="group grid grid-cols-1 items-center gap-6 py-8 sm:py-10 md:grid-cols-12 transition-colors hover:bg-white/[0.02]"
               >
                 <div className="md:col-span-5 flex items-baseline gap-6">
-                  <span className="font-mono text-sm text-[#8b8b8b]">
+                  <span className="font-mono text-sm text-[#7a8797]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#51fec0]">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#60c6f4]">
                       {svc.eyebrow}
                     </p>
-                    <h2 className="mt-1 text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white group-hover:text-[#51fec0] transition-colors">
+                    <h2 className="mt-1 text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white group-hover:text-[#60c6f4] transition-colors">
                       {svc.title}
                     </h2>
                   </div>
                 </div>
-                <ul className="md:col-span-5 space-y-1.5 text-sm text-[#a7a7a7]">
+                <ul className="md:col-span-5 space-y-1.5 text-sm text-[#9ba7b4]">
                   {svc.scope.slice(0, 3).map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="text-[#8b8b8b]">+</span>
+                      <span className="text-[#7a8797]">+</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="md:col-span-2 flex md:justify-end">
-                  <span className="inline-flex h-14 w-12 items-center justify-center rounded-xl bg-[#1e1e1e] text-white transition-colors group-hover:bg-[#51fec0] group-hover:text-[#121212]">
+                  <span className="inline-flex h-14 w-12 items-center justify-center rounded-xl bg-[#162436] text-white transition-colors group-hover:bg-[#60c6f4] group-hover:text-[#0e1925]">
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -127,9 +127,9 @@ export default function ServicesPage() {
           {PROCESS_TAGS.map((tag, i) => (
             <span
               key={tag}
-              className="rounded-full border border-black/10 bg-[#f7f7f7] px-4 py-2 text-xs font-medium text-[#121212]"
+              className="rounded-full border border-black/10 bg-[#f4f8fb] px-4 py-2 text-xs font-medium text-[#0e1925]"
             >
-              <span className="mr-2 font-mono text-[#8b8b8b]">0{i + 1}</span>
+              <span className="mr-2 font-mono text-[#7a8797]">0{i + 1}</span>
               {tag}
             </span>
           ))}

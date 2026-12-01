@@ -25,15 +25,15 @@ export function ListingDisclaimer({
       className={`rounded-2xl border border-black/[0.08] bg-white/82 px-5 py-4 text-xs leading-relaxed text-[#475569] shadow-xs backdrop-blur-xl ${className}`}
     >
       <div className="flex items-start gap-3">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0e9f6e]" aria-hidden="true" />
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" aria-hidden="true" />
         <p>
-          <strong className="font-semibold text-[#121212]">
+          <strong className="font-semibold text-[#0e1925]">
             Developer Pricing &amp; Current Market Conditions Notice ({SITE.rera}):
           </strong>{" "}
           {detail}{" "}
           <Link
             href="/terms"
-            className="font-semibold text-[#121212] underline underline-offset-4 hover:text-[#0e9f6e]"
+            className="font-semibold text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]"
           >
             Read Full Terms &amp; Conditions
           </Link>

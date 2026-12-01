@@ -13,7 +13,7 @@ function safeNonNegative(v: number): number {
   return Number.isFinite(v) && v > 0 ? v : 0;
 }
 
-/** Avenlo-inspired monochrome + #51FEC0 mint SVG Donut Chart for #121212 obsidian cards. */
+/** Avenlo-inspired navy + Sky Blue (#60C6F4) SVG donut chart for Deep Navy (#0E1925) cards. */
 export function DonutChart({ slices }: { slices: DonutSlice[] }) {
   const cleanSlices = slices.map((s) => ({ ...s, value: safeNonNegative(s.value) }));
   const activeCount = cleanSlices.filter((s) => s.value > 0).length;
@@ -76,7 +76,7 @@ export function DonutChart({ slices }: { slices: DonutSlice[] }) {
       <div className="w-full space-y-3 text-sm">
         {cleanSlices.map((slice) => (
           <div key={slice.label} className="flex items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2.5 text-[#a7a7a7]">
+            <span className="inline-flex items-center gap-2.5 text-[#9ba7b4]">
               <span
                 className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
                 style={{ backgroundColor: slice.color }}
@@ -106,7 +106,7 @@ export function ObsidianBarChart({
       {cleanBars.map((bar) => (
         <div key={bar.label} className="space-y-1.5">
           <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="text-[#a7a7a7]">{bar.label}</span>
+            <span className="text-[#9ba7b4]">{bar.label}</span>
             <span className="font-medium text-white tabular-nums shrink-0">{bar.display}</span>
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">

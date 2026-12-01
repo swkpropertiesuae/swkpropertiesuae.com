@@ -345,8 +345,8 @@ function PropertiesExplorer() {
                 onClick={() => applyQuickPill(pill.id)}
                 className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-[#121212] text-white"
-                    : "border border-black/10 bg-white text-[#525252] hover:border-[#121212] hover:text-[#121212]"
+                    ? "bg-[#0e1925] text-white"
+                    : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925] hover:text-[#0e1925]"
                 }`}
               >
                 {pill.label}
@@ -359,14 +359,14 @@ function PropertiesExplorer() {
         <div className="mt-8 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
             <div className="relative lg:col-span-4">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8b8b8b]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7a8797]" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search tower, community, developer or ref..."
                 aria-label="Search properties"
-                className="w-full rounded-lg border border-black/10 bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#121212] placeholder:text-[#a7a7a7] focus:border-[#121212] focus:outline-none"
+                className="w-full rounded-lg border border-black/10 bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#0e1925] placeholder:text-[#9ba7b4] focus:border-[#0e1925] focus:outline-none"
               />
             </div>
 
@@ -374,7 +374,7 @@ function PropertiesExplorer() {
               aria-label="Filter by community"
               value={community}
               onChange={(e) => setCommunity(e.target.value)}
-              className="lg:col-span-2 rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-[#121212] focus:border-[#121212] focus:outline-none"
+              className="lg:col-span-2 rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
             >
               <option value="">All Communities</option>
               {communities.map((c) => (
@@ -388,7 +388,7 @@ function PropertiesExplorer() {
               aria-label="Filter by bedrooms"
               value={bedrooms}
               onChange={(e) => setBedrooms(e.target.value)}
-              className="lg:col-span-2 rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-[#121212] focus:border-[#121212] focus:outline-none"
+              className="lg:col-span-2 rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
             >
               <option value="">Any Bedrooms</option>
               <option value="0">Studio</option>
@@ -402,7 +402,7 @@ function PropertiesExplorer() {
               aria-label="Maximum AED budget"
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
-              className="lg:col-span-2 rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-[#121212] focus:border-[#121212] focus:outline-none"
+              className="lg:col-span-2 rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
             >
               <option value="">Any Budget (AED)</option>
               <option value="500000">Up to AED 500K</option>
@@ -415,16 +415,16 @@ function PropertiesExplorer() {
             <button
               type="button"
               onClick={() => setFiltersOpen(true)}
-              className="lg:col-span-2 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-black/12 bg-white px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#121212] hover:bg-[#121212] hover:text-white transition-colors"
+              className="lg:col-span-2 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-black/12 bg-white px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#0e1925] hover:bg-[#0e1925] hover:text-white transition-colors"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               <span>More Filters{activeAdvancedCount > 0 ? ` (${activeAdvancedCount})` : ""}</span>
             </button>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-3.5 text-xs text-[#525252]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-3.5 text-xs text-[#4a5768]">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-medium text-[#121212]">
+              <span className="font-medium text-[#0e1925]">
                 Showing curated Dubai &amp; UAE portfolio
               </span>
               <span className="hidden sm:inline text-[#64748b]">
@@ -434,7 +434,7 @@ function PropertiesExplorer() {
                 <button
                   type="button"
                   onClick={resetAll}
-                  className="cursor-pointer underline underline-offset-4 hover:text-[#121212]"
+                  className="cursor-pointer underline underline-offset-4 hover:text-[#0e1925]"
                 >
                   Reset all
                 </button>
@@ -446,7 +446,7 @@ function PropertiesExplorer() {
                 aria-label="Sort properties"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs text-[#121212]"
+                className="rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs text-[#0e1925]"
               >
                 <option value="featured">Featured order</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -457,7 +457,7 @@ function PropertiesExplorer() {
               <button
                 type="button"
                 onClick={handleSaveSearch}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#121212] hover:bg-[#ececec]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
               >
                 <Bookmark className="h-3.5 w-3.5" />
                 <span>Save &amp; get alerts</span>
@@ -466,7 +466,7 @@ function PropertiesExplorer() {
               <button
                 type="button"
                 onClick={handleShareSearch}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#121212] hover:bg-[#ececec]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 <span>Share</span>
@@ -477,7 +477,7 @@ function PropertiesExplorer() {
                   type="button"
                   onClick={() => setViewMode("grid")}
                   className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium ${
-                    viewMode === "grid" ? "bg-[#121212] text-white" : "text-[#525252]"
+                    viewMode === "grid" ? "bg-[#0e1925] text-white" : "text-[#4a5768]"
                   }`}
                 >
                   <Grid2x2 className="h-3.5 w-3.5" />
@@ -487,7 +487,7 @@ function PropertiesExplorer() {
                   type="button"
                   onClick={() => setViewMode("map")}
                   className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium ${
-                    viewMode === "map" ? "bg-[#121212] text-white" : "text-[#525252]"
+                    viewMode === "map" ? "bg-[#0e1925] text-white" : "text-[#4a5768]"
                   }`}
                 >
                   <MapIcon className="h-3.5 w-3.5" />
@@ -532,8 +532,8 @@ function PropertiesExplorer() {
                   onClick={() => setMapZone(z)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium ${
                     mapZone === z
-                      ? "bg-[#121212] text-white"
-                      : "border border-black/10 bg-[#f7f7f7] text-[#525252]"
+                      ? "bg-[#0e1925] text-white"
+                      : "border border-black/10 bg-[#f4f8fb] text-[#4a5768]"
                   }`}
                 >
                   {label}
@@ -547,16 +547,16 @@ function PropertiesExplorer() {
         {/* Results Grid (First 2 Large Featured Cards + 3-Col Grid per Avenlo) */}
         {filtered.length === 0 ? (
           <div className="mt-12 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-12 text-center">
-            <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#121212]">
+            <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
               No listings match those exact filters
             </h2>
-            <p className="mt-2 text-sm text-[#737373]">
+            <p className="mt-2 text-sm text-[#687586]">
               Clear a filter or ask our Sheikh Zayed Road desk for off-market stock in your target building.
             </p>
             <button
               type="button"
               onClick={resetAll}
-              className="mt-6 cursor-pointer rounded-full bg-[#121212] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white"
+              className="mt-6 cursor-pointer rounded-full bg-[#0e1925] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white"
             >
               Reset Filters
             </button>
@@ -587,7 +587,7 @@ function PropertiesExplorer() {
       {/* Slide-Over More Filters Drawer */}
       {filtersOpen ? (
         <div
-          className="fixed inset-0 z-[95] flex justify-end bg-[#121212]/45 backdrop-blur-xs"
+          className="fixed inset-0 z-[95] flex justify-end bg-[#0e1925]/45 backdrop-blur-xs"
           onClick={() => setFiltersOpen(false)}
         >
           <div
@@ -595,7 +595,7 @@ function PropertiesExplorer() {
             aria-modal="true"
             aria-labelledby={`${drawerUid}-title`}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-md flex-col bg-white text-[#121212] shadow-2xl"
+            className="flex h-full w-full max-w-md flex-col bg-white text-[#0e1925] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-black/[0.08] px-6 py-5">
               <h2 id={`${drawerUid}-title`} className="text-lg font-medium tracking-[-0.02em]">
@@ -613,7 +613,7 @@ function PropertiesExplorer() {
 
             <div className="flex-1 space-y-5 overflow-y-auto p-6 text-sm">
               <div>
-                <label htmlFor={`${drawerUid}-dev`} className="mb-1.5 block text-xs font-medium text-[#525252]">Developer</label>
+                <label htmlFor={`${drawerUid}-dev`} className="mb-1.5 block text-xs font-medium text-[#4a5768]">Developer</label>
                 <select
                   id={`${drawerUid}-dev`}
                   value={developer}
@@ -631,7 +631,7 @@ function PropertiesExplorer() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#525252]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                     Min Bathrooms
                   </label>
                   <select
@@ -648,7 +648,7 @@ function PropertiesExplorer() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#525252]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                     Furnishing
                   </label>
                   <select
@@ -665,7 +665,7 @@ function PropertiesExplorer() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[#525252]">
+                <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                   Primary View
                 </label>
                 <select
@@ -683,7 +683,7 @@ function PropertiesExplorer() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[#525252]">
+                <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                   Feature / Amenity
                 </label>
                 <select
@@ -701,7 +701,7 @@ function PropertiesExplorer() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[#525252]">
+                <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                   Max Service Charge (AED / sq ft)
                 </label>
                 <input
@@ -721,7 +721,7 @@ function PropertiesExplorer() {
                     type="checkbox"
                     checked={nearMetroOnly}
                     onChange={(e) => setNearMetroOnly(e.target.checked)}
-                    className="h-4 w-4 accent-[#121212]"
+                    className="h-4 w-4 accent-[#0e1925]"
                   />
                   <span>Near Dubai Metro station</span>
                 </label>
@@ -730,7 +730,7 @@ function PropertiesExplorer() {
                     type="checkbox"
                     checked={petFriendlyOnly}
                     onChange={(e) => setPetFriendlyOnly(e.target.checked)}
-                    className="h-4 w-4 accent-[#121212]"
+                    className="h-4 w-4 accent-[#0e1925]"
                   />
                   <span>Pet-friendly building</span>
                 </label>
@@ -741,14 +741,14 @@ function PropertiesExplorer() {
               <button
                 type="button"
                 onClick={resetAll}
-                className="cursor-pointer text-xs font-medium text-[#525252] underline underline-offset-4"
+                className="cursor-pointer text-xs font-medium text-[#4a5768] underline underline-offset-4"
               >
                 Clear all
               </button>
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
-                className="cursor-pointer rounded-full bg-[#121212] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white"
+                className="cursor-pointer rounded-full bg-[#0e1925] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white"
               >
                 Show {filtered.length} Residences
               </button>

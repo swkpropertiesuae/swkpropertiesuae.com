@@ -40,7 +40,7 @@ export function PerspectiveFlipCard({
         {/* Front Face */}
         <div
           className={cn(
-            "absolute inset-0 size-full rounded-2xl border border-white/85 bg-white/90 text-[#121212] shadow-[0_18px_46px_rgba(12,56,96,0.1)] backdrop-blur-xl transition-opacity duration-300 [transform-style:preserve-3d] [backface-visibility:hidden] md:group-hover/p-card:opacity-0",
+            "absolute inset-0 size-full rounded-2xl border border-white/85 bg-white/90 text-[#0e1925] shadow-[0_18px_46px_rgba(12,56,96,0.1)] backdrop-blur-xl transition-opacity duration-300 [transform-style:preserve-3d] [backface-visibility:hidden] md:group-hover/p-card:opacity-0",
             flipped && "pointer-events-none opacity-0"
           )}
         >
@@ -49,7 +49,7 @@ export function PerspectiveFlipCard({
             aria-pressed={flipped}
             aria-label="Flip community card for brief"
             onClick={onToggleFlip}
-            className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b6aa7]"
+            className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c75ab]"
           />
           <div className="size-full p-3 [transform-style:preserve-3d] [backface-visibility:hidden]">
             {front}
@@ -59,7 +59,7 @@ export function PerspectiveFlipCard({
         {/* Back Face */}
         <div
           className={cn(
-            "pointer-events-none absolute inset-0 size-full rounded-2xl border border-white/20 bg-gradient-to-br from-[#0b1929] via-[#0f253c] to-[#121212] text-white opacity-0 shadow-[0_24px_64px_rgba(8,25,44,0.32)] transition-opacity duration-300 [transform-style:preserve-3d] [backface-visibility:hidden] [transform:rotateY(180deg)] md:group-hover/p-card:pointer-events-auto md:group-hover/p-card:opacity-100",
+            "pointer-events-none absolute inset-0 size-full rounded-2xl border border-white/20 bg-gradient-to-br from-[#0b1929] via-[#0f253c] to-[#0e1925] text-white opacity-0 shadow-[0_24px_64px_rgba(8,25,44,0.32)] transition-opacity duration-300 [transform-style:preserve-3d] [backface-visibility:hidden] [transform:rotateY(180deg)] md:group-hover/p-card:pointer-events-auto md:group-hover/p-card:opacity-100",
             flipped && "pointer-events-auto opacity-100"
           )}
         >
@@ -68,7 +68,7 @@ export function PerspectiveFlipCard({
             aria-pressed={flipped}
             aria-label="Flip community card back"
             onClick={onToggleFlip}
-            className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#51fec0]"
+            className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60c6f4]"
           />
           <div className="pointer-events-none relative z-20 size-full p-5 sm:p-6 flex flex-col justify-between [transform-style:preserve-3d] [backface-visibility:hidden]">
             {back}
@@ -113,7 +113,7 @@ export function CommunityFlipCard({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b1623]/45 via-transparent to-transparent" />
             </div>
             <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-[#0b1623]/75 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md [transform:translateZ(46px)]">
-              <MapPin className="h-3 w-3 text-[#51fec0]" />
+              <MapPin className="h-3 w-3 text-[#60c6f4]" />
               <span>Dubai</span>
             </div>
           </div>
@@ -121,14 +121,14 @@ export function CommunityFlipCard({
           {/* Front Editorial Summary */}
           <div className="flex flex-1 flex-col justify-between px-2.5 pt-3.5 pb-1.5 [transform-style:preserve-3d]">
             <div className="[transform:translateZ(36px)]">
-              <h3 className="text-[18px] sm:text-[19px] font-medium leading-tight tracking-[-0.025em] text-[#121212]">
+              <h3 className="text-[18px] sm:text-[19px] font-medium leading-tight tracking-[-0.025em] text-[#0e1925]">
                 {name}
               </h3>
               <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#52606d]">
                 {blurb}
               </p>
             </div>
-            <div className="flex items-center justify-between pt-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1b6aa7] [transform:translateZ(24px)]">
+            <div className="flex items-center justify-between pt-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1c75ab] [transform:translateZ(24px)]">
               <span className="md:hidden">Tap to Flip Brief</span>
               <span className="hidden md:inline">Hover for District Brief</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform md:group-hover/p-card:translate-x-1" />
@@ -140,7 +140,7 @@ export function CommunityFlipCard({
         <div className="flex size-full flex-col justify-between text-left [transform-style:preserve-3d]">
           <div className="[transform:translateZ(44px)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#51fec0]/35 bg-[#51fec0]/12 px-2.5 py-1 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-[#51fec0]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#60c6f4]/35 bg-[#60c6f4]/12 px-2.5 py-1 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-[#60c6f4]">
                 <Compass className="h-3 w-3" />
                 {zoneLabel}
               </span>
@@ -159,13 +159,13 @@ export function CommunityFlipCard({
 
           <div className="space-y-3 sm:space-y-4 [transform-style:preserve-3d]">
             <div className="flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.06] px-3 py-2 text-[11px] text-white/85 [transform:translateZ(34px)]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#51fec0]" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#60c6f4]" />
               <span>DLD comps, service charges &amp; launches</span>
             </div>
 
             <Link
               href={`/communities/${slug}`}
-              className="pointer-events-auto relative z-30 flex h-10 sm:h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#51fec0] md:bg-white text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.15em] text-[#121212] shadow-[0_14px_30px_rgba(0,0,0,0.35)] transition-all hover:bg-[#51fec0] [transform:translateZ(56px)]"
+              className="pointer-events-auto relative z-30 flex h-10 sm:h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#60c6f4] md:bg-white text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.15em] text-[#0e1925] shadow-[0_14px_30px_rgba(0,0,0,0.35)] transition-all hover:bg-[#60c6f4] [transform:translateZ(56px)]"
             >
               <span>Explore District Guide</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

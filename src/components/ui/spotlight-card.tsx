@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(87, 210, 244, 0.16)",
+  spotlightColor = "rgba(96, 198, 244, 0.16)",
   tone = "light",
 }: {
   children: React.ReactNode;

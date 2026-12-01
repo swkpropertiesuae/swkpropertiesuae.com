@@ -381,7 +381,8 @@ export async function POST(req: NextRequest) {
   // 5. Indistinguishable honeypot + bot dwell-time check (returns realistic ID so bots cannot fingerprint)
   const honeypotTripped = sanitizeSingleLine(body.companyWebsite, 100).length > 0;
   const loadedAt = typeof body.formLoadedAt === "number" && Number.isFinite(body.formLoadedAt) ? body.formLoadedAt : 0;
-  const dwellTooFast = loadedAt > 0 && Date.now() - loadedAt < MIN_HUMAN_DWELL_MS && Date.now() >= loadedAt;
+  // Every site form sends formLoadedAt; a missing value means a scripted POST, not a browser.
+  const dwellTooFast = loadedAt <= 0 || (Date.now() - loadedAt < MIN_HUMAN_DWELL_MS && Date.now() >= loadedAt);
 
   if (honeypotTripped || dwellTooFast) {
     return jsonReply(
@@ -565,7 +566,8 @@ export async function POST(req: NextRequest) {
   }
   setDedupe(dedupeKey, { at: now, enquiryId });
 
-  return jsonReply({ ok: true, enquiryId, submittedAtGst, routing }, 200);
+  // Only the advisor's public name goes back to the browser; internal routing stays server-side.
+  return jsonReply({ ok: true, enquiryId, submittedAtGst, routing: { primaryAgent: routing.primaryAgent } }, 200);
 }
 
 export async function OPTIONS() {

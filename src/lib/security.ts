@@ -34,7 +34,7 @@ export function buildCspHeader(includeUpgradeInsecure = true): string {
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
+    "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
     "font-src 'self' data:",
     "media-src 'self' blob:",
     "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
@@ -97,18 +97,24 @@ export function applySecurityHeaders(headers: Headers, isProductionHttps = true)
 /* CLIENT IP & SUBNET EXTRACTION                                              */
 /* -------------------------------------------------------------------------- */
 export function getClientIp(headers: Headers): string {
-  const cfIp = headers.get("cf-connecting-ip")?.trim();
-  if (cfIp && cfIp.length <= 64) return cfIp;
+  const pick = (name: string) => {
+    const v = headers.get(name)?.split(",")[0]?.trim();
+    return v && v.length <= 64 ? v : "";
+  };
 
-  const realIp = headers.get("x-real-ip")?.trim();
-  if (realIp && realIp.length <= 64) return realIp;
-
-  const xff = headers.get("x-forwarded-for");
-  if (xff) {
-    const first = xff.split(",")[0]?.trim();
-    if (first && first.length <= 64) return first;
+  // Trust only the header the hosting platform itself sets; any other one is client-controlled.
+  // Vercel overwrites x-real-ip / x-vercel-forwarded-for but passes a client-sent cf-connecting-ip
+  // straight through, so reading cf-connecting-ip first there let attackers rotate rate-limit keys.
+  if (process.env.VERCEL) {
+    return pick("x-vercel-forwarded-for") || pick("x-real-ip") || pick("x-forwarded-for") || "unknown";
   }
-  return "unknown";
+
+  // Cloudflare (production Worker) always sets cf-connecting-ip and strips client copies.
+  const cfIp = pick("cf-connecting-ip");
+  if (cfIp) return cfIp;
+
+  // Local / other hosts.
+  return pick("x-real-ip") || pick("x-forwarded-for") || "unknown";
 }
 
 export function getSubnetKey(ip: string): string {

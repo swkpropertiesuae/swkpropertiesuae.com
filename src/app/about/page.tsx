@@ -170,29 +170,29 @@ export default function AboutPage() {
               key={pillar.title}
               className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6"
             >
-              <h2 className="text-lg font-medium tracking-[-0.02em] text-[#121212]">
+              <h2 className="text-lg font-medium tracking-[-0.02em] text-[#0e1925]">
                 {pillar.title}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#666666]">{pillar.body}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#5d6a7a]">{pillar.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Track Record Obsidian Strip */}
-      <section className="bg-[#121212] py-20 text-white">
+      <section className="bg-[#0e1925] py-20 text-white">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((st) => (
               <div
                 key={st.label}
-                className="rounded-2xl bg-white p-7 text-[#121212]"
+                className="rounded-2xl bg-white p-7 text-[#0e1925]"
               >
                 <p className="text-4xl sm:text-5xl font-medium tracking-[-0.045em] tabular-nums">
                   {st.value}
                   {st.suffix}
                 </p>
-                <p className="mt-3 text-xs font-medium text-[#737373]">{st.label}</p>
+                <p className="mt-3 text-xs font-medium text-[#687586]">{st.label}</p>
               </div>
             ))}
           </div>
@@ -239,12 +239,12 @@ export default function AboutPage() {
                 muted="Sheikh Zayed Road"
                 size="md"
               />
-              <p className="text-sm leading-relaxed text-[#525252]">
+              <p className="text-sm leading-relaxed text-[#4a5768]">
                 Visit our 25th-floor consultation suite at Al Saqr Building for private floor-plan walkthroughs, developer portfolio briefings, or Form A / Form F documentation.
               </p>
-              <div className="rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-6 text-xs text-[#525252] space-y-2.5">
-                <div className="flex items-center gap-2 font-medium text-[#121212]">
-                  <ShieldCheck className="h-4 w-4 text-[#0e9f6e]" />
+              <div className="rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-6 text-xs text-[#4a5768] space-y-2.5">
+                <div className="flex items-center gap-2 font-medium text-[#0e1925]">
+                  <ShieldCheck className="h-4 w-4 text-[#2a92ce]" />
                   <span>{SITE.legalName} · RERA ORN {SITE.reraOrn}</span>
                 </div>
                 <p>{SITE.address.full}</p>
