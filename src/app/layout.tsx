@@ -10,7 +10,8 @@ import { TrendingProjectPopups } from "@/components/site/trending-project-popups
 import { AvenloPreloader } from "@/components/avenlo/preloader";
 import { ShaderBackground } from "@/components/ui/shader-background";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Analytics, CONSENT_DEFAULT_SCRIPT, GA_ID, GTM_ID } from "@/components/seo/analytics";
+import { Analytics } from "@/components/seo/analytics";
+import { CONSENT_DEFAULT_SCRIPT, GA_ID, GTM_ID } from "@/lib/analytics-config";
 import { KEYWORDS, OG_DEFAULT, languageAlternates, organizationLd, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/swk";
 

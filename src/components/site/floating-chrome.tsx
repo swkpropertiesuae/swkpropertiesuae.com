@@ -247,31 +247,31 @@ export function FloatingChrome() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-24 right-4 z-[85] flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2.5 text-xs font-medium text-[#0e1925] shadow-lg"
+          className="fixed top-24 right-4 z-[85] flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-[11px] font-medium text-[#0e1925] shadow-md"
         >
-          <CheckCircle2 className="h-4 w-4 text-[#2a92ce]" />
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#2a92ce]" />
           <span>{toastMessage}</span>
         </div>
       ) : null}
 
       {/* 2. UAE PDPL Cookie Consent Card (Hydration-gated to prevent SSR flash) */}
       {hydrated && !cookieConsent.decided ? (
-        <div className="fixed bottom-[122px] sm:bottom-24 left-3 right-3 sm:left-6 sm:right-auto sm:max-w-sm z-50 rounded-2xl border border-black/10 bg-white/96 p-3.5 sm:p-5 text-[#0e1925] shadow-[0_18px_46px_rgba(14,25,37,0.18)] backdrop-blur-xl max-w-[360px] mx-auto sm:mx-0">
+        <div className="fixed bottom-[122px] sm:bottom-24 left-3 right-3 sm:left-6 sm:right-auto sm:max-w-[290px] z-50 rounded-xl border border-black/10 bg-white/96 p-3 sm:p-3.5 text-[#0e1925] shadow-[0_12px_32px_rgba(14,25,37,0.16)] backdrop-blur-xl max-w-[300px] mx-auto sm:mx-0">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#4a5768]">
-              <Cookie className="h-3.5 w-3.5 text-[#0e1925] shrink-0" />
-              <span>Privacy &amp; Cookies (UAE PDPL)</span>
+            <div className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#4a5768]">
+              <Cookie className="h-3 w-3 text-[#0e1925] shrink-0" />
+              <span>Cookies (UAE PDPL)</span>
             </div>
             <button
               type="button"
               aria-label="Close cookie banner (essential only)"
               onClick={() => updateCookieConsent({ analytics: false, preferences: true })}
-              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/[0.08] text-[#0e1925] transition-colors hover:bg-[#0e1925] hover:text-white"
+              className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/[0.08] text-[#0e1925] transition-colors hover:bg-[#0e1925] hover:text-white"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-3 w-3" />
             </button>
           </div>
-          <p className="mt-1.5 sm:mt-2 text-[11.5px] sm:text-xs leading-relaxed text-[#4a5768]">
+          <p className="mt-1 text-[11px] leading-snug text-[#4a5768]">
             Essential storage keeps your shortlist and currency working. See{" "}
             <Link href="/cookies" className="font-medium text-[#0e1925] underline underline-offset-2">
               Cookies
@@ -282,18 +282,18 @@ export function FloatingChrome() {
             </Link>
             .
           </p>
-          <div className="mt-2.5 sm:mt-4 flex items-center gap-2">
+          <div className="mt-2 flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => updateCookieConsent({ analytics: true, preferences: true })}
-              className="flex-1 sm:flex-initial cursor-pointer rounded-full bg-[#0e1925] px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-white transition-colors hover:bg-[#22344a]"
+              className="flex-1 cursor-pointer rounded-full bg-[#0e1925] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#22344a]"
             >
               Accept All
             </button>
             <button
               type="button"
               onClick={() => updateCookieConsent({ analytics: false, preferences: true })}
-              className="flex-1 sm:flex-initial cursor-pointer rounded-full border border-black/15 bg-[#f4f8fb] px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-[#0e1925] transition-colors hover:bg-[#e4ecf3]"
+              className="flex-1 cursor-pointer rounded-full border border-black/15 bg-[#f4f8fb] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#0e1925] transition-colors hover:bg-[#e4ecf3]"
             >
               Essential Only
             </button>

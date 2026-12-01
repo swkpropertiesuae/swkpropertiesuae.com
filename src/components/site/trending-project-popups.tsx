@@ -247,18 +247,15 @@ export function TrendingProjectPopups() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[84dvh] sm:max-h-[90dvh] w-full max-w-[390px] sm:max-w-5xl flex-col overflow-hidden rounded-[22px] sm:rounded-[32px] border border-white/25 bg-white/98 text-[#0e1925] shadow-[0_40px_120px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
+              className="relative flex max-h-[78dvh] sm:max-h-[86dvh] w-full max-w-[340px] sm:max-w-[560px] lg:max-w-3xl flex-col overflow-hidden rounded-[18px] sm:rounded-[24px] border border-white/25 bg-white/98 text-[#0e1925] shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
             >
               {/* Pinned Top Bar (Never scrolls away — Close button ALWAYS clearly visible!) */}
-              <div className="shrink-0 border-b border-black/[0.08] bg-white px-4 py-3 sm:px-8 sm:py-4">
+              <div className="shrink-0 border-b border-black/[0.08] bg-white px-3.5 py-2.5 sm:px-5 sm:py-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0e1925] px-2.5 py-1 font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#60c6f4] truncate">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0e1925] px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#60c6f4] whitespace-nowrap">
                       <Sparkles className="h-3 w-3 shrink-0" />
                       <span className="truncate">LIVE DUBAI DESK</span>
-                    </span>
-                    <span className="hidden md:inline text-xs text-[#64748b]">
-                      RERA ORN {SITE.reraOrn} · 25th Floor, Al Saqr Building
                     </span>
                   </div>
 
@@ -276,7 +273,7 @@ export function TrendingProjectPopups() {
                           key={tabKey}
                           type="button"
                           onClick={() => setActiveTab(tabKey)}
-                          className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-all ${
+                          className={`cursor-pointer rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-all ${
                             activeTab === tabKey
                               ? "bg-[#0e1925] text-white"
                               : "border border-black/10 bg-white text-[#475569] hover:border-[#0e1925] hover:text-[#0e1925]"
@@ -291,15 +288,15 @@ export function TrendingProjectPopups() {
                       type="button"
                       aria-label="Close trending projects modal"
                       onClick={() => setSpotlightOpen(false)}
-                      className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0e1925] text-white shadow-md ring-2 ring-black/10 transition-all hover:bg-[#2a92ce] sm:border sm:border-black/15 sm:bg-white sm:text-[#0e1925] sm:hover:bg-[#0e1925] sm:hover:text-white"
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0e1925] text-white shadow-md ring-2 ring-black/10 transition-all hover:bg-[#2a92ce] sm:border sm:border-black/15 sm:bg-white sm:text-[#0e1925] sm:hover:bg-[#0e1925] sm:hover:text-white"
                     >
-                      <X className="h-4 w-4 stroke-[2.4]" />
+                      <X className="h-3.5 w-3.5 stroke-[2.4]" />
                     </button>
                   </div>
                 </div>
 
                 {/* Compact Mobile Tab Bar */}
-                <div className="mt-2.5 grid grid-cols-3 gap-1.5 sm:hidden">
+                <div className="mt-2 grid grid-cols-3 gap-1.5 sm:hidden">
                   {(
                     [
                       ["off-plan", "Off-Plan"],
@@ -311,7 +308,7 @@ export function TrendingProjectPopups() {
                       key={tabKey}
                       type="button"
                       onClick={() => setActiveTab(tabKey)}
-                      className={`cursor-pointer rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all ${
+                      className={`cursor-pointer rounded-full px-2 py-1 text-[10.5px] font-semibold transition-all ${
                         activeTab === tabKey
                           ? "bg-[#0e1925] text-white"
                           : "border border-black/10 bg-[#f8fafc] text-[#475569]"
@@ -326,60 +323,60 @@ export function TrendingProjectPopups() {
               {/* Scrollable Body */}
               <div className="flex-1 overflow-y-auto overscroll-contain">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
-                  <div className="relative h-[145px] sm:min-h-[260px] lg:col-span-6 lg:min-h-[450px] bg-[#0a1624]">
+                  <div className="relative h-[110px] sm:h-[170px] lg:col-span-5 lg:h-auto lg:min-h-[320px] bg-[#0a1624]">
                     <img
                       src={featuredDeal.image}
                       alt={featuredDeal.title}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#060f1a]/92 via-[#060f1a]/30 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-8 text-white">
-                      <p className="font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#60c6f4] truncate">
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 text-white">
+                      <p className="font-mono text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#60c6f4] truncate">
                         {featuredDeal.developer} · {featuredDeal.community}
                       </p>
-                      <p className="mt-1 sm:mt-2 text-lg sm:text-3xl font-medium tracking-[-0.03em]">
+                      <p className="mt-0.5 sm:mt-1 text-base sm:text-xl font-medium tracking-[-0.03em]">
                         {featuredDeal.priceGuide}
                       </p>
-                      <p className="mt-0.5 text-[11px] sm:text-xs text-white/80 line-clamp-1">
+                      <p className="mt-0.5 text-[10.5px] sm:text-[11px] text-white/80 line-clamp-1">
                         {featuredDeal.planHighlight}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-between p-4 sm:p-8 lg:col-span-6">
+                  <div className="flex flex-col justify-between p-3.5 sm:p-5 lg:col-span-7">
                     <div>
-                      <p className="font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1c75ab]">
+                      <p className="font-mono text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#1c75ab]">
                         {featuredDeal.eyebrow}
                       </p>
-                      <h2 className="mt-1.5 sm:mt-2.5 text-lg sm:text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-[#0e1925]">
+                      <h2 className="mt-1 sm:mt-1.5 text-base sm:text-xl font-medium leading-[1.15] tracking-[-0.03em] text-[#0e1925]">
                         {featuredDeal.title}
                       </h2>
 
-                      <p className="mt-3 sm:mt-4 font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#2a92ce]">
+                      <p className="mt-2.5 sm:mt-3 font-mono text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#2a92ce]">
                         KEY BUYER &amp; INVESTOR BENEFITS
                       </p>
-                      <ul className="mt-2 sm:mt-3 space-y-1.5 sm:space-y-2.5">
+                      <ul className="mt-1.5 sm:mt-2 space-y-1 sm:space-y-1.5">
                         {featuredDeal.benefits.map((b, idx) => (
                           <li
                             key={b}
-                            className={`flex items-start gap-2 text-xs sm:text-sm text-[#334155] ${
+                            className={`flex items-start gap-1.5 text-[11.5px] sm:text-[12.5px] leading-snug text-[#334155] ${
                               idx >= 3 ? "hidden sm:flex" : ""
                             }`}
                           >
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#2a92ce]" />
+                            <CheckCircle2 className="mt-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#2a92ce]" />
                             <span>{b}</span>
                           </li>
                         ))}
                       </ul>
 
                       {tabDeals.length > 1 ? (
-                        <div className="mt-3.5 sm:mt-5 hidden sm:flex flex-wrap gap-2">
+                        <div className="mt-3 hidden sm:flex flex-wrap gap-1.5">
                           {tabDeals.map((deal) => (
                             <button
                               key={deal.id}
                               type="button"
                               onClick={() => setSelectedDealId(deal.id)}
-                              className={`cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all ${
+                              className={`cursor-pointer rounded-full border px-2.5 py-1 text-[10.5px] font-medium transition-all ${
                                 deal.id === featuredDeal.id
                                   ? "border-[#0e1925] bg-[#0e1925] text-white"
                                   : "border-black/10 bg-[#f8fafc] text-[#0e1925] hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white"
@@ -392,22 +389,22 @@ export function TrendingProjectPopups() {
                       ) : null}
                     </div>
 
-                    <div className="mt-4 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 border-t border-black/[0.08] pt-3.5 sm:pt-5">
+                    <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 border-t border-black/[0.08] pt-3">
                       <Link
                         href={featuredDeal.href}
                         onClick={() => setSpotlightOpen(false)}
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0e1925] px-4 py-2.5 sm:px-5 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#2a92ce]"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0e1925] px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-white transition-all hover:bg-[#2a92ce]"
                       >
                         <span>Explore Full Dossier</span>
-                        <ArrowUpRight className="h-4 w-4" />
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                       <a
                         href={SITE.salesWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2a92ce]/35 bg-[#2a92ce]/10 px-4 py-2.5 sm:px-5 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#2a92ce] transition-all hover:bg-[#2a92ce] hover:text-white"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#2a92ce]/35 bg-[#2a92ce]/10 px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#1c75ab] transition-all hover:bg-[#2a92ce] hover:text-white"
                       >
-                        <WhatsAppIcon className="h-4 w-4" />
+                        <WhatsAppIcon className="h-3.5 w-3.5" />
                         <span>WhatsApp Desk</span>
                       </a>
                     </div>
@@ -438,11 +435,11 @@ export function TrendingProjectPopups() {
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[84dvh] sm:max-h-[90dvh] w-full max-w-[390px] sm:max-w-4xl flex-col overflow-hidden rounded-[22px] sm:rounded-[32px] border border-white/25 bg-white/98 text-[#0e1925] shadow-[0_40px_120px_rgba(0,0,0,0.55)] backdrop-blur-2xl"
+              className="relative flex max-h-[78dvh] sm:max-h-[86dvh] w-full max-w-[340px] sm:max-w-[520px] md:max-w-2xl flex-col overflow-hidden rounded-[18px] sm:rounded-[24px] border border-white/25 bg-white/98 text-[#0e1925] shadow-[0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
             >
               {/* Pinned Mobile Header with Always-Visible High-Contrast Close Button */}
-              <div className="flex md:hidden shrink-0 items-center justify-between gap-2 bg-[#0a1624] px-4 py-3 text-white border-b border-white/12">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#60c6f4]/35 bg-[#60c6f4]/12 px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.15em] text-[#60c6f4]">
+              <div className="flex md:hidden shrink-0 items-center justify-between gap-2 bg-[#0a1624] px-3.5 py-2.5 text-white border-b border-white/12">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#60c6f4]/35 bg-[#60c6f4]/12 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-[#60c6f4]">
                   <ShieldCheck className="h-3 w-3" />
                   SWK ADVISORY ADVANTAGE
                 </span>
@@ -450,9 +447,9 @@ export function TrendingProjectPopups() {
                   type="button"
                   aria-label="Close exit dialog"
                   onClick={() => setExitOpen(false)}
-                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#0e1925] shadow-md"
+                  className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#0e1925] shadow-md"
                 >
-                  <X className="h-4 w-4 stroke-[2.4]" />
+                  <X className="h-3.5 w-3.5 stroke-[2.4]" />
                 </button>
               </div>
 
@@ -461,77 +458,77 @@ export function TrendingProjectPopups() {
                 type="button"
                 aria-label="Close exit dialog"
                 onClick={() => setExitOpen(false)}
-                className="hidden md:inline-flex absolute top-5 right-5 z-20 h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white/95 text-[#0e1925] shadow-md transition-all hover:bg-[#0e1925] hover:text-white"
+                className="hidden md:inline-flex absolute top-3 right-3 z-20 h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white/95 text-[#0e1925] shadow-md transition-all hover:bg-[#0e1925] hover:text-white"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
 
               <div className="flex-1 overflow-y-auto overscroll-contain">
                 <div className="grid grid-cols-1 md:grid-cols-12">
                   {/* Left Obsidian Benefits Column */}
-                  <div className="flex flex-col justify-between bg-[#0a1624] p-4 sm:p-7 md:p-9 text-white md:col-span-6">
+                  <div className="flex flex-col justify-between bg-[#0a1624] p-3.5 sm:p-5 md:p-6 text-white md:col-span-6">
                     <div>
-                      <span className="hidden md:inline-flex items-center gap-2 rounded-full border border-[#60c6f4]/30 bg-[#60c6f4]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#60c6f4]">
-                        <ShieldCheck className="h-3.5 w-3.5" />
-                        BEFORE YOU LEAVE · SWK ADVISORY ADVANTAGE
+                      <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#60c6f4]/30 bg-[#60c6f4]/10 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#60c6f4]">
+                        <ShieldCheck className="h-3 w-3" />
+                        SWK ADVISORY ADVANTAGE
                       </span>
-                      <h2 className="md:mt-4 text-lg sm:text-2xl md:text-3xl font-medium leading-[1.1] tracking-[-0.03em]">
+                      <h2 className="md:mt-3 text-base sm:text-lg md:text-xl font-medium leading-[1.15] tracking-[-0.03em]">
                         Don&apos;t miss private Dubai launch allocations &amp; DLD cost clarity
                       </h2>
-                      <ul className="mt-3 sm:mt-6 space-y-1.5 sm:space-y-3">
+                      <ul className="mt-2.5 sm:mt-4 space-y-1 sm:space-y-2">
                         {EXIT_BENEFITS.map((benefit, idx) => (
                           <li
                             key={benefit}
-                            className={`flex items-start gap-2 text-xs sm:text-sm text-white/85 ${
+                            className={`flex items-start gap-1.5 text-[11.5px] sm:text-[12.5px] leading-snug text-white/85 ${
                               idx >= 3 ? "hidden sm:flex" : ""
                             }`}
                           >
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#60c6f4]" />
+                            <CheckCircle2 className="mt-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#60c6f4]" />
                             <span>{benefit}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <p className="hidden sm:block mt-8 border-t border-white/12 pt-4 text-[11px] text-white/60">
+                    <p className="hidden sm:block mt-5 border-t border-white/12 pt-3 text-[10px] leading-snug text-white/55">
                       {SITE.legalName} · RERA ORN {SITE.reraOrn} · {SITE.address.full}
                     </p>
                   </div>
 
                   {/* Right Instant Shortlist Request Column */}
-                  <div className="flex flex-col justify-center p-4 sm:p-7 md:p-9 md:col-span-6">
+                  <div className="flex flex-col justify-center p-3.5 sm:p-5 md:p-6 md:col-span-6">
                     {sent ? (
-                      <div className="space-y-3 sm:space-y-4 py-4 sm:py-6 text-center">
-                        <span className="mx-auto flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#2a92ce]/12 text-[#2a92ce]">
-                          <CheckCircle2 className="h-6 w-6 sm:h-7 sm:w-7" />
+                      <div className="space-y-2.5 sm:space-y-3 py-3 sm:py-4 text-center">
+                        <span className="mx-auto flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#2a92ce]/12 text-[#2a92ce]">
+                          <CheckCircle2 className="h-5 w-5 sm:h-6 sm:w-6" />
                         </span>
-                        <h3 className="text-lg sm:text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
+                        <h3 className="text-base sm:text-lg font-medium leading-tight tracking-[-0.03em] text-[#0e1925]">
                           Your Dubai shortlist request is with our desk
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#475569]">
+                        <p className="text-[11.5px] sm:text-xs text-[#475569]">
                           An advisor at our Sheikh Zayed Road office will share verified floor plans, payment plans, and DLD comparables shortly.
                         </p>
                         <button
                           type="button"
                           onClick={() => setExitOpen(false)}
-                          className="mt-2 cursor-pointer rounded-full bg-[#0e1925] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#2a92ce]"
+                          className="mt-1 cursor-pointer rounded-full bg-[#0e1925] px-5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#2a92ce]"
                         >
                           Return to Website
                         </button>
                       </div>
                     ) : (
                       <>
-                        <p className="font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1c75ab]">
+                        <p className="pr-9 font-mono text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#1c75ab]">
                           FREE PRIVATE SHORTLIST · ZERO OBLIGATION
                         </p>
-                        <h3 className="mt-1.5 sm:mt-2 text-lg sm:text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
+                        <h3 className="mt-1 sm:mt-1.5 text-base sm:text-lg font-medium leading-tight tracking-[-0.03em] text-[#0e1925]">
                           Get today&apos;s off-plan &amp; ready investor brief
                         </h3>
-                        <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569] hidden sm:block">
+                        <p className="mt-1 text-[11.5px] leading-snug text-[#475569] hidden sm:block">
                           Receive direct master-developer floor plans, real net rental yields, and pre-launch allocations for Palm Jebel Ali, Creek Harbour, Bugatti, Mercedes-Benz Places, and ready Dubai homes.
                         </p>
 
-                        <form onSubmit={handleExitSubmit} className="mt-3 sm:mt-5 space-y-2.5 sm:space-y-3" noValidate>
+                        <form onSubmit={handleExitSubmit} className="mt-2.5 sm:mt-3.5 space-y-2" noValidate>
                           <div className="sr-only" aria-hidden="true">
                             <label htmlFor="exit-hp-url">Company website</label>
                             <input
@@ -550,7 +547,7 @@ export function TrendingProjectPopups() {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Your name"
-                            className="w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:outline-none"
+                            className="w-full rounded-lg border border-black/12 bg-white px-3 py-2 sm:py-2.5 text-[13px] text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:outline-none"
                           />
                           <input
                             type="tel"
@@ -560,7 +557,7 @@ export function TrendingProjectPopups() {
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="WhatsApp / Phone (+971 50 000 0000)"
-                            className="w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:outline-none"
+                            className="w-full rounded-lg border border-black/12 bg-white px-3 py-2 sm:py-2.5 text-[13px] text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:outline-none"
                           />
                           <input
                             type="email"
@@ -569,7 +566,7 @@ export function TrendingProjectPopups() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="Email (optional, for PDF floor plans)"
-                            className="w-full rounded-xl border border-black/12 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:outline-none"
+                            className="w-full rounded-lg border border-black/12 bg-white px-3 py-2 sm:py-2.5 text-[13px] text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:outline-none"
                           />
                           {errorMsg ? (
                             <p className="text-xs text-rose-600" role="alert">
@@ -579,18 +576,18 @@ export function TrendingProjectPopups() {
                           <button
                             type="submit"
                             disabled={sending}
-                            className="w-full cursor-pointer rounded-full bg-[#0e1925] px-5 py-3 sm:px-6 sm:py-3.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all hover:bg-[#2a92ce] disabled:opacity-60"
+                            className="w-full cursor-pointer rounded-full bg-[#0e1925] px-5 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#2a92ce] disabled:opacity-60"
                           >
                             {sending ? "Sending Brief Request..." : "Send Me The Priority Brief"}
                           </button>
-                          <p className="text-[10.5px] leading-relaxed text-[#64748b]">
+                          <p className="text-[10px] leading-snug text-[#64748b]">
                             Protected under UAE PDPL. Prices depend on developers &amp; market conditions.{" "}
                             <Link href="/privacy" onClick={() => setExitOpen(false)} className="underline">Privacy</Link> ·{" "}
                             <Link href="/terms" onClick={() => setExitOpen(false)} className="underline">Terms</Link>.
                           </p>
                         </form>
 
-                        <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-between gap-2 text-[11.5px] sm:text-xs text-[#64748b]">
+                        <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748b]">
                           <Link
                             href="/off-plan"
                             onClick={() => setExitOpen(false)}
