@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useId, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Bookmark,
@@ -26,6 +26,8 @@ import { ListingDisclaimer } from "@/components/site/listing-disclaimer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbLd } from "@/lib/seo";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
+import { SmartSearchBar } from "@/components/investor/smart-search-bar";
+import { communityPricing } from "@/lib/investor";
 import { CtaBanner } from "@/components/avenlo/motion";
 
 const QUICK_PILLS = [
@@ -47,7 +49,20 @@ type QuickPillId = (typeof QUICK_PILLS)[number]["id"];
 const VALID_PURPOSES = new Set<ListingPurpose>(["buy", "rent", "off-plan"]);
 const VALID_COMPLETIONS = new Set<"Ready" | "Off-Plan">(["Ready", "Off-Plan"]);
 const VALID_TYPES = new Set<PropertyType>(["Apartment", "Villa", "Townhouse", "Penthouse", "Duplex", "Office"]);
-const VALID_SORTS = new Set(["featured", "price-asc", "price-desc", "area-desc"]);
+const VALID_SORTS = new Set(["featured", "price-asc", "price-desc", "area-desc", "yield"]);
+const VALID_ZONES = new Set(["central", "coastal", "green-suburban", "creek-east"]);
+type MapZone = "" | "central" | "coastal" | "green-suburban" | "creek-east";
+function parseZone(v: string | null): MapZone {
+  return v && VALID_ZONES.has(v) ? (v as MapZone) : "";
+}
+const YIELD_BY_COMMUNITY = new Map<string, number>();
+function estYield(slug: string): number {
+  if (!YIELD_BY_COMMUNITY.has(slug)) {
+    const y = communityPricing(slug).grossYieldPct;
+    YIELD_BY_COMMUNITY.set(slug, Number.isFinite(y) ? y : 0);
+  }
+  return YIELD_BY_COMMUNITY.get(slug) ?? 0;
+}
 const VALID_BEDS = new Set(["0", "1", "2", "3", "4"]);
 
 function parsePurpose(v: string | null): "" | ListingPurpose {
@@ -106,10 +121,14 @@ function PropertiesExplorer() {
   const [maxServiceCharge, setMaxServiceCharge] = useState("");
   const [selectedView, setSelectedView] = useState("");
   const [selectedFeature, setSelectedFeature] = useState("");
-  const [mapZone, setMapZone] = useState<"" | "central" | "coastal" | "green-suburban" | "creek-east">("");
+  const [mapZone, setMapZone] = useState<MapZone>(() => parseZone(searchParams.get("zone")));
+  const [postHandoverOnly, setPostHandoverOnly] = useState(() => searchParams.get("plan") === "post-handover");
 
   // React to external header/nav URL param updates (e.g. clicking Commercial Spaces while on /properties)
   const spKey = searchParams.toString();
+  // Set when the URL changed externally (header links, smart search) so the state→URL sync below
+  // skips one pass instead of writing the stale filter state back over the new URL.
+  const urlJustChanged = useRef(false);
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const sp = new URLSearchParams(spKey);
@@ -122,6 +141,9 @@ function PropertiesExplorer() {
     const nextBeds = parseBeds(sp.get("beds"));
     const nextMaxPrice = parsePositiveNumStr(sp.get("maxPrice"));
     const nextSort = parseSort(sp.get("sort"));
+    urlJustChanged.current = true;
+    const nextZone = parseZone(sp.get("zone"));
+    const nextPost = sp.get("plan") === "post-handover";
 
     setQuery((prev) => (prev === nextQ ? prev : nextQ));
     setPurpose((prev) => (prev === nextPurpose ? prev : nextPurpose));
@@ -131,6 +153,8 @@ function PropertiesExplorer() {
     setBedrooms((prev) => (prev === nextBeds ? prev : nextBeds));
     setMaxPrice((prev) => (prev === nextMaxPrice ? prev : nextMaxPrice));
     setSortBy((prev) => (prev === nextSort ? prev : nextSort));
+    setMapZone((prev) => (prev === nextZone ? prev : nextZone));
+    setPostHandoverOnly((prev) => (prev === nextPost ? prev : nextPost));
   }, [spKey]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -187,6 +211,10 @@ function PropertiesExplorer() {
 
   // Sync URL params while preserving any UTM attribution params
   useEffect(() => {
+    if (urlJustChanged.current) {
+      urlJustChanged.current = false;
+      return;
+    }
     const p = new URLSearchParams();
     for (const [k, v] of new URLSearchParams(spKey).entries()) {
       if (k.startsWith("utm_") || k === "gclid" || k === "fbclid") {
@@ -201,11 +229,13 @@ function PropertiesExplorer() {
     if (bedrooms) p.set("beds", bedrooms);
     if (maxPrice) p.set("maxPrice", maxPrice);
     if (sortBy && sortBy !== "featured") p.set("sort", sortBy);
+    if (mapZone) p.set("zone", mapZone);
+    if (postHandoverOnly) p.set("plan", "post-handover");
     const qs = p.toString();
     if (qs !== spKey) {
       router.replace(qs ? `/properties?${qs}` : "/properties", { scroll: false });
     }
-  }, [query, purpose, completion, propertyType, community, bedrooms, maxPrice, sortBy, router, spKey]);
+  }, [query, purpose, completion, propertyType, community, bedrooms, maxPrice, sortBy, mapZone, postHandoverOnly, router, spKey]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -239,6 +269,7 @@ function PropertiesExplorer() {
       if (selectedView && !item.views.includes(selectedView)) return false;
       if (selectedFeature && !item.features.includes(selectedFeature)) return false;
       if (mapZone && item.mapZone !== mapZone) return false;
+      if (postHandoverOnly && !/post[-\s]?handover/i.test(item.paymentPlan || "")) return false;
       if (q) {
         const hay =
           `${item.title} ${item.community} ${item.building} ${item.developer} ${item.reference} ${item.propertyType}`.toLowerCase();
@@ -250,6 +281,7 @@ function PropertiesExplorer() {
     if (sortBy === "price-asc") return [...list].sort((a, b) => a.priceAed - b.priceAed);
     if (sortBy === "price-desc") return [...list].sort((a, b) => b.priceAed - a.priceAed);
     if (sortBy === "area-desc") return [...list].sort((a, b) => b.areaSqFt - a.areaSqFt);
+    if (sortBy === "yield") return [...list].sort((a, b) => estYield(b.communitySlug) - estYield(a.communitySlug));
     return list;
   }, [
     query,
@@ -268,6 +300,7 @@ function PropertiesExplorer() {
     selectedView,
     selectedFeature,
     mapZone,
+    postHandoverOnly,
     sortBy,
   ]);
 
@@ -281,6 +314,7 @@ function PropertiesExplorer() {
     selectedView,
     selectedFeature,
     mapZone,
+    postHandoverOnly ? "1" : "",
   ].filter(Boolean).length;
 
   const resetAll = () => {
@@ -300,6 +334,7 @@ function PropertiesExplorer() {
     setSelectedView("");
     setSelectedFeature("");
     setMapZone("");
+    setPostHandoverOnly(false);
     setSortBy("featured");
   };
 
@@ -335,6 +370,7 @@ function PropertiesExplorer() {
     <>
       {/* Avenlo Pill Filter Bar + Minimal Controls */}
       <section className="mx-auto max-w-[1260px] px-4 py-10 sm:px-8">
+        <SmartSearchBar className="mb-8" />
         <div className="flex flex-wrap items-center justify-center gap-2">
           {QUICK_PILLS.map((pill) => {
             const active = activePill === pill.id;
@@ -452,6 +488,7 @@ function PropertiesExplorer() {
                 <option value="price-asc">Price: Low to High</option>
                 <option value="price-desc">Price: High to Low</option>
                 <option value="area-desc">Largest Area</option>
+                <option value="yield">Est. Community Yield</option>
               </select>
 
               <button
@@ -733,6 +770,15 @@ function PropertiesExplorer() {
                     className="h-4 w-4 accent-[#0e1925]"
                   />
                   <span>Pet-friendly building</span>
+                </label>
+                <label className="flex cursor-pointer items-center gap-2.5 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={postHandoverOnly}
+                    onChange={(e) => setPostHandoverOnly(e.target.checked)}
+                    className="h-4 w-4 accent-[#0e1925]"
+                  />
+                  <span>Post-handover payment plan</span>
                 </label>
               </div>
             </div>

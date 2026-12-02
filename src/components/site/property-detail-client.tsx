@@ -21,6 +21,9 @@ import { MapEmbed } from "@/components/site/map-embed";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
 import { SectionEyebrow, SplitHeading, CtaBanner } from "@/components/avenlo/motion";
+import { InvestorToolkit } from "@/components/investor/investor-toolkit";
+import { GoldenVisaMeter } from "@/components/investor/golden-visa-meter";
+import { AgentStatusCard } from "@/components/investor/agent-status-card";
 
 export function PropertyDetailClient({
   listing,
@@ -259,9 +262,16 @@ export function PropertyDetailClient({
                 </p>
               </div>
             </div>
+            {listing.purpose !== "rent" ? (
+              <div className="mt-5">
+                <GoldenVisaMeter totalAed={listing.priceAed} excludeSlugs={[listing.slug]} />
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
+
+      <InvestorToolkit listing={listing} />
 
       {/* Multi-Photo Gallery ("A look around, before you visit") */}
       {listing.images.length > 1 ? (
@@ -458,20 +468,7 @@ export function PropertyDetailClient({
             <div className="overflow-hidden rounded-2xl">
               <MapEmbed lat={listing.lat} lng={listing.lng} title={listing.building} />
             </div>
-            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
-                ASSIGNED ADVISOR
-              </p>
-              <Link
-                href={`/agents/${listing.agentSlug}`}
-                className="mt-2 block text-lg font-medium text-[#0e1925] hover:underline"
-              >
-                {listing.agentName}
-              </Link>
-              <p className="text-xs text-[#687586]">
-                {listing.agentRole} · {listing.agentLanguages.join(", ")}
-              </p>
-            </div>
+            <AgentStatusCard listing={listing} />
           </div>
 
           <div className="lg:col-span-7">

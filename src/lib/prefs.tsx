@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
 
-export type CurrencyCode = "AED" | "USD" | "EUR" | "GBP" | "INR" | "RUB";
+export type CurrencyCode = "AED" | "USD" | "EUR" | "GBP" | "INR" | "RUB" | "CNY" | "USDT";
 export type AreaUnit = "sqft" | "sqm";
 export type LanguageCode = "en" | "ar";
 
@@ -16,6 +16,9 @@ export const CURRENCY_RATES: Record<
   GBP: { symbol: "£", rateFromAed: 0.214, label: "GBP · British Pound (Approx.)" },
   INR: { symbol: "₹", rateFromAed: 23.0, label: "INR · Indian Rupee (Approx.)" },
   RUB: { symbol: "₽", rateFromAed: 25.4, label: "RUB · Russian Ruble (Approx.)" },
+  CNY: { symbol: "CN¥", rateFromAed: 1.94, label: "CNY · Chinese Yuan (Approx.)" },
+  // Tether tracks the US dollar; shown for crypto-funded buyers. Settlement still completes in AED via DLD.
+  USDT: { symbol: "USDT", rateFromAed: 1 / 3.6725, label: "USDT · Tether stablecoin (≈ USD)" },
 };
 
 export type AnalyticsEventName =

@@ -22,6 +22,7 @@ import { usePrefs } from "@/lib/prefs";
 import { BrandIcon } from "@/components/site/brand-lockup";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { useDeskContact } from "@/lib/use-desk";
+import { GoldenVisaMeter } from "@/components/investor/golden-visa-meter";
 
 interface ChatMessage {
   id: string;
@@ -237,6 +238,7 @@ export function FloatingChrome() {
   };
 
   const savedListings = LISTINGS.filter((l) => savedSlugs.includes(l.slug));
+  const savedSaleTotal = savedListings.filter((l) => l.purpose !== "rent").reduce((sum, l) => sum + l.priceAed, 0);
   const comparedListings = LISTINGS.filter((l) => compareSlugs.includes(l.slug));
   const shortlistCount = savedSlugs.length + compareSlugs.length;
 
@@ -683,6 +685,16 @@ export function FloatingChrome() {
                     ))}
                   </div>
                 )}
+                {savedSaleTotal > 0 ? (
+                  <div className="mt-4">
+                    <GoldenVisaMeter
+                      totalAed={savedSaleTotal}
+                      excludeSlugs={savedSlugs}
+                      label="Your shortlist"
+                      onNavigate={() => setDrawerOpen(false)}
+                    />
+                  </div>
+                ) : null}
               </div>
             </div>
 
