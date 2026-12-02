@@ -39,12 +39,12 @@ export default function ArabicContactPage() {
       />
 
       <section className="mx-auto max-w-[1260px] px-4 pt-14 pb-8 sm:px-8 sm:pt-20">
-        <p className="text-sm text-[#4a5768]">
+        <p className="text-sm text-[#4a4d53]">
           <Link href="/ar" className="hover:text-[#0e1925]">الرئيسية</Link> /{" "}
           <Link href="/contact" hrefLang="en" className="underline underline-offset-4 hover:text-[#0e1925]">English</Link>
         </p>
         <h1 className="mt-5 text-[40px] sm:text-[60px] font-bold leading-[1.15] text-[#0a1624]">تواصل معنا</h1>
-        <p className="mt-4 max-w-2xl text-[17px] leading-[1.8] text-[#334155]">
+        <p className="mt-4 max-w-2xl text-[17px] leading-[1.8] text-[#3a3d43]">
           أخبرنا بما تبحث عنه وسيتواصل معك المستشار المختص. نرد على رسائل واتساب خلال ساعات العمل بأسرع وقت.
         </p>
       </section>
@@ -55,7 +55,7 @@ export default function ArabicContactPage() {
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#0e1925]" aria-hidden="true" />
             <div>
               <p className="font-semibold text-[#0e1925]">الطابق 25، مبنى الصقر</p>
-              <p className="text-[15px] text-[#4a5768]">شارع الشيخ زايد، دبي، الإمارات العربية المتحدة</p>
+              <p className="text-[15px] text-[#4a4d53]">شارع الشيخ زايد، دبي، الإمارات العربية المتحدة</p>
             </div>
           </div>
 
@@ -64,14 +64,14 @@ export default function ArabicContactPage() {
               <Phone className="mt-1 h-5 w-5 shrink-0 text-[#0e1925]" aria-hidden="true" />
               <div>
                 <p className="font-semibold text-[#0e1925]">{title}</p>
-                <p className="text-sm text-[#687586]">{scope}</p>
+                <p className="text-sm text-[#6a6d73]">{scope}</p>
                 <p className="mt-1 flex flex-wrap items-center gap-3 text-[15px]">
                   <a href={`tel:${d.phoneRaw}`} className="font-medium text-[#0e1925] hover:underline">{ltr(d.phone)}</a>
                   <a
                     href={`${d.whatsappUrl}?text=${msg}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#2a92ce] hover:underline"
+                    className="inline-flex items-center gap-1 font-medium text-[#8a6a3c] hover:underline"
                   >
                     <WhatsAppIcon className="h-4 w-4" /> واتساب
                   </a>
@@ -86,7 +86,7 @@ export default function ArabicContactPage() {
               <p className="font-semibold text-[#0e1925]">الاستشارات من المملكة المتحدة · محمد إسلام (ركس)</p>
               <p className="mt-1 flex flex-wrap items-center gap-3 text-[15px]">
                 <a href={`tel:${SITE.ukAdvisoryPhoneRaw}`} className="font-medium text-[#0e1925] hover:underline">{ltr(SITE.ukAdvisoryPhone)}</a>
-                <a href={SITE.ukAdvisoryWhatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#2a92ce] hover:underline">
+                <a href={SITE.ukAdvisoryWhatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#8a6a3c] hover:underline">
                   <WhatsAppIcon className="h-4 w-4" /> واتساب
                 </a>
               </p>
@@ -100,7 +100,7 @@ export default function ArabicContactPage() {
 
           <div className="flex items-start gap-3">
             <Clock className="mt-1 h-5 w-5 shrink-0 text-[#0e1925]" aria-hidden="true" />
-            <div className="text-[15px] text-[#4a5768]">
+            <div className="text-[15px] text-[#4a4d53]">
               <p>الاثنين إلى الجمعة: 10:00 – 19:00</p>
               <p>السبت: 10:00 – 16:00</p>
               <p>الأحد: مغلق (بتوقيت الإمارات)</p>
@@ -111,12 +111,12 @@ export default function ArabicContactPage() {
             <p className="text-sm font-semibold text-[#0e1925]">تابعنا</p>
             <SocialIconRow
               className="mt-2.5"
-              buttonClassName="border border-black/10 bg-white text-[#0e1925] hover:bg-[#0e1925] hover:text-[#60c6f4]"
+              buttonClassName="border border-black/10 bg-white text-[#0e1925] hover:bg-[#0e1925] hover:text-[#e8dcc3]"
             />
           </div>
 
-          <p className="flex items-center gap-2 border-t border-black/[0.08] pt-5 text-sm text-[#4a5768]">
-            <ShieldCheck className="h-4 w-4 text-[#2a92ce]" aria-hidden="true" />
+          <p className="flex items-center gap-2 border-t border-black/[0.08] pt-5 text-sm text-[#4a4d53]">
+            <ShieldCheck className="h-4 w-4 text-[#8a6a3c]" aria-hidden="true" />
             {SITE.legalName} · ريرا {ltr(SITE.orn)}
           </p>
         </div>

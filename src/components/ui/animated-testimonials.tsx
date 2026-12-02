@@ -101,17 +101,17 @@ export function AnimatedTestimonials({
     >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         {/* Subtle Bottom Disclosure Bar — Collapsed/Hidden by Default */}
-        <div className="rounded-2xl border border-white/85 bg-white/78 px-5 py-4 sm:px-7 sm:py-5 shadow-[0_10px_30px_rgba(12,56,96,0.06)] backdrop-blur-xl">
+        <div className="rounded-2xl border border-white/85 bg-white/78 px-5 py-4 sm:px-7 sm:py-5 shadow-[0_10px_30px_rgba(24,22,18,0.06)] backdrop-blur-xl">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1c75ab]/20 bg-[#eef7fc] text-[#1c75ab]">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#8a6a3c]/20 bg-[#f5f1e8] text-[#8a6a3c]">
                 <Globe2 className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c75ab]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3c]">
                   {badgeText}
                 </p>
-                <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
+                <p className="mt-0.5 text-xs sm:text-sm text-[#4b4e54]">
                   South Asia · United Kingdom · Mauritius · Singapore — buyer stories kept discreet at page footer.
                 </p>
               </div>
@@ -122,7 +122,7 @@ export function AnimatedTestimonials({
               onClick={() => setIsOpen((prev) => !prev)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0c233a]/15 bg-[#0c233a] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#1c75ab] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c75ab]"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0e1925]/15 bg-[#0e1925] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#8a6a3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6a3c]"
             >
               <span>{isOpen ? "Hide Client Stories" : `View Client Stories (${testimonials.length})`}</span>
               <ChevronDown
@@ -151,7 +151,7 @@ export function AnimatedTestimonials({
                         <h2 className="text-[26px] sm:text-[34px] font-medium leading-[1.1] tracking-[-0.035em] text-[#0e1925]">
                           {title}
                         </h2>
-                        <p className="mt-3 text-sm leading-[1.6] text-[#475569]">
+                        <p className="mt-3 text-sm leading-[1.6] text-[#4b4e54]">
                           {subtitle}
                         </p>
                       </div>
@@ -191,7 +191,7 @@ export function AnimatedTestimonials({
                                 className={`block h-2.5 rounded-full transition-all duration-300 ${
                                   activeIndex === index
                                     ? "w-8 bg-[#0e1925]"
-                                    : "w-2.5 bg-[#0c233a]/25 hover:bg-[#0c233a]/60"
+                                    : "w-2.5 bg-[#0e1925]/25 hover:bg-[#0e1925]/60"
                                 }`}
                               />
                             </button>
@@ -240,7 +240,7 @@ export function AnimatedTestimonials({
                               : { opacity: 0, x: direction * -28, scale: 0.99 }
                           }
                           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                          className="relative z-10 flex min-h-[290px] sm:min-h-[320px] flex-col justify-between rounded-[22px] border border-black/[0.08] bg-white p-6 sm:p-8 shadow-[0_18px_46px_rgba(12,56,96,0.09)]"
+                          className="relative z-10 flex min-h-[290px] sm:min-h-[320px] flex-col justify-between rounded-[22px] border border-black/[0.08] bg-white p-6 sm:p-8 shadow-[0_18px_46px_rgba(24,22,18,0.09)]"
                         >
                           <div>
                             <div className="mb-4 flex items-center justify-between gap-4">
@@ -251,12 +251,12 @@ export function AnimatedTestimonials({
                                 {Array.from({ length: clampedRating }).map((_, i) => (
                                   <Star
                                     key={i}
-                                    className="h-4 w-4 fill-[#2a92ce] text-[#2a92ce]"
+                                    className="h-4 w-4 fill-[#8a6a3c] text-[#8a6a3c]"
                                     aria-hidden="true"
                                   />
                                 ))}
                               </div>
-                              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#64748b]">
+                              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b6e74]">
                                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
                                 {String(testimonials.length).padStart(2, "0")}
                               </span>
@@ -264,7 +264,7 @@ export function AnimatedTestimonials({
 
                             <div className="relative">
                               <Quote
-                                className="absolute -top-2 -left-1 h-7 w-7 text-[#1c75ab]/15 rotate-180"
+                                className="absolute -top-2 -left-1 h-7 w-7 text-[#8a6a3c]/15 rotate-180"
                                 aria-hidden="true"
                               />
                               <p className="relative z-10 text-[16px] sm:text-[19px] font-medium leading-[1.52] tracking-[-0.015em] text-[#0e1925]">
@@ -286,10 +286,10 @@ export function AnimatedTestimonials({
                                   <AvatarFallback>{current.region.slice(0, 2).toUpperCase()}</AvatarFallback>
                                 </Avatar>
                                 <div className="min-w-0">
-                                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#1c75ab]">
+                                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#8a6a3c]">
                                     {current.region}
                                   </p>
-                                  <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
+                                  <p className="mt-0.5 text-xs sm:text-sm text-[#4b4e54]">
                                     {current.context}
                                   </p>
                                 </div>
@@ -308,7 +308,7 @@ export function AnimatedTestimonials({
                                     aria-label={`Select perspective ${idx + 1} (${t.region})`}
                                     className={`relative h-9 w-9 overflow-hidden rounded-full border-2 transition-all cursor-pointer ${
                                       idx === activeIndex
-                                        ? "border-[#2a92ce] scale-105 opacity-100"
+                                        ? "border-[#8a6a3c] scale-105 opacity-100"
                                         : "border-white opacity-60 hover:opacity-100"
                                     }`}
                                   >
@@ -331,14 +331,14 @@ export function AnimatedTestimonials({
                   {/* Trusted Master Developers Strip */}
                   {trustedCompanies.length > 0 && (
                     <div className="mt-8 border-t border-black/[0.06] pt-6 text-center">
-                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#64748b] mb-4">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#6b6e74] mb-4">
                         {trustedCompaniesTitle}
                       </p>
                       <div className="flex flex-wrap justify-center gap-2">
                         {trustedCompanies.map((company) => (
                           <span
                             key={company}
-                            className="rounded-full border border-black/[0.08] bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0c233a]"
+                            className="rounded-full border border-black/[0.08] bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0e1925]"
                           >
                             {company}
                           </span>

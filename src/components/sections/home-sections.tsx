@@ -89,19 +89,19 @@ export function AvenloHero() {
       <div className="relative z-10 mx-auto max-w-[1260px] px-4 sm:px-8">
         {/* Centered Eyebrow + Monumental Mixed Roman/Italic H1 */}
         <div className="mx-auto max-w-5xl text-center">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/72 px-4 py-1.5 shadow-[0_8px_24px_rgba(12,56,96,0.08)] backdrop-blur-xl">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/72 px-4 py-1.5 shadow-[0_8px_24px_rgba(24,22,18,0.08)] backdrop-blur-xl">
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2a92ce] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2a92ce]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8a6a3c] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#8a6a3c]" />
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0c233a]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0e1925]">
               RERA ORN {SITE.reraOrn} · DUBAI &amp; UAE REAL ESTATE
             </span>
           </div>
 
           <h1 className="mt-7 text-[46px] sm:text-[74px] md:text-[102px] lg:text-[124px] font-medium leading-[0.95] tracking-[-0.048em] text-[#0a1624] drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]">
             Own the{" "}
-            <span className="italic font-light text-[#0f3457]">skyline</span>
+            <span className="italic font-light text-[#8a6a3c]">skyline</span>
             <br />
             before it rises
           </h1>
@@ -114,10 +114,10 @@ export function AvenloHero() {
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-5">
             <Link
               href="/off-plan"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/74 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0c233a] shadow-[0_10px_28px_rgba(12,56,96,0.1)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-[0_16px_36px_rgba(12,35,58,0.26)]"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/74 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0e1925] shadow-[0_10px_28px_rgba(24,22,18,0.1)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-[0_16px_36px_rgba(14,25,37,0.26)]"
             >
               <span>Explore Iconic UAE Launches</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#60c6f4]" />
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e8dcc3]" />
             </Link>
           </div>
         </div>
@@ -128,7 +128,7 @@ export function AvenloHero() {
           <div className="md:col-span-6 flex flex-col items-start gap-4">
             <Link
               href="/agents"
-              className="group inline-flex flex-wrap items-center gap-2 rounded-2xl border border-white/85 bg-white/82 p-2.5 shadow-[0_18px_46px_rgba(12,56,96,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#2a92ce]/40 hover:bg-white hover:shadow-[0_24px_56px_rgba(12,56,96,0.18)]"
+              className="group inline-flex flex-wrap items-center gap-2 rounded-2xl border border-white/85 bg-white/82 p-2.5 shadow-[0_18px_46px_rgba(24,22,18,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#8a6a3c]/40 hover:bg-white hover:shadow-[0_24px_56px_rgba(24,22,18,0.18)]"
               aria-label="Meet the SWK Properties Dubai Advisory Team"
             >
               <div className="flex items-center -space-x-2">
@@ -136,7 +136,7 @@ export function AvenloHero() {
                   <div
                     key={member.slug}
                     title={`${member.name} — ${member.role}`}
-                    className="relative h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#eaf3f9] shadow-xs transition-all duration-300 hover:z-20 hover:-translate-y-1.5 hover:scale-110 hover:border-[#60c6f4]"
+                    className="relative h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#f3efe7] shadow-xs transition-all duration-300 hover:z-20 hover:-translate-y-1.5 hover:scale-110 hover:border-[#e8dcc3]"
                   >
                     <img
                       src={member.photo}
@@ -147,17 +147,17 @@ export function AvenloHero() {
                 ))}
               </div>
               <div className="pl-2 pr-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2a92ce]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a6a3c]">
                   OUR DUBAI TEAM
                 </p>
-                <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#0a1624] transition-colors group-hover:text-[#2a92ce]">
+                <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#0a1624] transition-colors group-hover:text-[#8a6a3c]">
                   <span>Meet our advisory team</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </p>
               </div>
             </Link>
 
-            <div className="inline-flex items-baseline gap-4 rounded-2xl border border-white/80 bg-white/70 px-5 py-3 shadow-[0_12px_32px_rgba(12,56,96,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[0_18px_42px_rgba(12,56,96,0.14)]">
+            <div className="inline-flex items-baseline gap-4 rounded-2xl border border-white/80 bg-white/70 px-5 py-3 shadow-[0_12px_32px_rgba(24,22,18,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[0_18px_42px_rgba(24,22,18,0.14)]">
               <div className="text-[38px] sm:text-[48px] font-medium leading-none tracking-[-0.045em] text-[#0a1624] tabular-nums">
                 18+
               </div>
@@ -173,14 +173,14 @@ export function AvenloHero() {
               type="button"
               onClick={() => setBriefOpen(true)}
               aria-label="Open Dubai Market Briefing"
-              className="group relative inline-flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border border-white/90 bg-white/88 text-[#0a1624] shadow-[0_16px_40px_rgba(12,56,96,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#60c6f4] hover:shadow-[0_22px_50px_rgba(12,35,58,0.3)]"
+              className="group relative inline-flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border border-white/90 bg-white/88 text-[#0a1624] shadow-[0_16px_40px_rgba(24,22,18,0.16)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#e8dcc3] hover:shadow-[0_22px_50px_rgba(14,25,37,0.3)]"
             >
               <Play className="h-5 w-5 translate-x-0.5 fill-current transition-transform duration-300 group-hover:scale-110" />
             </button>
-            <div className="mt-4 max-w-[360px] rounded-2xl border border-white/80 bg-white/74 px-5 py-3.5 shadow-[0_12px_32px_rgba(12,56,96,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/92 hover:shadow-[0_18px_42px_rgba(12,56,96,0.14)]">
+            <div className="mt-4 max-w-[360px] rounded-2xl border border-white/80 bg-white/74 px-5 py-3.5 shadow-[0_12px_32px_rgba(24,22,18,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/92 hover:shadow-[0_18px_42px_rgba(24,22,18,0.14)]">
               <p className="text-[14.5px] leading-[1.48] tracking-[-0.015em] text-[#0a1624]">
                 Direct master-developer access across{" "}
-                <span className="font-semibold text-[#1c75ab]">
+                <span className="font-semibold text-[#8a6a3c]">
                   Nakheel, Binghatti, Emaar, DAMAC &amp; Azizi,
                 </span>{" "}
                 paired with RERA escrow clarity.
@@ -230,7 +230,7 @@ export function AvenloHero() {
                   type="button"
                   onClick={() => setBriefOpen(false)}
                   aria-label="Close briefing"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-[#0c1624] shadow-md transition-colors hover:bg-[#60c6f4] sm:bg-white/10 sm:text-white sm:hover:bg-white/20"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-[#0c1624] shadow-md transition-colors hover:bg-[#e8dcc3] sm:bg-white/10 sm:text-white sm:hover:bg-white/20"
                 >
                   <X className="h-4 w-4 stroke-[2.3]" />
                 </button>
@@ -249,7 +249,7 @@ export function AvenloHero() {
                     { k: "5 Emirates", v: "Dubai, Abu Dhabi, Sharjah, RAK & UAQ" },
                   ].map((item) => (
                     <div key={item.k} className="rounded-xl bg-white/[0.06] border border-white/10 p-4">
-                      <p className="text-sm font-medium text-[#60c6f4]">{item.k}</p>
+                      <p className="text-sm font-medium text-[#e8dcc3]">{item.k}</p>
                       <p className="mt-1 text-xs text-white/70">{item.v}</p>
                     </div>
                   ))}
@@ -343,7 +343,7 @@ export function EditorialBento() {
   return (
     <section className="relative overflow-hidden bg-white/22 py-24 sm:py-32 backdrop-blur-[2px]">
       <div className="relative mx-auto max-w-[1120px] px-4 sm:px-8">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-white/80 bg-white/68 p-7 sm:p-11 shadow-[0_20px_60px_rgba(12,56,96,0.09)] backdrop-blur-2xl">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-white/80 bg-white/68 p-7 sm:p-11 shadow-[0_20px_60px_rgba(24,22,18,0.09)] backdrop-blur-2xl">
           <ScrollRevealStatement text="We advise buyers and investors who look past developer brochures — pairing Dubai floor-plate intelligence with escrow security and long-term appreciation." />
 
           <div className="mt-9 flex flex-wrap items-center gap-2.5">
@@ -355,7 +355,7 @@ export function EditorialBento() {
             ].map((pillar) => (
               <span
                 key={pillar}
-                className="cursor-default rounded-full border border-[#1c75ab]/20 bg-white/90 px-4 py-2 text-xs font-medium text-[#0c233a] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-md"
+                className="cursor-default rounded-full border border-[#8a6a3c]/20 bg-white/90 px-4 py-2 text-xs font-medium text-[#0e1925] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-md"
               >
                 {pillar}
               </span>
@@ -369,11 +369,11 @@ export function EditorialBento() {
           <SpotlightCard>
             <div className="flex min-h-[420px] sm:min-h-[460px] flex-col justify-between p-8 sm:p-10">
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#2a92ce]/25 bg-[#2a92ce]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2a92ce]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#8a6a3c]/25 bg-[#8a6a3c]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a6a3c]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   SWK Advisory Standard
                 </span>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748b]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6e74]">
                   RERA ORN {SITE.reraOrn}
                 </span>
               </div>
@@ -382,16 +382,16 @@ export function EditorialBento() {
                 <h2 className="text-[24px] sm:text-[28px] font-medium leading-[1.2] tracking-[-0.03em] text-[#0e1925]">
                   Every AED accounted for before you reserve a unit.
                 </h2>
-                <p className="text-sm leading-[1.65] text-[#475569]">
+                <p className="text-sm leading-[1.65] text-[#4b4e54]">
                   Before any booking cheque is written, we lay out 4% DLD registration, approximate developer admin charges (AED 4,000–5,500), zero off-plan mortgage registration or trustee fees, and verified RERA escrow account details.
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div className="rounded-xl border border-black/[0.06] bg-white/80 p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#1c75ab]">Off-Plan Buyer Fee</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a6a3c]">Off-Plan Buyer Fee</p>
                     <p className="mt-1 text-lg font-semibold text-[#0e1925]">0%</p>
                   </div>
                   <div className="rounded-xl border border-black/[0.06] bg-white/80 p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#1c75ab]">Escrow Compliance</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a6a3c]">Escrow Compliance</p>
                     <p className="mt-1 text-lg font-semibold text-[#0e1925]">Law No. 8</p>
                   </div>
                 </div>
@@ -400,13 +400,13 @@ export function EditorialBento() {
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.07] pt-5">
                 <Link
                   href="/calculators"
-                  className="text-xs font-semibold text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]"
+                  className="text-xs font-semibold text-[#0e1925] underline underline-offset-4 hover:text-[#8a6a3c]"
                 >
                   Open UAE Mortgage &amp; DLD Calculator →
                 </Link>
                 <Link
                   href="/terms"
-                  className="text-xs font-medium text-[#64748b] hover:text-[#0e1925]"
+                  className="text-xs font-medium text-[#6b6e74] hover:text-[#0e1925]"
                 >
                   Terms &amp; Conditions
                 </Link>
@@ -499,14 +499,14 @@ const SIGNATURE_DECK_CONFIG = [
     kicker: "Nakheel · Palm Jebel Ali & Palm Jumeirah",
     price: "From AED 18.5M",
     priceNote: "80/20 Plan · 0% Buyer Fee",
-    accent: "#60c6f4",
+    accent: "#e8dcc3",
   },
   {
     slug: "mercedes-benz-places",
     kicker: "Binghatti · Downtown Dubai · 65 Floors",
     price: "From AED 8.8M",
     priceNote: "70/30 Plan · Burj Views",
-    accent: "#60c6f4",
+    accent: "#e8dcc3",
   },
   {
     slug: "bugatti-residences-by-binghatti",
@@ -520,35 +520,35 @@ const SIGNATURE_DECK_CONFIG = [
     kicker: "Emaar · Dubai Creek Harbour · Blue Line",
     price: "From AED 1.65M",
     priceNote: "80/20 Emaar Schedule",
-    accent: "#60c6f4",
+    accent: "#e8dcc3",
   },
   {
     slug: "damac-lagoons",
     kicker: "DAMAC · Mediterranean Lagoon Villas",
     price: "From AED 2.65M",
     priceNote: "Crystal Swimmable Lagoons",
-    accent: "#8fd5f7",
+    accent: "#efe6d4",
   },
   {
     slug: "riviera",
     kicker: "Azizi · MBR City Waterfront Boulevard",
     price: "From AED 1.15M",
     priceNote: "Ready & Off-Plan Phases",
-    accent: "#60c6f4",
+    accent: "#e8dcc3",
   },
   {
     slug: "como-residences",
     kicker: "Nakheel · Palm Jumeirah Curved Tower",
     price: "From AED 21.0M",
     priceNote: "360° Gulf & Marina Views",
-    accent: "#60c6f4",
+    accent: "#e8dcc3",
   },
   {
     slug: "binghatti-jvc-boutique-residences",
     kicker: "Binghatti · Jumeirah Village Circle",
     price: "From AED 950K",
     priceNote: "High-Yield Urban Corridor",
-    accent: "#60c6f4",
+    accent: "#e8dcc3",
   },
 ] as const;
 
@@ -676,7 +676,7 @@ export function DubaiDeveloperPulse() {
         {/* Hot Projects Spotlight: Binghatti Studio (550K), Tarrad (620K), Azizi Venice Studio (680K) */}
         <div
           id="hot-projects"
-          className="mt-10 rounded-3xl border border-white/85 bg-white/80 p-5 sm:p-7 shadow-[0_18px_52px_rgba(12,56,96,0.1)] backdrop-blur-2xl"
+          className="mt-10 rounded-3xl border border-white/85 bg-white/80 p-5 sm:p-7 shadow-[0_18px_52px_rgba(24,22,18,0.1)] backdrop-blur-2xl"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -690,7 +690,7 @@ export function DubaiDeveloperPulse() {
             </div>
             <Link
               href="/off-plan"
-              className="text-xs font-semibold text-[#1c75ab] underline underline-offset-4 hover:text-[#0a1624]"
+              className="text-xs font-semibold text-[#8a6a3c] underline underline-offset-4 hover:text-[#0a1624]"
             >
               View all off-plan launches →
             </Link>
@@ -700,9 +700,9 @@ export function DubaiDeveloperPulse() {
             {HOT_PROJECTS.map((hp) => (
               <article
                 key={hp.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(12,56,96,0.14)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(24,22,18,0.14)]"
               >
-                <Link href={hp.href} className="relative block aspect-[16/10] overflow-hidden bg-[#eaf3f9]">
+                <Link href={hp.href} className="relative block aspect-[16/10] overflow-hidden bg-[#f3efe7]">
                   <img
                     src={hp.image}
                     alt={`${hp.name} by ${hp.developer} in ${hp.location}`}
@@ -710,7 +710,7 @@ export function DubaiDeveloperPulse() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#08131f]/75 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 rounded-full bg-[#08131f]/82 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#60c6f4] backdrop-blur-md">
+                  <span className="absolute top-3 left-3 rounded-full bg-[#08131f]/82 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#e8dcc3] backdrop-blur-md">
                     {hp.tag}
                   </span>
                   <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white">
@@ -722,7 +722,7 @@ export function DubaiDeveloperPulse() {
                         {hp.name}
                       </h4>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#60c6f4] px-3 py-1 text-xs font-bold text-[#08131f] tabular-nums shadow-sm">
+                    <span className="shrink-0 rounded-full bg-[#e8dcc3] px-3 py-1 text-xs font-bold text-[#08131f] tabular-nums shadow-sm">
                       {hp.priceLabel}
                     </span>
                   </div>
@@ -730,13 +730,13 @@ export function DubaiDeveloperPulse() {
 
                 <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
-                    <p className="text-xs font-medium text-[#0c233a]">{hp.location}</p>
-                    <p className="mt-1 text-xs text-[#64748b]">{hp.meta}</p>
+                    <p className="text-xs font-medium text-[#0e1925]">{hp.location}</p>
+                    <p className="mt-1 text-xs text-[#6b6e74]">{hp.meta}</p>
                   </div>
                   <div className="mt-4 flex items-center gap-2 border-t border-black/[0.06] pt-3.5">
                     <Link
                       href={hp.href}
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#0c233a] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1c75ab]"
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#0e1925] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#8a6a3c]"
                     >
                       <span>Details</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -745,7 +745,7 @@ export function DubaiDeveloperPulse() {
                       href={`${SITE.salesWhatsappUrl}?text=${encodeURIComponent(hp.whatsappText)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#2a92ce]/30 bg-[#2a92ce]/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2a92ce] transition-colors hover:bg-[#2a92ce] hover:text-white"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#8a6a3c]/30 bg-[#8a6a3c]/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a6a3c] transition-colors hover:bg-[#8a6a3c] hover:text-white"
                     >
                       <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>WhatsApp</span>
@@ -756,9 +756,9 @@ export function DubaiDeveloperPulse() {
             ))}
           </div>
 
-          <p className="mt-4 text-[11px] leading-relaxed text-[#64748b]">
+          <p className="mt-4 text-[11px] leading-relaxed text-[#6b6e74]">
             *Indicative starting prices only. All properties, unit availability, payment schedules, and prices depend on the respective developer and prevailing market conditions. Off-plan purchases carry 0% buyer brokerage fee and no mortgage registration or trustee fees (4% DLD Oqood + approx. AED 4,000–5,500 developer admin fee apply).{" "}
-            <Link href="/terms" className="font-semibold text-[#1c75ab] underline underline-offset-2 hover:text-[#0a1624]">
+            <Link href="/terms" className="font-semibold text-[#8a6a3c] underline underline-offset-2 hover:text-[#0a1624]">
               Read full Terms &amp; Conditions
             </Link>
             .
@@ -776,8 +776,8 @@ export function DubaiDeveloperPulse() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`shrink-0 cursor-pointer rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-medium transition-all duration-200 sm:hover:-translate-y-0.5 ${
                   active
-                    ? "bg-[#0e1925] text-white shadow-[0_12px_28px_rgba(12,35,58,0.28)]"
-                    : "border border-white/85 bg-white/80 text-[#1e293b] shadow-xs backdrop-blur-xl hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-[0_12px_28px_rgba(12,35,58,0.2)]"
+                    ? "bg-[#0e1925] text-white shadow-[0_12px_28px_rgba(14,25,37,0.28)]"
+                    : "border border-white/85 bg-white/80 text-[#26282d] shadow-xs backdrop-blur-xl hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-[0_12px_28px_rgba(14,25,37,0.2)]"
                 }`}
               >
                 {tab.label}
@@ -876,7 +876,7 @@ export function FullBleedResidences() {
       {/* Subtle Ambient Sapphire Halo Behind Stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[860px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(96,198,244,0.16)_0%,rgba(28,117,171,0.08)_42%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[860px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(232,220,195,0.16)_0%,rgba(28,117,171,0.08)_42%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-[1260px] px-4 sm:px-8">
@@ -897,7 +897,7 @@ export function FullBleedResidences() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <span className="hidden sm:inline-block font-mono text-xs text-[#60c6f4]/80">
+            <span className="hidden sm:inline-block font-mono text-xs text-[#e8dcc3]/80">
               HOVER ANY CARD TO PAUSE &amp; INSPECT
             </span>
             <BracketLink href={current.href} variant="white" size="md">
@@ -928,9 +928,9 @@ export function FullBleedResidences() {
                 tabIndex={panel.isDuplicate ? -1 : undefined}
                 onMouseEnter={() => setActiveIndex(panel.originalIdx)}
                 onFocus={() => setActiveIndex(panel.originalIdx)}
-                className={`group/rcard relative flex h-[385px] sm:h-[500px] w-[275px] sm:w-[400px] lg:w-[440px] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[28px] border bg-[#0d1928] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:-translate-y-2.5 sm:hover:scale-[1.02] hover:border-[#60c6f4]/80 hover:shadow-[0_30px_76px_rgba(96,198,244,0.2)] ${
+                className={`group/rcard relative flex h-[385px] sm:h-[500px] w-[275px] sm:w-[400px] lg:w-[440px] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[28px] border bg-[#0d1928] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:-translate-y-2.5 sm:hover:scale-[1.02] hover:border-[#e8dcc3]/80 hover:shadow-[0_30px_76px_rgba(232,220,195,0.2)] ${
                   isHighlighted
-                    ? "border-[#60c6f4]/55 shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+                    ? "border-[#e8dcc3]/55 shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
                     : "border-white/15 shadow-[0_18px_46px_rgba(0,0,0,0.4)]"
                 }`}
               >
@@ -950,23 +950,23 @@ export function FullBleedResidences() {
 
                 {/* Top Row: Status Pill + Landmark Number */}
                 <div className="relative z-10 flex items-center justify-between gap-3 p-5 sm:p-6">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#08131f]/75 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md transition-colors group-hover/rcard:border-[#60c6f4]/60">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#08131f]/75 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md transition-colors group-hover/rcard:border-[#e8dcc3]/60">
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
-                        panel.tone === "offer" ? "bg-[#60c6f4]" : "bg-[#60c6f4]"
+                        panel.tone === "offer" ? "bg-[#e8dcc3]" : "bg-[#e8dcc3]"
                       }`}
                       aria-hidden="true"
                     />
                     {panel.status}
                   </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#08131f]/70 font-mono text-xs font-semibold text-white/90 backdrop-blur-md transition-all duration-300 group-hover/rcard:border-[#60c6f4] group-hover/rcard:bg-[#60c6f4] group-hover/rcard:text-[#08131f]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#08131f]/70 font-mono text-xs font-semibold text-white/90 backdrop-blur-md transition-all duration-300 group-hover/rcard:border-[#e8dcc3] group-hover/rcard:bg-[#e8dcc3] group-hover/rcard:text-[#08131f]">
                     0{panel.originalIdx + 1}
                   </span>
                 </div>
 
                 {/* Bottom Editorial Meta + Hover-Animated Explore Pill */}
                 <div className="relative z-10 p-5 sm:p-6">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#60c6f4]">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#e8dcc3]">
                     {panel.developer}
                   </p>
                   <h3 className="mt-1.5 text-[26px] sm:text-[30px] font-medium leading-[1.08] tracking-[-0.03em] text-white">
@@ -977,7 +977,7 @@ export function FullBleedResidences() {
                   </p>
 
                   <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/15 pt-4">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#0a1624] transition-all duration-300 group-hover/rcard:bg-[#60c6f4] group-hover/rcard:shadow-[0_10px_24px_rgba(96,198,244,0.38)]">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#0a1624] transition-all duration-300 group-hover/rcard:bg-[#e8dcc3] group-hover/rcard:shadow-[0_10px_24px_rgba(232,220,195,0.38)]">
                       <span>Explore Residence</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/rcard:translate-x-0.5 group-hover/rcard:-translate-y-0.5" />
                     </span>
@@ -1004,8 +1004,8 @@ export function FullBleedResidences() {
                 onMouseEnter={() => setActiveIndex(idx)}
                 className={`shrink-0 cursor-pointer rounded-full px-3.5 py-2 sm:px-4 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 sm:hover:-translate-y-0.5 ${
                   active
-                    ? "bg-white text-[#0a1624] shadow-[0_10px_28px_rgba(255,255,255,0.28)] hover:bg-[#60c6f4]"
-                    : "border border-white/20 bg-white/[0.08] text-white/85 hover:border-[#60c6f4]/70 hover:bg-white/16 hover:text-white hover:shadow-[0_10px_24px_rgba(96,198,244,0.18)]"
+                    ? "bg-white text-[#0a1624] shadow-[0_10px_28px_rgba(255,255,255,0.28)] hover:bg-[#e8dcc3]"
+                    : "border border-white/20 bg-white/[0.08] text-white/85 hover:border-[#e8dcc3]/70 hover:bg-white/16 hover:text-white hover:shadow-[0_10px_24px_rgba(232,220,195,0.18)]"
                 }`}
               >
                 <span className="mr-1.5 font-mono opacity-65">0{idx + 1}</span>
@@ -1120,14 +1120,14 @@ const BEYOND_EXPAND_ITEMS: HoverExpandItem[] = [
 function CredentialLaurel({ top, bottom }: { top: string; bottom: string }) {
   return (
     <div className="group flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1">
-      <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-dashed border-[#60c6f4]/45 bg-white/[0.06] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#60c6f4] group-hover:bg-[#60c6f4]/15 group-hover:shadow-[0_0_28px_rgba(96,198,244,0.28)]">
+      <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-dashed border-[#e8dcc3]/45 bg-white/[0.06] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#e8dcc3] group-hover:bg-[#e8dcc3]/15 group-hover:shadow-[0_0_28px_rgba(232,220,195,0.28)]">
         <div className="text-center px-2">
-          <div className="text-sm font-medium tracking-[-0.02em] text-white transition-colors group-hover:text-[#60c6f4]">
+          <div className="text-sm font-medium tracking-[-0.02em] text-white transition-colors group-hover:text-[#e8dcc3]">
             {top}
           </div>
         </div>
       </div>
-      <p className="mt-3 max-w-[120px] text-[11px] leading-snug text-[#94a3b8] transition-colors group-hover:text-white/90">
+      <p className="mt-3 max-w-[120px] text-[11px] leading-snug text-[#a0a2a6] transition-colors group-hover:text-white/90">
         {bottom}
       </p>
     </div>
@@ -1163,15 +1163,15 @@ export function ServicesAndTrackRecord() {
               className="group grid grid-cols-1 items-center gap-6 px-3 py-9 sm:py-11 md:grid-cols-12 rounded-2xl transition-all duration-300 hover:bg-white/[0.05] hover:px-5"
             >
               <div className="md:col-span-5 flex items-baseline gap-6">
-                <span className="font-mono text-sm text-[#60c6f4] transition-transform duration-300 group-hover:scale-110">{srv.num}</span>
-                <h3 className="text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#60c6f4]">
+                <span className="font-mono text-sm text-[#e8dcc3] transition-transform duration-300 group-hover:scale-110">{srv.num}</span>
+                <h3 className="text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#e8dcc3]">
                   {srv.title}
                 </h3>
               </div>
               <ul className="md:col-span-5 space-y-2 text-sm text-[#cbd5e1]">
                 {srv.items.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="text-[#60c6f4]" aria-hidden="true">
+                    <span className="text-[#e8dcc3]" aria-hidden="true">
                       +
                     </span>
                     <span>{pt}</span>
@@ -1179,7 +1179,7 @@ export function ServicesAndTrackRecord() {
                 ))}
               </ul>
               <div className="md:col-span-2 flex md:justify-end">
-                <span className="inline-flex h-16 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white transition-all duration-300 group-hover:scale-105 group-hover:border-[#60c6f4] group-hover:bg-[#60c6f4] group-hover:text-[#0a1624] group-hover:shadow-[0_12px_28px_rgba(96,198,244,0.35)]">
+                <span className="inline-flex h-16 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white transition-all duration-300 group-hover:scale-105 group-hover:border-[#e8dcc3] group-hover:bg-[#e8dcc3] group-hover:text-[#0a1624] group-hover:shadow-[0_12px_28px_rgba(232,220,195,0.35)]">
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
               </div>
@@ -1196,7 +1196,7 @@ export function ServicesAndTrackRecord() {
               primary="Support beyond"
               muted="buying and selling"
             />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#60c6f4]/85">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e8dcc3]/85">
               HOVER OR TAP ANY DESK TO EXPAND
             </span>
           </div>
@@ -1230,7 +1230,7 @@ export function ServicesAndTrackRecord() {
             <div className="lg:col-span-7">
               <h2 className="text-[30px] sm:text-[42px] md:text-[48px] font-medium leading-[1.1] tracking-[-0.04em] text-white">
                 Eighteen years advising Dubai buyers and investors —{" "}
-                <span className="text-[#94a3b8]">
+                <span className="text-[#a0a2a6]">
                   pairing DLD transaction evidence with street-level floor-plate
                   knowledge.
                 </span>
@@ -1242,7 +1242,7 @@ export function ServicesAndTrackRecord() {
             {stats.map((st) => (
               <SpotlightCard key={st.label} className="bg-white/95">
                 <div className="flex min-h-[136px] items-center justify-between gap-6 px-7 py-6 sm:px-9 text-[#0e1925]">
-                  <p className="max-w-[220px] text-sm leading-snug text-[#475569]">
+                  <p className="max-w-[220px] text-sm leading-snug text-[#4b4e54]">
                     {st.label}
                   </p>
                   <p className="text-[42px] sm:text-[56px] font-medium leading-none tracking-[-0.045em] text-[#0a1624] tabular-nums">
@@ -1276,7 +1276,7 @@ export function CommunitiesAndTicker() {
     <section className="relative bg-white/16 backdrop-blur-[1px]">
       {/* Luminous Translucent Uppercase Marquee Ticker */}
       <div className="overflow-hidden border-b border-white/70 bg-white/62 py-5 backdrop-blur-xl">
-        <div className="avenlo-marquee-track flex items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0c233a]">
+        <div className="avenlo-marquee-track flex items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0e1925]">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
             <React.Fragment key={`${item}-${idx}`}>
               <span
@@ -1286,7 +1286,7 @@ export function CommunitiesAndTicker() {
                 {item}
               </span>
               <span
-                className="h-[5px] w-[5px] shrink-0 bg-[#1c75ab]"
+                className="h-[5px] w-[5px] shrink-0 bg-[#8a6a3c]"
                 aria-hidden="true"
               />
             </React.Fragment>
@@ -1381,11 +1381,11 @@ export function AcquisitionStagesWave() {
               <SpotlightCard className="h-full">
                 <div className="flex min-h-[290px] flex-col justify-between p-7 sm:p-8">
                   {stage.dashed ? (
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-[#1c75ab]/45 bg-[#eef7fc]/80 font-mono text-sm font-semibold text-[#0c233a]">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-[#8a6a3c]/45 bg-[#f5f1e8]/80 font-mono text-sm font-semibold text-[#0e1925]">
                       {stage.num}
                     </div>
                   ) : (
-                    <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#1c75ab]">
+                    <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8a6a3c]">
                       STAGE {stage.num}
                     </span>
                   )}
@@ -1394,7 +1394,7 @@ export function AcquisitionStagesWave() {
                     <h3 className="text-[20px] font-medium tracking-[-0.025em] text-[#0e1925]">
                       {stage.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-[1.6] text-[#475569]">
+                    <p className="mt-3 text-sm leading-[1.6] text-[#4b4e54]">
                       {stage.body}
                     </p>
                   </div>
@@ -1515,7 +1515,7 @@ export function InsightsPreview() {
                 className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                   active
                     ? "bg-[#0e1925] text-white shadow-md"
-                    : "border border-white/85 bg-white/80 text-[#334155] backdrop-blur-xl hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
+                    : "border border-white/85 bg-white/80 text-[#3a3d43] backdrop-blur-xl hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
                 }`}
               >
                 {t.label}
@@ -1532,7 +1532,7 @@ export function InsightsPreview() {
                 className="group flex h-full flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e7f2f9]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f3efe7]">
                     <img
                       src={art.image}
                       alt={art.title}
@@ -1541,20 +1541,20 @@ export function InsightsPreview() {
                     />
                   </div>
                   <div className="p-6">
-                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1c75ab]">
+                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#8a6a3c]">
                       {art.category} · {art.readTime}
                     </p>
-                    <h3 className="mt-2.5 text-[19px] font-medium leading-[1.25] tracking-[-0.025em] text-[#0e1925] group-hover:text-[#2a92ce] transition-colors">
+                    <h3 className="mt-2.5 text-[19px] font-medium leading-[1.25] tracking-[-0.025em] text-[#0e1925] group-hover:text-[#8a6a3c] transition-colors">
                       {art.title}
                     </h3>
-                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#4b4e54]">
                       {art.excerpt}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-t border-black/[0.06] px-6 py-4 text-xs font-medium text-[#0e1925]">
-                  <span className="font-mono text-[11px] text-[#64748b]">Market year {art.covers}</span>
-                  <span className="inline-flex items-center gap-1 transition-all group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
+                  <span className="font-mono text-[11px] text-[#6b6e74]">Market year {art.covers}</span>
+                  <span className="inline-flex items-center gap-1 transition-all group-hover:translate-x-0.5 group-hover:text-[#8a6a3c]">
                     Read <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

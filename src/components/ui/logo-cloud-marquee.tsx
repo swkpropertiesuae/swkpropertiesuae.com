@@ -46,7 +46,7 @@ function LogoRow({
             aria-hidden={isDup ? true : undefined}
             tabIndex={isDup ? -1 : undefined}
             title={dev.knownFor ? `${dev.name} — ${dev.knownFor}` : dev.name}
-            className="group/card flex h-[78px] w-[196px] sm:w-[214px] shrink-0 items-center justify-center rounded-2xl border border-white/85 bg-white/92 px-5 shadow-[0_10px_28px_rgba(12,56,96,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#1c75ab]/40 hover:bg-white hover:shadow-[0_16px_38px_rgba(12,56,96,0.16)]"
+            className="group/card flex h-[78px] w-[196px] sm:w-[214px] shrink-0 items-center justify-center rounded-2xl border border-white/85 bg-white/92 px-5 shadow-[0_10px_28px_rgba(24,22,18,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#8a6a3c]/40 hover:bg-white hover:shadow-[0_16px_38px_rgba(24,22,18,0.16)]"
           >
             <img
               src={dev.logo}
@@ -82,13 +82,13 @@ export function LogoCloudMarquee({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-white/80 bg-white/62 px-5 py-8 sm:px-8 sm:py-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-xl",
+        "relative overflow-hidden rounded-3xl border border-white/80 bg-white/62 px-5 py-8 sm:px-8 sm:py-10 shadow-[0_20px_54px_rgba(24,22,18,0.09)] backdrop-blur-xl",
         className
       )}
     >
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#1c75ab]">
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#8a6a3c]">
             OFFICIAL UAE MASTER DEVELOPER PARTNERS
           </p>
           <h3 className="mt-2 text-xl sm:text-2xl font-medium leading-snug tracking-[-0.03em] text-[#0e1925]">
@@ -106,12 +106,12 @@ export function LogoCloudMarquee({
               </React.Fragment>
             ))}
           </h3>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">{subtitle}</p>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#4b4e54]">{subtitle}</p>
         </div>
 
         <Link
           href="/developers"
-          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/12 bg-white/92 px-4 py-2 text-xs font-medium text-[#0e1925] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-[0_12px_26px_rgba(12,35,58,0.22)]"
+          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/12 bg-white/92 px-4 py-2 text-xs font-medium text-[#0e1925] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-white hover:shadow-[0_12px_26px_rgba(14,25,37,0.22)]"
         >
           <span>View Developer Directory</span>
           <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>

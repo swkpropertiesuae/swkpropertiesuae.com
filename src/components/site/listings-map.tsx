@@ -82,7 +82,7 @@ export function ListingsMap({ listings, className = "" }: { listings: PropertyLi
   return (
     <div className={`relative overflow-hidden rounded-2xl border border-black/[0.08] bg-[#eef2f5] ${className}`}>
       <div ref={el} className="h-[420px] w-full md:h-[560px]" role="region" aria-label="Map of matching properties" />
-      <p className="border-t border-black/[0.06] bg-[#f4f8fb] px-4 py-2.5 text-xs text-[#4a5768]">
+      <p className="border-t border-black/[0.06] bg-[#f6f4ef] px-4 py-2.5 text-xs text-[#4a4d53]">
         {listings.length} {listings.length === 1 ? "property" : "properties"} on the map · tap a price to preview
       </p>
     </div>

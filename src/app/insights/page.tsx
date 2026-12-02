@@ -74,14 +74,14 @@ export default function InsightsPage() {
                   className="group flex h-full flex-col justify-between p-6"
                 >
                   <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1c75ab]">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a6a3c]">
                       {String(idx + 1).padStart(2, "0")} · {g.eyebrow}
                     </p>
-                    <h3 className="mt-2.5 text-lg font-medium tracking-[-0.02em] text-[#0e1925] transition-colors group-hover:text-[#2a92ce]">
+                    <h3 className="mt-2.5 text-lg font-medium tracking-[-0.02em] text-[#0e1925] transition-colors group-hover:text-[#8a6a3c]">
                       {g.title}
                     </h3>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#0e1925] transition-all group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
+                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#0e1925] transition-all group-hover:translate-x-0.5 group-hover:text-[#8a6a3c]">
                     Open Guide <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>

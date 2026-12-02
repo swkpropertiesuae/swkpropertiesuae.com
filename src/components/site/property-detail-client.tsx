@@ -91,15 +91,15 @@ export function PropertyDetailClient({
         meta={
           <>
             <span>{formatArea(listing.areaSqFt)}</span>
-            <span className="text-[#c8d3de]">·</span>
+            <span className="text-[#d8d2c7]">·</span>
             <span className="text-[#0e1925] font-semibold">
               {formatPrice(listing.priceAed)}
               {listing.purpose === "rent"
                 ? ` / ${listing.rentalPeriod === "monthly" ? "month" : "year"}`
                 : ""}
             </span>
-            <span className="text-[#c8d3de]">·</span>
-            <span className="font-mono text-xs text-[#7a8797]">{listing.reference}</span>
+            <span className="text-[#d8d2c7]">·</span>
+            <span className="font-mono text-xs text-[#7b7d82]">{listing.reference}</span>
           </>
         }
         actions={
@@ -128,8 +128,8 @@ export function PropertyDetailClient({
                 aria-label={isSaved ? "Remove property from shortlist" : "Save property"}
                 className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                   isSaved
-                    ? "border-[#0e1925] bg-[#0e1925] text-[#60c6f4]"
-                    : "border-black/12 bg-white text-[#0e1925] hover:bg-[#f4f8fb]"
+                    ? "border-[#0e1925] bg-[#0e1925] text-[#e8dcc3]"
+                    : "border-black/12 bg-white text-[#0e1925] hover:bg-[#f6f4ef]"
                 }`}
               >
                 <Heart className="h-4 w-4" fill={isSaved ? "currentColor" : "none"} />
@@ -141,8 +141,8 @@ export function PropertyDetailClient({
                 aria-label={isCompared ? "Remove property from comparison" : "Compare property"}
                 className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                   isCompared
-                    ? "border-[#0e1925] bg-[#0e1925] text-[#60c6f4]"
-                    : "border-black/12 bg-white text-[#0e1925] hover:bg-[#f4f8fb]"
+                    ? "border-[#0e1925] bg-[#0e1925] text-[#e8dcc3]"
+                    : "border-black/12 bg-white text-[#0e1925] hover:bg-[#f6f4ef]"
                 }`}
               >
                 <Scale className="h-4 w-4" />
@@ -151,7 +151,7 @@ export function PropertyDetailClient({
                 type="button"
                 onClick={handleShare}
                 aria-label="Share property"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/12 bg-white text-[#0e1925] hover:bg-[#f4f8fb]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/12 bg-white text-[#0e1925] hover:bg-[#f6f4ef]"
               >
                 <Share2 className="h-4 w-4" />
               </button>
@@ -162,7 +162,7 @@ export function PropertyDetailClient({
 
       {/* Full-Width Hero Residence Image + 4-Stat Architectural Bar */}
       <section className="mx-auto max-w-[1260px] px-4 py-10 sm:px-8 sm:py-14">
-        <div ref={heroRef} className="relative overflow-hidden rounded-2xl bg-[#eef4f9]">
+        <div ref={heroRef} className="relative overflow-hidden rounded-2xl bg-[#f2efe8]">
           <img
             src={listing.images?.[activeImage] ?? listing.images?.[0] ?? "/og-default.jpg"}
             alt={listing.title}
@@ -191,9 +191,9 @@ export function PropertyDetailClient({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5"
+              className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-5"
             >
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7a8797]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7b7d82]">
                 {stat.label}
               </p>
               <p className="mt-2 text-lg font-medium tracking-[-0.02em] text-[#0e1925]">
@@ -212,7 +212,7 @@ export function PropertyDetailClient({
             <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.035em] text-[#0e1925]">
               {listing.subtitle}
             </h2>
-            <div className="space-y-4 text-[16px] leading-[1.7] text-[#44515f]">
+            <div className="space-y-4 text-[16px] leading-[1.7] text-[#45484e]">
               {listing.description.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
@@ -220,8 +220,8 @@ export function PropertyDetailClient({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8 space-y-5">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
                 KEY PARTICULARS
               </p>
               <dl className="divide-y divide-black/[0.08] text-sm">
@@ -236,15 +236,15 @@ export function PropertyDetailClient({
                   ["DLD Permit", verified ? permitLabel(listing) || "Verified" : "Available on request"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="text-[#687586]">{k}</dt>
+                    <dt className="text-[#6a6d73]">{k}</dt>
                     <dd className="text-right font-medium text-[#0e1925]">{v}</dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="rounded-xl border border-black/[0.08] bg-white p-4 text-xs text-[#4a5768]">
+              <div className="rounded-xl border border-black/[0.08] bg-white p-4 text-xs text-[#4a4d53]">
                 <div className="flex items-center gap-2 font-medium text-[#0e1925]">
-                  <ShieldCheck className="h-4 w-4 text-[#2a92ce]" />
+                  <ShieldCheck className="h-4 w-4 text-[#8a6a3c]" />
                   <span>RERA ORN {SITE.reraOrn}</span>
                 </div>
                 <p className="mt-1.5 leading-relaxed">
@@ -325,9 +325,9 @@ export function PropertyDetailClient({
           {allAmenities.map((item) => (
             <div
               key={item}
-              className="flex items-center gap-3 rounded-xl border border-black/[0.06] bg-[#f4f8fb] px-4 py-3.5 text-sm text-[#0e1925]"
+              className="flex items-center gap-3 rounded-xl border border-black/[0.06] bg-[#f6f4ef] px-4 py-3.5 text-sm text-[#0e1925]"
             >
-              <Check className="h-4 w-4 shrink-0 text-[#2a92ce]" />
+              <Check className="h-4 w-4 shrink-0 text-[#8a6a3c]" />
               <span>{item}</span>
             </div>
           ))}
@@ -365,7 +365,7 @@ export function PropertyDetailClient({
                   className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                     activeTab === key
                       ? "bg-[#0e1925] text-white"
-                      : "border border-black/10 bg-white text-[#4a5768] hover:text-[#0e1925]"
+                      : "border border-black/10 bg-white text-[#4a4d53] hover:text-[#0e1925]"
                   }`}
                 >
                   {label}
@@ -374,50 +374,50 @@ export function PropertyDetailClient({
             </div>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
+          <div className="mt-8 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8">
             {activeTab === "layout" ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {listing.floorPlan.rooms.map((room) => (
                   <div
                     key={room.name}
-                    className="flex items-center justify-between rounded-xl border border-black/[0.06] bg-[#f4f8fb] px-5 py-4"
+                    className="flex items-center justify-between rounded-xl border border-black/[0.06] bg-[#f6f4ef] px-5 py-4"
                   >
                     <span className="text-sm font-medium text-[#0e1925]">{room.name}</span>
-                    <span className="font-mono text-xs text-[#687586]">{room.dimensions}</span>
+                    <span className="font-mono text-xs text-[#6a6d73]">{room.dimensions}</span>
                   </div>
                 ))}
               </div>
             ) : activeTab === "specs" ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-xl bg-[#f4f8fb] p-5">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7a8797]">Internal Area</p>
+                <div className="rounded-xl bg-[#f6f4ef] p-5">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#7b7d82]">Internal Area</p>
                   <p className="mt-2 text-2xl font-medium text-[#0e1925]">
                     {formatArea(listing.floorPlan.internalSqFt)}
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#f4f8fb] p-5">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7a8797]">Balcony / Terrace</p>
+                <div className="rounded-xl bg-[#f6f4ef] p-5">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#7b7d82]">Balcony / Terrace</p>
                   <p className="mt-2 text-2xl font-medium text-[#0e1925]">
                     {formatArea(listing.floorPlan.balconySqFt)}
                   </p>
                 </div>
                 <div className="rounded-xl bg-[#0e1925] p-5 text-white">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7a8797]">Total Suite Area</p>
-                  <p className="mt-2 text-2xl font-medium text-[#60c6f4]">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#7b7d82]">Total Suite Area</p>
+                  <p className="mt-2 text-2xl font-medium text-[#e8dcc3]">
                     {formatArea(listing.floorPlan.totalAreaSqFt)}
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="space-y-3 text-sm text-[#44515f]">
+              <div className="space-y-3 text-sm text-[#45484e]">
                 {listing.accessibility.map((item) => (
                   <div key={item} className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 text-[#2a92ce]" />
+                    <Check className="h-4 w-4 text-[#8a6a3c]" />
                     <span>{item}</span>
                   </div>
                 ))}
                 {listing.metroStation ? (
-                  <p className="pt-2 text-xs text-[#687586]">
+                  <p className="pt-2 text-xs text-[#6a6d73]">
                     Nearest Metro: <strong className="text-[#0e1925]">{listing.metroStation}</strong>
                   </p>
                 ) : null}
@@ -456,7 +456,7 @@ export function PropertyDetailClient({
             <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
               {listing.community}
             </h2>
-            <p className="text-sm leading-relaxed text-[#4a5768]">
+            <p className="text-sm leading-relaxed text-[#4a4d53]">
               Inspect proximity to Sheikh Zayed Road, Metro access, schools, and dining around {listing.building}.{" "}
               <Link
                 href={communityHref(listing.communitySlug)}

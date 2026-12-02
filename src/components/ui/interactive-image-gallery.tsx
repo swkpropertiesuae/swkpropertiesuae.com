@@ -56,8 +56,8 @@ export function InteractiveImageGallery({
           <div
             key={item.id}
             className={cn(
-              "group relative overflow-hidden rounded-2xl border border-white/85 bg-[#0b1623] shadow-[0_14px_38px_rgba(12,56,96,0.14)] transition-all duration-300 ease-out",
-              "sm:hover:z-10 sm:hover:scale-[1.06] sm:hover:shadow-[0_28px_68px_rgba(12,56,96,0.24)]",
+              "group relative overflow-hidden rounded-2xl border border-white/85 bg-[#0b1623] shadow-[0_14px_38px_rgba(24,22,18,0.14)] transition-all duration-300 ease-out",
+              "sm:hover:z-10 sm:hover:scale-[1.06] sm:hover:shadow-[0_28px_68px_rgba(24,22,18,0.24)]",
               canHover && hoveredId && hoveredId !== item.id
                 ? "blur-[3px] opacity-45 scale-[0.97]"
                 : "opacity-100",
@@ -94,7 +94,7 @@ export function InteractiveImageGallery({
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-3.5 text-white">
                     <div className="min-w-0">
                       {item.sublabel ? (
-                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#60c6f4] truncate">
+                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#e8dcc3] truncate">
                           {item.sublabel}
                         </span>
                       ) : null}
@@ -102,7 +102,7 @@ export function InteractiveImageGallery({
                         {item.label}
                       </span>
                     </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/85 transition-transform sm:group-hover:translate-x-0.5 sm:group-hover:-translate-y-0.5 sm:group-hover:text-[#60c6f4]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/85 transition-transform sm:group-hover:translate-x-0.5 sm:group-hover:-translate-y-0.5 sm:group-hover:text-[#e8dcc3]" />
                   </div>
                 ) : null}
               </Link>
@@ -121,7 +121,7 @@ export function InteractiveImageGallery({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08131f]/80 via-transparent to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 text-white">
                       {item.sublabel ? (
-                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#60c6f4]">
+                        <span className="block text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#e8dcc3]">
                           {item.sublabel}
                         </span>
                       ) : null}
@@ -138,14 +138,14 @@ export function InteractiveImageGallery({
           <Card
             key={item.id}
             className={cn(
-              "col-span-2 sm:col-span-1 w-full sm:w-72 md:w-80 border-white/85 bg-white/88 text-left shadow-[0_14px_40px_rgba(12,56,96,0.1)] backdrop-blur-2xl transition-all duration-300",
+              "col-span-2 sm:col-span-1 w-full sm:w-72 md:w-80 border-white/85 bg-white/88 text-left shadow-[0_14px_40px_rgba(24,22,18,0.1)] backdrop-blur-2xl transition-all duration-300",
               canHover && hoveredId ? "opacity-85" : "opacity-100",
               item.position
             )}
           >
             <CardContent className="p-4 sm:p-6">
               {item.eyebrow ? (
-                <p className="mb-1.5 sm:mb-2 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1c75ab]">
+                <p className="mb-1.5 sm:mb-2 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a6a3c]">
                   {item.eyebrow}
                 </p>
               ) : null}

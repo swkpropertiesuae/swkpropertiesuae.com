@@ -149,19 +149,19 @@ export function SignatureHorizontalDeck({
       aria-label="Signature Icons Horizontal Showcase"
     >
       {/* Top Synchronized Bar: Active Landmark Summary + Controls */}
-      <div className="mb-4 sm:mb-5 flex items-center justify-between gap-3 rounded-2xl border border-white/85 bg-white/84 px-4 py-3 sm:px-5 sm:py-4 shadow-[0_14px_38px_rgba(12,56,96,0.08)] backdrop-blur-xl">
+      <div className="mb-4 sm:mb-5 flex items-center justify-between gap-3 rounded-2xl border border-white/85 bg-white/84 px-4 py-3 sm:px-5 sm:py-4 shadow-[0_14px_38px_rgba(24,22,18,0.08)] backdrop-blur-xl">
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0e1925] px-2.5 py-1 sm:px-3 font-mono text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#60c6f4]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0e1925] px-2.5 py-1 sm:px-3 font-mono text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#e8dcc3]">
             <span>{String(activeIndex + 1).padStart(2, "0")}</span>
             <span className="text-white/40">/</span>
             <span className="text-white/80">{String(total).padStart(2, "0")}</span>
           </span>
           <div className="min-w-0">
-            <p className="truncate font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1c75ab]">
+            <p className="truncate font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a6a3c]">
               {current.kicker}
             </p>
             <p className="truncate text-xs sm:text-base font-medium text-[#0e1925]">
-              {current.title} · <span className="text-[#2a92ce]">{current.price}</span>
+              {current.title} · <span className="text-[#8a6a3c]">{current.price}</span>
             </p>
           </div>
         </div>
@@ -215,7 +215,7 @@ export function SignatureHorizontalDeck({
                 mass: 0.85,
               }}
               className={`group relative min-w-0 cursor-pointer overflow-hidden rounded-[28px] border bg-[#091524] shadow-[0_24px_60px_rgba(8,22,38,0.22)] transition-colors duration-300 ${
-                isActive ? "border-[#60c6f4]/65" : "border-white/25 hover:border-white/55"
+                isActive ? "border-[#e8dcc3]/65" : "border-white/25 hover:border-white/55"
               }`}
               style={{ flexBasis: 0 }}
             >
@@ -241,7 +241,7 @@ export function SignatureHorizontalDeck({
                 <span
                   className={`inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold backdrop-blur-md transition-all duration-300 ${
                     isActive
-                      ? "bg-[#60c6f4] text-[#091524] shadow-[0_0_24px_rgba(96,198,244,0.45)]"
+                      ? "bg-[#e8dcc3] text-[#091524] shadow-[0_0_24px_rgba(232,220,195,0.45)]"
                       : "border border-white/25 bg-[#08131f]/70 text-white"
                   }`}
                 >
@@ -257,7 +257,7 @@ export function SignatureHorizontalDeck({
 
               {!isActive ? (
                 <div className="absolute inset-x-0 bottom-6 z-10 flex flex-col items-center px-3 text-center text-white">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#60c6f4]">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e8dcc3]">
                     {item.developer.split(" ")[0]}
                   </span>
                   <h4 className="mt-1.5 line-clamp-2 text-sm font-medium leading-snug tracking-[-0.02em]">
@@ -290,7 +290,7 @@ export function SignatureHorizontalDeck({
                             >
                               <span
                                 className="h-1.5 w-1.5 rounded-full"
-                                style={{ backgroundColor: item.accent ?? "#60c6f4" }}
+                                style={{ backgroundColor: item.accent ?? "#e8dcc3" }}
                               />
                               {tag}
                             </span>
@@ -311,7 +311,7 @@ export function SignatureHorizontalDeck({
                       <Link
                         href={item.href}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#60c6f4] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#091524] shadow-[0_12px_28px_rgba(96,198,244,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-lg"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#e8dcc3] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#091524] shadow-[0_12px_28px_rgba(232,220,195,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-lg"
                       >
                         <span>Explore Residence</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -338,7 +338,7 @@ export function SignatureHorizontalDeck({
               key={item.slug}
               href={item.href}
               className={`relative flex h-[395px] sm:h-[430px] w-[85vw] max-w-[355px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[24px] border bg-[#091524] text-white shadow-xl transition-all duration-300 ${
-                isSelected ? "border-[#60c6f4]/75 scale-100" : "border-white/25 scale-[0.98] opacity-90"
+                isSelected ? "border-[#e8dcc3]/75 scale-100" : "border-white/25 scale-[0.98] opacity-90"
               }`}
             >
               <img
@@ -349,7 +349,7 @@ export function SignatureHorizontalDeck({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050c16]/95 via-[#050c16]/35 to-[#050c16]/30" />
               <div className="relative z-10 flex items-center justify-between gap-2 p-4">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#60c6f4] font-mono text-xs font-semibold text-[#091524]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#e8dcc3] font-mono text-xs font-semibold text-[#091524]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span className="truncate rounded-full border border-white/25 bg-[#08131f]/75 px-3 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
@@ -357,7 +357,7 @@ export function SignatureHorizontalDeck({
                 </span>
               </div>
               <div className="relative z-10 p-4">
-                <p className="truncate font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#60c6f4]">
+                <p className="truncate font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#e8dcc3]">
                   {item.community}
                 </p>
                 <h4 className="mt-1 text-xl font-medium leading-tight tracking-[-0.025em]">
@@ -371,7 +371,7 @@ export function SignatureHorizontalDeck({
                     <span className="block text-sm font-semibold">{item.price}</span>
                     <span className="block font-mono text-[9.5px] text-white/65">{item.priceNote}</span>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#60c6f4] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#091524]">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e8dcc3] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#091524]">
                     Explore <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
@@ -395,7 +395,7 @@ export function SignatureHorizontalDeck({
               className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-all duration-200 sm:hover:-translate-y-0.5 ${
                 isSelected
                   ? "bg-[#0e1925] text-white shadow-md"
-                  : "border border-white/85 bg-white/80 text-[#334155] backdrop-blur-md hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
+                  : "border border-white/85 bg-white/80 text-[#3a3d43] backdrop-blur-md hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
               }`}
             >
               <span className="mr-1.5 font-mono text-[10px] opacity-65">

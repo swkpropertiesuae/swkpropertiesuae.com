@@ -87,30 +87,30 @@ export default async function ServiceDetailPage({
       <section className="mx-auto max-w-[1260px] px-4 py-16 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
           <div className="lg:col-span-6 space-y-6">
-            <div className="overflow-hidden rounded-2xl bg-[#eef4f9]">
+            <div className="overflow-hidden rounded-2xl bg-[#f2efe8]">
               <img
                 src={svc.heroImage}
                 alt={svc.title}
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
-            <p className="text-[16px] leading-[1.7] text-[#44515f]">{svc.intro}</p>
+            <p className="text-[16px] leading-[1.7] text-[#45484e]">{svc.intro}</p>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
                 MANDATE SPECIFICATION
               </p>
               <dl className="mt-4 divide-y divide-black/[0.08] text-sm">
                 <div className="py-4">
-                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7a8797]">
+                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7b7d82]">
                     Best For
                   </dt>
                   <dd className="mt-1.5 text-[#0e1925]">{svc.whoFor.join(" · ")}</dd>
                 </div>
                 <div className="py-4">
-                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7a8797]">
+                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7b7d82]">
                     Coverage
                   </dt>
                   <dd className="mt-1.5 text-[#0e1925]">
@@ -118,7 +118,7 @@ export default async function ServiceDetailPage({
                   </dd>
                 </div>
                 <div className="py-4">
-                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7a8797]">
+                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7b7d82]">
                     Stages
                   </dt>
                   <dd className="mt-1.5 text-[#0e1925]">
@@ -126,10 +126,10 @@ export default async function ServiceDetailPage({
                   </dd>
                 </div>
                 <div className="py-4">
-                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7a8797]">
+                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[#7b7d82]">
                     Fee Transparency
                   </dt>
-                  <dd className="mt-1.5 leading-relaxed text-[#4a5768]">{svc.fees}</dd>
+                  <dd className="mt-1.5 leading-relaxed text-[#4a4d53]">{svc.fees}</dd>
                 </div>
               </dl>
             </div>
@@ -138,29 +138,29 @@ export default async function ServiceDetailPage({
 
         {/* Scope Deliverables & Step-by-Step Process */}
         <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-7 sm:p-8">
+          <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(24,22,18,0.08)] p-7 sm:p-8">
             <SectionEyebrow>WHAT IS INCLUDED</SectionEyebrow>
             <ul className="mt-6 space-y-3.5 text-sm text-[#0e1925]">
               {svc.scope.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6a3c]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7 sm:p-8">
+          <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-7 sm:p-8">
             <SectionEyebrow>HOW IT RUNS</SectionEyebrow>
             <ol className="mt-6 space-y-4">
               {svc.process.map((step, i) => (
                 <li key={step.step} className="flex items-start gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-[#c8d3de] bg-white font-mono text-xs text-[#0e1925]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-[#d8d2c7] bg-white font-mono text-xs text-[#0e1925]">
                     0{i + 1}
                   </span>
                   <div>
                     <p className="text-sm font-medium text-[#0e1925]">{step.step}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">{step.text}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5e6167]">{step.text}</p>
                   </div>
                 </li>
               ))}

@@ -82,14 +82,14 @@ export function SearchAlertPanel({ summary, purpose, onClose }: Props) {
     "h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-sm text-[#0e1925] outline-none focus:border-[#0e1925]";
 
   return (
-    <div className="mt-5 rounded-2xl border border-black/[0.08] bg-white p-5 shadow-[0_14px_40px_rgba(12,56,96,0.08)] sm:p-6">
+    <div className="mt-5 rounded-2xl border border-black/[0.08] bg-white p-5 shadow-[0_14px_40px_rgba(24,22,18,0.08)] sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e1925]">
-            <BellRing className="h-4 w-4 text-[#2a92ce]" aria-hidden="true" />
+            <BellRing className="h-4 w-4 text-[#8a6a3c]" aria-hidden="true" />
             Get new listings for this search
           </p>
-          <p className="mt-1 text-xs text-[#4a5768]">{summary}</p>
+          <p className="mt-1 text-xs text-[#4a4d53]">{summary}</p>
         </div>
         <button
           type="button"
@@ -103,7 +103,7 @@ export function SearchAlertPanel({ summary, purpose, onClose }: Props) {
 
       {state === "done" ? (
         <p className="mt-4 inline-flex items-start gap-2 text-sm text-[#0e1925]">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6a3c]" aria-hidden="true" />
           Alert saved. Our {desk.label.toLowerCase()} will send you matching listings by {channel === "WhatsApp" ? "WhatsApp" : "email"} as they come in.
         </p>
       ) : (
@@ -130,7 +130,7 @@ export function SearchAlertPanel({ summary, purpose, onClose }: Props) {
                 aria-pressed={channel === c}
                 onClick={() => setChannel(c)}
                 className={`h-11 flex-1 cursor-pointer rounded-lg border text-xs font-semibold uppercase tracking-[0.12em] ${
-                  channel === c ? "border-[#0e1925] bg-[#0e1925] text-white" : "border-black/10 bg-white text-[#4a5768]"
+                  channel === c ? "border-[#0e1925] bg-[#0e1925] text-white" : "border-black/10 bg-white text-[#4a4d53]"
                 }`}
               >
                 {c}
@@ -149,7 +149,7 @@ export function SearchAlertPanel({ summary, purpose, onClose }: Props) {
             onChange={(e) => setCompanyWebsite(e.target.value)}
           />
 
-          <label className="sm:col-span-2 flex items-start gap-2 text-xs text-[#4a5768]">
+          <label className="sm:col-span-2 flex items-start gap-2 text-xs text-[#4a4d53]">
             <input type="checkbox" className="mt-0.5" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>
               Send me new listings that match this search. I can stop at any time by replying STOP. See our{" "}
@@ -162,7 +162,7 @@ export function SearchAlertPanel({ summary, purpose, onClose }: Props) {
           <button
             type="submit"
             disabled={state === "sending"}
-            className="sm:col-span-2 h-11 cursor-pointer rounded-lg bg-[#0e1925] text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#2a92ce] disabled:opacity-60"
+            className="sm:col-span-2 h-11 cursor-pointer rounded-lg bg-[#0e1925] text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#8a6a3c] disabled:opacity-60"
           >
             {state === "sending" ? "Saving…" : "Create alert"}
           </button>

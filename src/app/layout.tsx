@@ -134,7 +134,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="ICBM" content="25.213925, 55.277978" />
       </head>
       <body
-        className={`${inter.variable} ${geistMono.variable} min-h-screen overflow-x-clip bg-transparent text-[#0e1925] antialiased selection:bg-[#0e1925] selection:text-[#60c6f4]`}
+        className={`${inter.variable} ${geistMono.variable} min-h-screen overflow-x-clip bg-transparent text-[#0e1925] antialiased selection:bg-[#0e1925] selection:text-[#e8dcc3]`}
       >
         <Script
           id="swk-consent-default"
