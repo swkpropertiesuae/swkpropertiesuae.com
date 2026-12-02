@@ -46,7 +46,7 @@ export function DubaiGlobalAdvantageCard() {
   const [view, setView] = useState<MetricView>("yield");
 
   return (
-    <div className="relative flex min-h-[420px] sm:min-h-[460px] flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-[#0e1925] p-6 sm:p-8 text-white shadow-[0_20px_54px_rgba(12,56,96,0.16)]">
+    <div className="relative flex min-h-[420px] sm:min-h-[460px] flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-[#0e1925] p-6 sm:p-8 text-white shadow-[0_20px_54px_rgba(24,22,18,0.16)]">
       {/* Subtle cerulean radial wash */}
       <div
         aria-hidden="true"
@@ -56,7 +56,7 @@ export function DubaiGlobalAdvantageCard() {
       {/* Top Header + Interactive Benchmark Toggle */}
       <div className="relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#60c6f4]">
+          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#e8dcc3]">
             WHY GLOBAL CAPITAL CHOOSES DUBAI
           </span>
           <div className="inline-flex rounded-full border border-white/15 bg-white/[0.05] p-0.5 text-[11px]">
@@ -64,7 +64,7 @@ export function DubaiGlobalAdvantageCard() {
               type="button"
               onClick={() => setView("yield")}
               className={`cursor-pointer rounded-full px-3 py-1 font-medium transition-colors ${
-                view === "yield" ? "bg-[#60c6f4] text-[#0e1925]" : "text-white/75 hover:text-white"
+                view === "yield" ? "bg-[#e8dcc3] text-[#0e1925]" : "text-white/75 hover:text-white"
               }`}
             >
               Gross Yield
@@ -73,7 +73,7 @@ export function DubaiGlobalAdvantageCard() {
               type="button"
               onClick={() => setView("tax")}
               className={`cursor-pointer rounded-full px-3 py-1 font-medium transition-colors ${
-                view === "tax" ? "bg-[#60c6f4] text-[#0e1925]" : "text-white/75 hover:text-white"
+                view === "tax" ? "bg-[#e8dcc3] text-[#0e1925]" : "text-white/75 hover:text-white"
               }`}
             >
               Buyer Tax Burden
@@ -100,7 +100,7 @@ export function DubaiGlobalAdvantageCard() {
                   </span>
                   <span
                     className={`font-mono text-[11px] tabular-nums ${
-                      city.highlight ? "font-semibold text-[#60c6f4]" : "text-white/55"
+                      city.highlight ? "font-semibold text-[#e8dcc3]" : "text-white/55"
                     }`}
                   >
                     {detail}
@@ -110,7 +110,7 @@ export function DubaiGlobalAdvantageCard() {
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       city.highlight
-                        ? "bg-gradient-to-r from-[#2a92ce] to-[#60c6f4]"
+                        ? "bg-gradient-to-r from-[#8a6a3c] to-[#e8dcc3]"
                         : "bg-white/25"
                     }`}
                     style={{ width: `${pct}%` }}
@@ -142,7 +142,7 @@ export function DubaiGlobalAdvantageCard() {
           </div>
           <Link
             href="/agents"
-            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#60c6f4] hover:text-[#0e1925]"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e8dcc3] hover:text-[#0e1925]"
           >
             <span>Our Team</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -154,7 +154,7 @@ export function DubaiGlobalAdvantageCard() {
             Turning a Dubai brief into direct master-developer allocation and Title Deed security.
           </p>
           <div className="shrink-0 text-right leading-none">
-            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#60c6f4]">
+            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#e8dcc3]">
               Sheikh Zayed Rd
             </span>
             <span className="mt-1 block text-xs text-white/75">

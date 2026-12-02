@@ -106,7 +106,7 @@ export default async function AgentProfilePage({
         meta={
           <>
             <span>{member.experienceYears}</span>
-            <span className="text-[#c8d3de]">·</span>
+            <span className="text-[#d8d2c7]">·</span>
             <span>
               {member.languages.join(", ")}
               {member.addonLanguages.length > 0
@@ -115,13 +115,13 @@ export default async function AgentProfilePage({
             </span>
             {member.brn ? (
               <>
-                <span className="text-[#c8d3de]">·</span>
+                <span className="text-[#d8d2c7]">·</span>
                 <span>RERA BRN {member.brn}</span>
               </>
             ) : null}
             {member.bayutUrl ? (
               <>
-                <span className="text-[#c8d3de]">·</span>
+                <span className="text-[#d8d2c7]">·</span>
                 <a href={member.bayutUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#0e1925]">
                   Bayut TruBroker profile
                 </a>
@@ -135,7 +135,7 @@ export default async function AgentProfilePage({
       <section className="mx-auto max-w-[1260px] px-4 py-14 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-[#eef4f9]">
+            <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-[#f2efe8]">
               <img
                 src={member.photo}
                 alt={member.name}
@@ -152,13 +152,13 @@ export default async function AgentProfilePage({
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 border-y border-black/[0.08] py-7">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
                   CORE SPECIALTIES
                 </p>
                 <ul className="mt-3.5 space-y-2.5 text-sm text-[#0e1925]">
                   {member.specialties.map((s) => (
                     <li key={s} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6a3c]" />
                       <span>{s}</span>
                     </li>
                   ))}
@@ -166,20 +166,20 @@ export default async function AgentProfilePage({
               </div>
 
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
                   FOCUS DEVELOPERS &amp; AREAS
                 </p>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {member.topDevelopers.map((dev) => (
                     <span
                       key={dev}
-                      className="rounded-full border border-black/10 bg-[#f4f8fb] px-3 py-1 text-xs font-medium text-[#0e1925]"
+                      className="rounded-full border border-black/10 bg-[#f6f4ef] px-3 py-1 text-xs font-medium text-[#0e1925]"
                     >
                       {dev}
                     </span>
                   ))}
                 </div>
-                <p className="mt-4 text-xs text-[#687586]">
+                <p className="mt-4 text-xs text-[#6a6d73]">
                   Corridors: <strong className="font-medium text-[#0e1925]">{areas.join(" · ")}</strong>
                 </p>
               </div>
@@ -187,7 +187,7 @@ export default async function AgentProfilePage({
 
             {/* Language Skills */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#7a8797] mr-1">
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#7b7d82] mr-1">
                 Languages:
               </span>
               {member.languages.map((lang) => (
@@ -201,7 +201,7 @@ export default async function AgentProfilePage({
               {member.addonLanguages.map((lang) => (
                 <span
                   key={lang}
-                  className="rounded-full border border-[#2a92ce]/30 bg-[#2a92ce]/10 px-3 py-1 font-medium text-[#1c75ab]"
+                  className="rounded-full border border-[#8a6a3c]/30 bg-[#8a6a3c]/10 px-3 py-1 font-medium text-[#8a6a3c]"
                 >
                   + {lang} (Add-on)
                 </span>
@@ -215,7 +215,7 @@ export default async function AgentProfilePage({
               </BracketLink>
               <a
                 href={`tel:${member.phoneRaw}`}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#0e1925] hover:text-[#2a92ce]"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#0e1925] hover:text-[#8a6a3c]"
               >
                 <Phone className="h-4 w-4" />
                 <span>{member.phoneDisplay}</span>
@@ -226,14 +226,14 @@ export default async function AgentProfilePage({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#2a92ce]/30 bg-[#2a92ce]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#1c75ab] transition-colors hover:bg-[#2a92ce] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#8a6a3c]/30 bg-[#8a6a3c]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#8a6a3c] transition-colors hover:bg-[#8a6a3c] hover:text-white"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="inline-flex items-center gap-2 text-sm text-[#4a5768] hover:text-[#0e1925]"
+                className="inline-flex items-center gap-2 text-sm text-[#4a4d53] hover:text-[#0e1925]"
               >
                 <Mail className="h-4 w-4" />
                 <span>{SITE.email}</span>

@@ -22,10 +22,10 @@ export function ListingDisclaimer({
     <div
       role="note"
       aria-label="Developer pricing and Terms and Conditions notice"
-      className={`rounded-2xl border border-black/[0.08] bg-white/82 px-5 py-4 text-xs leading-relaxed text-[#475569] shadow-xs backdrop-blur-xl ${className}`}
+      className={`rounded-2xl border border-black/[0.08] bg-white/82 px-5 py-4 text-xs leading-relaxed text-[#4b4e54] shadow-xs backdrop-blur-xl ${className}`}
     >
       <div className="flex items-start gap-3">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" aria-hidden="true" />
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6a3c]" aria-hidden="true" />
         <p>
           <strong className="font-semibold text-[#0e1925]">
             Developer Pricing &amp; Current Market Conditions Notice ({SITE.rera}):
@@ -33,7 +33,7 @@ export function ListingDisclaimer({
           {detail}{" "}
           <Link
             href="/terms"
-            className="font-semibold text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]"
+            className="font-semibold text-[#0e1925] underline underline-offset-4 hover:text-[#8a6a3c]"
           >
             Read Full Terms &amp; Conditions
           </Link>

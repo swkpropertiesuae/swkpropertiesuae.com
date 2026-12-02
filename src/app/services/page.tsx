@@ -73,7 +73,7 @@ export default function ServicesPage() {
               />
             </div>
             <div className="text-left sm:text-right">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7b7d82]">
                 DESKS
               </p>
               <p className="mt-1 text-3xl font-medium tracking-[-0.04em] text-white tabular-nums">
@@ -90,28 +90,28 @@ export default function ServicesPage() {
                 className="group grid grid-cols-1 items-center gap-6 py-8 sm:py-10 md:grid-cols-12 transition-colors hover:bg-white/[0.02]"
               >
                 <div className="md:col-span-5 flex items-baseline gap-6">
-                  <span className="font-mono text-sm text-[#7a8797]">
+                  <span className="font-mono text-sm text-[#7b7d82]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#60c6f4]">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#e8dcc3]">
                       {svc.eyebrow}
                     </p>
-                    <h2 className="mt-1 text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white group-hover:text-[#60c6f4] transition-colors">
+                    <h2 className="mt-1 text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white group-hover:text-[#e8dcc3] transition-colors">
                       {svc.title}
                     </h2>
                   </div>
                 </div>
-                <ul className="md:col-span-5 space-y-1.5 text-sm text-[#9ba7b4]">
+                <ul className="md:col-span-5 space-y-1.5 text-sm text-[#a2a3a6]">
                   {svc.scope.slice(0, 3).map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="text-[#7a8797]">+</span>
+                      <span className="text-[#7b7d82]">+</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="md:col-span-2 flex md:justify-end">
-                  <span className="inline-flex h-14 w-12 items-center justify-center rounded-xl bg-[#162436] text-white transition-colors group-hover:bg-[#60c6f4] group-hover:text-[#0e1925]">
+                  <span className="inline-flex h-14 w-12 items-center justify-center rounded-xl bg-[#162436] text-white transition-colors group-hover:bg-[#e8dcc3] group-hover:text-[#0e1925]">
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -127,9 +127,9 @@ export default function ServicesPage() {
           {PROCESS_TAGS.map((tag, i) => (
             <span
               key={tag}
-              className="rounded-full border border-black/10 bg-[#f4f8fb] px-4 py-2 text-xs font-medium text-[#0e1925]"
+              className="rounded-full border border-black/10 bg-[#f6f4ef] px-4 py-2 text-xs font-medium text-[#0e1925]"
             >
-              <span className="mr-2 font-mono text-[#7a8797]">0{i + 1}</span>
+              <span className="mr-2 font-mono text-[#7b7d82]">0{i + 1}</span>
               {tag}
             </span>
           ))}

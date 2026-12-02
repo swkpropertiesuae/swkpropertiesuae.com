@@ -63,7 +63,7 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="space-y-5 lg:col-span-5">
         <div>
-          <p className="mb-2 text-xs font-medium text-[#4a5768]">Buyer profile (sets the CBUAE LTV cap)</p>
+          <p className="mb-2 text-xs font-medium text-[#4a4d53]">Buyer profile (sets the CBUAE LTV cap)</p>
           <select
             aria-label="Buyer profile"
             value={profile}
@@ -83,7 +83,7 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
         </div>
 
         {offPlan ? (
-          <p className="rounded-xl bg-[#f4f8fb] p-3.5 text-xs leading-relaxed text-[#4a5768]">
+          <p className="rounded-xl bg-[#f6f4ef] p-3.5 text-xs leading-relaxed text-[#4a4d53]">
             Off-plan: instalments go to the developer&apos;s RERA escrow account. Bank finance (max 50% LTV) is
             only drawn at handover, and there are no trustee or mortgage registration fees today.
           </p>
@@ -140,7 +140,7 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
                   display={`${years} yrs`}
                   onChange={setYears}
                 />
-                <p className="text-[11px] leading-snug text-[#7a8797]">
+                <p className="text-[11px] leading-snug text-[#7b7d82]">
                   EIBOR moves daily. Set today&apos;s fixing from the{" "}
                   <a
                     href="https://www.centralbank.ae/"
@@ -160,8 +160,8 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
 
       <div className="lg:col-span-7">
         <div className="rounded-2xl bg-[#0e1925] p-6 text-white">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">Cash needed to close</p>
-          <p className="mt-2 text-3xl font-medium tracking-[-0.03em] text-[#60c6f4] sm:text-4xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">Cash needed to close</p>
+          <p className="mt-2 text-3xl font-medium tracking-[-0.03em] text-[#e8dcc3] sm:text-4xl">
             {formatPrice(r.cashToCloseAed)}
           </p>
           <p className="mt-1 text-xs text-white/60">
@@ -171,15 +171,15 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
           {r.monthlyAed > 0 ? (
             <div className="mt-5 flex flex-wrap gap-6 border-t border-white/10 pt-4">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">Monthly instalment</p>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">Monthly instalment</p>
                 <p className="mt-1 text-xl font-medium">{aed(r.monthlyAed)}</p>
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">Loan</p>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">Loan</p>
                 <p className="mt-1 text-xl font-medium">{aed(r.loanAed)}</p>
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">Rate</p>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">Rate</p>
                 <p className="mt-1 text-xl font-medium">{pct(r.ratePct, 2)}</p>
               </div>
             </div>
@@ -188,14 +188,14 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
 
         <dl className="mt-4 divide-y divide-black/[0.07] rounded-2xl border border-black/[0.07] bg-white px-5 text-sm">
           <div className="flex items-center justify-between gap-4 py-3">
-            <dt className="text-[#687586]">{offPlan ? `Booking instalment (${plan.bookingPct}%)` : "Down payment"}</dt>
+            <dt className="text-[#6a6d73]">{offPlan ? `Booking instalment (${plan.bookingPct}%)` : "Down payment"}</dt>
             <dd className="font-mono font-medium text-[#0e1925]">{aed(r.downPaymentAed)}</dd>
           </div>
           {r.lines.map((l) => (
             <div key={l.label} className="flex items-center justify-between gap-4 py-3">
-              <dt className="text-[#687586]">
+              <dt className="text-[#6a6d73]">
                 {l.label}
-                {l.note ? <span className="block text-[11px] text-[#9ba7b4]">{l.note}</span> : null}
+                {l.note ? <span className="block text-[11px] text-[#a2a3a6]">{l.note}</span> : null}
               </dt>
               <dd className="font-mono font-medium text-[#0e1925]">{aed(l.aed)}</dd>
             </div>
@@ -203,7 +203,7 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
         </dl>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[11px] text-[#7a8797]">
+          <p className="text-[11px] text-[#7b7d82]">
             Fees per DLD &amp; CBUAE schedules; bank fees vary by lender.
           </p>
           <a

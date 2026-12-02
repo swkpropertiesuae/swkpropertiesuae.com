@@ -53,13 +53,13 @@ export function ExitSimulator({ listing }: { listing: PropertyListing }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="space-y-5 lg:col-span-4">
-        <div className="rounded-xl bg-[#f4f8fb] p-4 text-xs text-[#4a5768]">
+        <div className="rounded-xl bg-[#f6f4ef] p-4 text-xs text-[#4a4d53]">
           <p className="font-medium text-[#0e1925]">Payment plan on this unit</p>
           <div className="mt-2 flex h-2.5 overflow-hidden rounded-full" aria-hidden>
             <div className="bg-[#0e1925]" style={{ width: `${plan.bookingPct}%` }} />
-            <div className="bg-[#2a92ce]" style={{ width: `${plan.constructionPct}%` }} />
-            <div className="bg-[#60c6f4]" style={{ width: `${plan.handoverPct}%` }} />
-            <div className="bg-[#d8f1fd]" style={{ width: `${plan.postHandoverPct}%` }} />
+            <div className="bg-[#8a6a3c]" style={{ width: `${plan.constructionPct}%` }} />
+            <div className="bg-[#e8dcc3]" style={{ width: `${plan.handoverPct}%` }} />
+            <div className="bg-[#efe7d6]" style={{ width: `${plan.postHandoverPct}%` }} />
           </div>
           <p className="mt-2">
             {plan.bookingPct}% booking · {plan.constructionPct}% construction · {plan.handoverPct}% handover
@@ -132,18 +132,18 @@ export function ExitSimulator({ listing }: { listing: PropertyListing }) {
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-sm font-semibold leading-snug">{s.title}</p>
                   {top ? (
-                    <span className="shrink-0 rounded-full bg-[#60c6f4] px-2 py-0.5 text-[10px] font-semibold text-[#0e1925]">
+                    <span className="shrink-0 rounded-full bg-[#e8dcc3] px-2 py-0.5 text-[10px] font-semibold text-[#0e1925]">
                       Best p.a.
                     </span>
                   ) : null}
                 </div>
-                <p className={`mt-4 text-3xl font-medium tracking-[-0.03em] ${top ? "text-[#60c6f4]" : ""}`}>
+                <p className={`mt-4 text-3xl font-medium tracking-[-0.03em] ${top ? "text-[#e8dcc3]" : ""}`}>
                   {pct(s.annualisedPct)}
                 </p>
-                <p className={`text-[11px] ${top ? "text-white/60" : "text-[#7a8797]"}`}>
+                <p className={`text-[11px] ${top ? "text-white/60" : "text-[#7b7d82]"}`}>
                   annualised · {pct(s.roiPct, 0)} total over {s.years.toFixed(1)} yrs
                 </p>
-                <dl className={`mt-4 space-y-1.5 text-xs ${top ? "text-white/80" : "text-[#4a5768]"}`}>
+                <dl className={`mt-4 space-y-1.5 text-xs ${top ? "text-white/80" : "text-[#4a4d53]"}`}>
                   <div className="flex justify-between gap-2">
                     <dt>Cash in</dt>
                     <dd className="font-mono">{aed(s.cashInAed)}</dd>
@@ -153,7 +153,7 @@ export function ExitSimulator({ listing }: { listing: PropertyListing }) {
                     <dd className={`font-mono ${s.profitAed < 0 ? "text-rose-500" : ""}`}>{aed(s.profitAed)}</dd>
                   </div>
                 </dl>
-                <ul className={`mt-auto space-y-1 pt-4 text-[11px] leading-snug ${top ? "text-white/55" : "text-[#7a8797]"}`}>
+                <ul className={`mt-auto space-y-1 pt-4 text-[11px] leading-snug ${top ? "text-white/55" : "text-[#7b7d82]"}`}>
                   {s.notes.map((n) => (
                     <li key={n}>· {n}</li>
                   ))}
@@ -162,7 +162,7 @@ export function ExitSimulator({ listing }: { listing: PropertyListing }) {
             );
           })}
         </div>
-        <p className="text-[11px] leading-relaxed text-[#7a8797]">
+        <p className="text-[11px] leading-relaxed text-[#7b7d82]">
           Projections, not promises. Net profit deducts 4% DLD, developer admin, 2% + VAT agency on exit, service
           charges and 5% management; the ready scenario assumes an 80% mortgage at 5.25%. {yieldFromInventory
             ? `Default yield is the median asking rent ÷ asking price across SWK's current ${listing.community} listings.`

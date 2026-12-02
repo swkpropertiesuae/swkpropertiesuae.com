@@ -54,7 +54,7 @@ export function AvenloPageHeader({
           >
             <ol
               className={cn(
-                "flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]",
+                "flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7d82]",
                 align === "center" && "justify-center"
               )}
             >
@@ -104,7 +104,7 @@ export function AvenloPageHeader({
           {meta ? (
             <div
               className={cn(
-                "mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-[#4a5768]",
+                "mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-[#4a4d53]",
                 align === "center" && "justify-center"
               )}
             >
@@ -115,7 +115,7 @@ export function AvenloPageHeader({
           {lead ? (
             <p
               className={cn(
-                "mt-5 text-[15px] sm:text-[17px] leading-[1.6] text-[#4a5768]",
+                "mt-5 text-[15px] sm:text-[17px] leading-[1.6] text-[#4a4d53]",
                 align === "center" ? "mx-auto max-w-2xl" : "max-w-2xl"
               )}
             >

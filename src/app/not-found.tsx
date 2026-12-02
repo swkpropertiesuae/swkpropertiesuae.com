@@ -15,9 +15,9 @@ export default function NotFoundPage() {
         <SectionEyebrow align="center">ERROR 404</SectionEyebrow>
         <h1 className="mt-6 text-[44px] sm:text-[68px] md:text-[84px] font-medium leading-[1.0] tracking-[-0.045em] text-[#0e1925]">
           This address{" "}
-          <span className="italic font-light text-[#4a5768]">does not exist</span>
+          <span className="italic font-light text-[#4a4d53]">does not exist</span>
         </h1>
-        <p className="mx-auto mt-5 max-w-md text-sm sm:text-base text-[#4a5768] leading-relaxed">
+        <p className="mx-auto mt-5 max-w-md text-sm sm:text-base text-[#4a4d53] leading-relaxed">
           The page or listing you looked for may have moved or sold. Browse our active Dubai portfolio or return home.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-5">

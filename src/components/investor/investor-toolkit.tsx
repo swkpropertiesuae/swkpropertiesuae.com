@@ -42,7 +42,7 @@ export function InvestorToolkit({ listing }: { listing: PropertyListing }) {
                 className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                   tab === t.id
                     ? "bg-[#0e1925] text-white"
-                    : "border border-black/10 bg-white text-[#4a5768] hover:text-[#0e1925]"
+                    : "border border-black/10 bg-white text-[#4a4d53] hover:text-[#0e1925]"
                 }`}
               >
                 {t.label}
