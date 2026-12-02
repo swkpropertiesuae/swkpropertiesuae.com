@@ -6,6 +6,7 @@ import type { PropertyListing } from "@/lib/listings";
 import {
   BUYER_PROFILES,
   DEFAULT_BANK_MARGIN_PCT,
+  EIBOR_REFERENCE_LABEL,
   ILLUSTRATIVE_EIBOR_3M_PCT,
   acquisitionCost,
   maxLtvPct,
@@ -149,7 +150,7 @@ export function CostToClose({ listing }: { listing: PropertyListing }) {
                   >
                     Central Bank of the UAE <ExternalLink className="h-3 w-3" />
                   </a>
-                  ; the default is illustrative.
+                  ; the default reflects 3M EIBOR {EIBOR_REFERENCE_LABEL}.
                 </p>
               </div>
             ) : null}
