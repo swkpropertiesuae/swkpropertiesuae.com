@@ -101,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/insights/${b.slug}`,
       lastModified: new Date(b.updated || b.date),
       changeFrequency: "monthly" as const,
-      priority: Number(b.date.slice(0, 4)) >= 2024 ? 0.82 : 0.72,
+      priority: b.covers >= 2024 ? 0.82 : 0.72,
     })),
   ]
 }

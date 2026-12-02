@@ -112,7 +112,9 @@ export default async function InsightArticlePage({
         ]}
         meta={
           <>
-            <span>{article.date}</span>
+            <span>Published {article.date}</span>
+            <span className="text-[#c8d3de]">·</span>
+            <span>Market year {article.covers}</span>
             <span className="text-[#c8d3de]">·</span>
             <span>{article.readTime}</span>
             <span className="text-[#c8d3de]">·</span>

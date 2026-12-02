@@ -30,8 +30,12 @@ export const FEES = {
 
 /** Bank margin over 3M EIBOR that we pre-fill. The EIBOR figure itself is always user-editable. */
 export const DEFAULT_BANK_MARGIN_PCT = 1.5;
-/** Illustrative only — the UI asks visitors to confirm today's fixing on centralbank.ae. */
-export const ILLUSTRATIVE_EIBOR_3M_PCT = 3.75;
+/**
+ * Starting value for the EIBOR slider: 3M EIBOR fixed at ~4.29–4.39% through November 2026.
+ * Update when it moves materially; the UI tells visitors to confirm today's fixing with the CBUAE.
+ */
+export const ILLUSTRATIVE_EIBOR_3M_PCT = 4.3;
+export const EIBOR_REFERENCE_LABEL = "≈4.3% in November 2026";
 
 export type BuyerProfile = "resident-first" | "resident-second" | "national-first" | "non-resident";
 

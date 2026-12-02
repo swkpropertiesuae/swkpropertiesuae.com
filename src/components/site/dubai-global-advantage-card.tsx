@@ -21,7 +21,7 @@ const CITIES = [
     highlight: false,
     yieldPct: 3.8,
     yieldLabel: "3.8% · Taxed Income",
-    taxLabel: "Up to 32% CGT + ~1.9%/yr Tax",
+    taxLabel: "Up to ~38% CGT + ~1–2%/yr Property Tax",
     taxBarPct: 68,
   },
   {
@@ -29,7 +29,7 @@ const CITIES = [
     highlight: false,
     yieldPct: 3.4,
     yieldLabel: "3.4% · Taxed Income",
-    taxLabel: "Up to 17% SDLT + 24% CGT",
+    taxLabel: "Up to 19% SDLT + 24% CGT",
     taxBarPct: 76,
   },
   {
@@ -83,7 +83,7 @@ export function DubaiGlobalAdvantageCard() {
 
         <h3 className="mt-3 text-[20px] sm:text-[23px] font-medium leading-snug tracking-[-0.03em] text-white">
           {view === "yield"
-            ? "Double the rental yield of Western capitals — with 0% income tax."
+            ? "Roughly double the rental yield of major Western capitals — with 0% income tax."
             : "4% one-time DLD transfer vs. punitive foreign buyer taxes abroad."}
         </h3>
 
@@ -120,6 +120,10 @@ export function DubaiGlobalAdvantageCard() {
             );
           })}
         </div>
+        <p className="mt-4 text-[10.5px] leading-snug text-white/45">
+          Indicative average gross yields and top headline rates for a non-resident individual investor; actual
+          yields and tax depend on the property and your tax residency.
+        </p>
       </div>
 
       {/* Bottom Frosted Team Bar (Preserved & Seamlessly Integrated) */}

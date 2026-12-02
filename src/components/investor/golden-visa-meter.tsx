@@ -102,7 +102,7 @@ export function GoldenVisaMeter({
       ) : null}
 
       <p className={`mt-3 text-[10px] leading-snug ${status.eligible ? "text-white/50" : "text-[#7a8797]"}`}>
-        Eligibility is decided by ICP / GDRFA. Indicative guidance only, not immigration advice.
+        Based on asking price; eligibility uses the DLD-registered value and is decided by ICP / GDRFA. Guidance only, not immigration advice.
       </p>
     </div>
   );

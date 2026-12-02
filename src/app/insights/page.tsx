@@ -15,7 +15,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 export const metadata: Metadata = buildMetadata({
   title: "Dubai Real Estate Insights & Market Archive (2008–2026)",
   description:
-    "In-depth Dubai and UAE real estate market research from 2008 to today: off-plan escrow analysis, DLD transfer rules, Golden Visa checklists, rental yields, and community cycles.",
+    "Dubai and UAE real estate market look-backs covering 2008 to today: off-plan escrow analysis, DLD transfer rules, Golden Visa checklists, rental yields, and community cycles.",
   path: "/insights",
   keywords: [
     "Dubai real estate market insights 2026",
@@ -38,10 +38,10 @@ export default function InsightsPage() {
       />
 
       <AvenloPageHeader
-        eyebrow="JOURNAL & RESEARCH ARCHIVE · SINCE 2008"
+        eyebrow="DUBAI MARKET HISTORY · 2008–2026"
         title="Notes from the"
         italic="Dubai desk"
-        lead="Decades of plain-English Dubai real estate research grounded in Dubai Land Department cycles, RERA regulations, infrastructure catalysts, and building-level trade-offs."
+        lead="Plain-English look-backs at each year of the Dubai market since 2008, grounded in Dubai Land Department cycles, RERA regulations, infrastructure catalysts, and building-level trade-offs."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Insights" },

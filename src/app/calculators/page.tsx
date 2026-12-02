@@ -32,6 +32,9 @@ const OFFPLAN_PLANS = {
 const DEV_ADMIN_MIN = 4000;
 const DEV_ADMIN_MAX = 5500;
 
+/** CBUAE cap for a resident expat's first home: 80% up to AED 5M, 70% above. */
+const maxLtvFor = (price: number) => (price > 5_000_000 ? 0.7 : 0.8);
+
 function clampFinite(raw: number, min: number, max: number, fallback: number): number {
   if (!Number.isFinite(raw)) return fallback;
   return Math.max(min, Math.min(max, raw));
@@ -59,20 +62,20 @@ export default function CalculatorsPage() {
   const handlePriceChange = (nextRaw: number) => {
     const nextPrice = clampFinite(nextRaw, 300000, 100000000, 2500000);
     const currentLtv = price > 0 ? loanAmount / price : 0.8;
-    const boundedLtv = Math.max(0.2, Math.min(0.8, currentLtv));
+    const boundedLtv = Math.max(0.2, Math.min(maxLtvFor(nextPrice), currentLtv));
     setPrice(nextPrice);
     setLoanAmount(Math.round((nextPrice * boundedLtv) / 5000) * 5000);
   };
 
   const handleLoanChange = (nextRaw: number) => {
     const minLoan = Math.round(price * 0.1);
-    const maxLoan = Math.round(price * 0.8);
+    const maxLoan = Math.round(price * maxLtvFor(price));
     setLoanAmount(clampFinite(Math.round(nextRaw), minLoan, maxLoan, maxLoan));
   };
 
   const applyDepositPreset = (depositPct: number) => {
     const targetLoan = Math.round(price * ((100 - depositPct) / 100));
-    setLoanAmount(Math.max(0, Math.min(Math.round(price * 0.8), targetLoan)));
+    setLoanAmount(Math.max(0, Math.min(Math.round(price * maxLtvFor(price)), targetLoan)));
   };
 
   // 2. DLD Upfront State (Off-Plan default: 0 mortgage reg, 0 trustee fees, Developer Admin approx AED 4,000-5,500)
@@ -98,7 +101,7 @@ export default function CalculatorsPage() {
 
   // Mortgage calculations — lifelong static core financing structure (no fluctuating service charge / insurance / total interest / payoff curve)
   const mortgage = useMemo(() => {
-    const safeLoan = Math.max(0, Math.min(Math.round(price * 0.8), loanAmount));
+    const safeLoan = Math.max(0, Math.min(Math.round(price * maxLtvFor(price)), loanAmount));
     const deposit = Math.max(0, price - safeLoan);
     const depositPct = Math.round((deposit / Math.max(1, price)) * 100);
     const ltv = Math.round((safeLoan / Math.max(1, price)) * 100);
@@ -115,7 +118,7 @@ export default function CalculatorsPage() {
     // UAE Central Bank Debt Burden Ratio (50% DBR) indicative minimum qualifying monthly income
     const minMonthlyIncome = roundedMonthly * 2;
     const borrowerProfile =
-      ltv <= 60 ? "Eligible for UAE Resident & Non-Resident (≤ 60% LTV)" : "UAE Resident Financing Tier (up to 80% LTV)";
+      ltv <= 60 ? "Eligible for UAE Resident & Non-Resident (≤ 60% LTV)" : price > 5_000_000 ? "UAE Resident Financing Tier (up to 70% LTV above AED 5M)" : "UAE Resident Financing Tier (up to 80% LTV)";
 
     return {
       deposit,
@@ -127,7 +130,7 @@ export default function CalculatorsPage() {
       minMonthlyIncome,
       borrowerProfile,
       minLoan: Math.round(price * 0.1),
-      maxLoan: Math.round(price * 0.8),
+      maxLoan: Math.round(price * maxLtvFor(price)),
     };
   }, [price, loanAmount, termYears, ratePct]);
 

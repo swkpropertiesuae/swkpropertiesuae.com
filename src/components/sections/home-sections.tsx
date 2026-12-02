@@ -43,8 +43,16 @@ import {
   SignatureHorizontalDeck,
   type SignatureDeckItem,
 } from "@/components/ui/signature-horizontal-deck";
-import { HeroDubaiReel } from "@/components/site/hero-dubai-reel";
 import { DubaiGlobalAdvantageCard } from "@/components/site/dubai-global-advantage-card";
+
+const LOGO_DEVELOPERS = developers
+  .filter((d) => Boolean(d.logo))
+  .map((d) => ({
+    slug: d.slug,
+    name: d.name,
+    logo: d.logo as string,
+    knownFor: d.knownFor,
+  }));
 
 /* -------------------------------------------------------------------------- */
 /* 01. ACTIVE ARCHITECTURAL HERO OVER LIVE 21ST.DEV MESH DRIFT SHADER WAVES   */
@@ -182,7 +190,7 @@ export function AvenloHero() {
         </div>
       </div>
 
-      {/* Interactive Dubai 2040 Architectural Skyline & Buyer Intelligence Atlas Over "Since 2008" Watermark */}
+      {/* Master developer partners over the "Since 2008" watermark */}
       <div className="relative z-10 mt-10 sm:mt-14 w-full overflow-hidden">
         <div
           aria-hidden="true"
@@ -192,7 +200,7 @@ export function AvenloHero() {
         </div>
 
         <div className="relative z-10 mx-auto -mt-[8vw] sm:-mt-[95px] max-w-[1260px] px-4 sm:px-8">
-          <HeroDubaiReel />
+          <LogoCloudMarquee developers={LOGO_DEVELOPERS} />
         </div>
       </div>
 
@@ -644,19 +652,6 @@ export function DubaiDeveloperPulse() {
     }));
   }, [activeTab]);
 
-  const logoDevelopers = useMemo(
-    () =>
-      developers
-        .filter((d) => Boolean(d.logo))
-        .map((d) => ({
-          slug: d.slug,
-          name: d.name,
-          logo: d.logo as string,
-          knownFor: d.knownFor,
-        })),
-    []
-  );
-
   return (
     <section
       id="dubai-launches"
@@ -769,9 +764,6 @@ export function DubaiDeveloperPulse() {
             .
           </p>
         </div>
-
-        {/* 21st.dev Bidirectional Flowing Developer Logo Cloud — 100% Authentic Original Colors */}
-        <LogoCloudMarquee developers={logoDevelopers} className="mt-10" />
 
         {/* Interactive Glass Category Pill Filters (Swipeable Rail on Mobile) */}
         <div className="mt-10 sm:mt-12 flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -1485,7 +1477,7 @@ export function InsightsPreview() {
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionEyebrow>JOURNAL &amp; RESEARCH ARCHIVE · SINCE 2008</SectionEyebrow>
+            <SectionEyebrow>DUBAI MARKET HISTORY · 2008–2026</SectionEyebrow>
             <SplitHeading
               primary="Notes from Sheikh"
               muted="Zayed Road"
@@ -1561,7 +1553,7 @@ export function InsightsPreview() {
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-t border-black/[0.06] px-6 py-4 text-xs font-medium text-[#0e1925]">
-                  <span className="font-mono text-[11px] text-[#64748b]">{art.date}</span>
+                  <span className="font-mono text-[11px] text-[#64748b]">Market year {art.covers}</span>
                   <span className="inline-flex items-center gap-1 transition-all group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
                     Read <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
