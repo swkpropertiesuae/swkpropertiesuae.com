@@ -7,7 +7,7 @@ import { aed, pct } from "@/components/investor/ui";
 
 const VERDICT = {
   below: { label: "Below area average", cls: "bg-emerald-100 text-emerald-800" },
-  "in-line": { label: "In line with area", cls: "bg-[#f3ede1] text-[#0e1925]" },
+  "in-line": { label: "In line with area", cls: "bg-[#e6f4fc] text-[#0e1925]" },
   above: { label: "Above area average", cls: "bg-amber-100 text-amber-800" },
 } as const;
 
@@ -35,19 +35,19 @@ export function ServiceChargeHeatbar({ listing }: { listing: PropertyListing }) 
         </div>
         <p className="mt-3 text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
           AED {b.value.toFixed(1)}
-          <span className="text-base text-[#7b7d82]"> / sq ft / yr</span>
+          <span className="text-base text-[#7a8797]"> / sq ft / yr</span>
         </p>
-        <p className="text-xs text-[#4a4d53]">≈ {aed(annualServiceCharge)} a year for this unit</p>
+        <p className="text-xs text-[#4a5768]">≈ {aed(annualServiceCharge)} a year for this unit</p>
 
         <div className="relative mt-8">
           <div
             className="h-3 rounded-full"
-            style={{ background: "linear-gradient(to right, #34d399, #e8dcc3 45%, #fbbf24 75%, #f87171)" }}
+            style={{ background: "linear-gradient(to right, #34d399, #60c6f4 45%, #fbbf24 75%, #f87171)" }}
             aria-hidden
           />
           {Number.isFinite(b.communityAvg) ? (
             <div
-              className="absolute -top-1 h-5 w-0.5 bg-[#4a4d53]"
+              className="absolute -top-1 h-5 w-0.5 bg-[#4a5768]"
               style={{ left: `${markerFor(b.communityAvg)}%` }}
               title="Community average"
               aria-hidden
@@ -58,25 +58,25 @@ export function ServiceChargeHeatbar({ listing }: { listing: PropertyListing }) 
             style={{ left: `${b.positionPct}%` }}
             aria-hidden
           />
-          <div className="mt-3 flex justify-between font-mono text-[10px] text-[#7b7d82]">
+          <div className="mt-3 flex justify-between font-mono text-[10px] text-[#7a8797]">
             <span>AED {b.cityMin.toFixed(0)}</span>
             <span>AED {b.cityMax.toFixed(0)}</span>
           </div>
         </div>
 
         <dl className="mt-5 grid grid-cols-2 gap-3 text-xs">
-          <div className="rounded-xl bg-[#f6f4ef] p-3">
-            <dt className="text-[#7b7d82]">{listing.community} avg</dt>
+          <div className="rounded-xl bg-[#f4f8fb] p-3">
+            <dt className="text-[#7a8797]">{listing.community} avg</dt>
             <dd className="mt-1 font-mono font-semibold text-[#0e1925]">
               {b.communityCount >= 2 ? `AED ${b.communityAvg.toFixed(1)}` : "Not enough data"}
             </dd>
           </div>
-          <div className="rounded-xl bg-[#f6f4ef] p-3">
-            <dt className="text-[#7b7d82]">Dubai avg (our book)</dt>
+          <div className="rounded-xl bg-[#f4f8fb] p-3">
+            <dt className="text-[#7a8797]">Dubai avg (our book)</dt>
             <dd className="mt-1 font-mono font-semibold text-[#0e1925]">AED {b.cityAvg.toFixed(1)}</dd>
           </div>
         </dl>
-        <p className="mt-4 text-[11px] leading-snug text-[#7b7d82]">
+        <p className="mt-4 text-[11px] leading-snug text-[#7a8797]">
           Benchmarked against {b.communityCount >= 2 ? `${b.communityCount} ${listing.community} units and ` : ""}all
           residential sale listings SWK currently markets. Confirm the latest figure on the DLD Mollak service-charge
           index before purchase.
@@ -91,12 +91,12 @@ export function ServiceChargeHeatbar({ listing }: { listing: PropertyListing }) 
           <>
             <div className="mt-4 grid grid-cols-2 gap-4">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">Gross</p>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">Gross</p>
                 <p className="mt-1 text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">{pct(grossYield)}</p>
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">Net</p>
-                <p className="mt-1 text-3xl font-medium tracking-[-0.03em] text-[#8a6a3c]">{pct(netYield)}</p>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">Net</p>
+                <p className="mt-1 text-3xl font-medium tracking-[-0.03em] text-[#2a92ce]">{pct(netYield)}</p>
               </div>
             </div>
             <div className="mt-5 space-y-2 text-xs">
@@ -105,7 +105,7 @@ export function ServiceChargeHeatbar({ listing }: { listing: PropertyListing }) 
                 ["– Service charge", -annualServiceCharge],
                 ["– Management (5%)", -estRent * 0.05],
               ].map(([k, v]) => (
-                <div key={k as string} className="flex justify-between gap-3 text-[#4a4d53]">
+                <div key={k as string} className="flex justify-between gap-3 text-[#4a5768]">
                   <span>{k}</span>
                   <span className="font-mono text-[#0e1925]">{aed(v as number)}</span>
                 </div>
@@ -115,19 +115,19 @@ export function ServiceChargeHeatbar({ listing }: { listing: PropertyListing }) 
                 <span className="font-mono">{aed(estRent * 0.95 - annualServiceCharge)}</span>
               </div>
             </div>
-            <p className="mt-4 text-[11px] leading-snug text-[#7b7d82]">
+            <p className="mt-4 text-[11px] leading-snug text-[#7a8797]">
               Rent estimate uses the median asking rent per sq ft of {pricing.rentCount} {listing.community} rental
               listing{pricing.rentCount === 1 ? "" : "s"} on our book. Ask for verified Ejari comparables before you
               commit.
             </p>
           </>
         ) : isSale ? (
-          <p className="mt-4 text-sm leading-relaxed text-[#4a4d53]">
+          <p className="mt-4 text-sm leading-relaxed text-[#4a5768]">
             We don&apos;t currently market enough {listing.community} rentals to estimate a yield honestly. Ask the
             desk for Ejari-registered rents in {listing.building}.
           </p>
         ) : (
-          <p className="mt-4 text-sm leading-relaxed text-[#4a4d53]">
+          <p className="mt-4 text-sm leading-relaxed text-[#4a5768]">
             Service charges are paid by the owner, not the tenant. Chiller / district-cooling and DEWA are usually
             tenant costs — ask the advisor which provider serves {listing.building}.
           </p>

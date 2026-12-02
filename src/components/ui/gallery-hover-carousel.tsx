@@ -85,7 +85,7 @@ export function GalleryHoverCarousel({
             onClick={() => scrollByStep(-1)}
             disabled={!canPrev}
             aria-label="Previous developer projects"
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/88 text-[#0e1925] shadow-[0_8px_24px_rgba(24,22,18,0.1)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#e8dcc3] disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/88 text-[#0e1925] shadow-[0_8px_24px_rgba(12,56,96,0.1)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#60c6f4] disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -94,7 +94,7 @@ export function GalleryHoverCarousel({
             onClick={() => scrollByStep(1)}
             disabled={!canNext}
             aria-label="Next developer projects"
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/88 text-[#0e1925] shadow-[0_8px_24px_rgba(24,22,18,0.1)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#e8dcc3] disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/88 text-[#0e1925] shadow-[0_8px_24px_rgba(12,56,96,0.1)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#60c6f4] disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -114,7 +114,7 @@ export function GalleryHoverCarousel({
           >
             <Link
               href={item.url}
-              className="group relative block h-[415px] sm:h-[430px] w-full overflow-hidden rounded-[24px] sm:rounded-3xl border border-white/85 bg-white/94 shadow-[0_18px_48px_rgba(24,22,18,0.13)] backdrop-blur-xl transition-all duration-500 md:hover:shadow-[0_28px_72px_rgba(24,22,18,0.2)]"
+              className="group relative block h-[415px] sm:h-[430px] w-full overflow-hidden rounded-[24px] sm:rounded-3xl border border-white/85 bg-white/94 shadow-[0_18px_48px_rgba(12,56,96,0.13)] backdrop-blur-xl transition-all duration-500 md:hover:shadow-[0_28px_72px_rgba(12,56,96,0.2)]"
             >
               {/* Image Area: Always 52% on mobile/touch; collapses to 52% on hover/focus */}
               <div className="relative h-[52%] lg:h-full w-full overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:group-hover:h-[52%] lg:group-focus-visible:h-[52%]">
@@ -128,7 +128,7 @@ export function GalleryHoverCarousel({
                 {/* Top Badge Overlay */}
                 <div className="absolute top-3.5 left-3.5 right-3.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0b1623]/82 px-2.5 py-1 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.15em] text-white backdrop-blur-md">
-                    <span className="h-1.5 w-1.5 rounded-[2px] bg-[#e8dcc3]" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-[2px] bg-[#60c6f4]" aria-hidden="true" />
                     {item.badge ?? "Premier Launch"}
                   </span>
                   {item.isRender !== false ? (
@@ -143,7 +143,7 @@ export function GalleryHoverCarousel({
                   aria-hidden="true"
                   className="hidden lg:block absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#08131f]/90 via-[#08131f]/45 to-transparent p-6 pt-16 text-white transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0"
                 >
-                  <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#e8dcc3]">
+                  <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#60c6f4]">
                     {item.developer} · {item.community}
                   </p>
                   <p className="mt-1.5 text-[23px] font-medium leading-tight tracking-[-0.03em] text-white">
@@ -157,14 +157,14 @@ export function GalleryHoverCarousel({
               {/* Frosted Glass Dossier Panel (Bottom 48%): Always visible on mobile/tablet; slides up on desktop hover/focus */}
               <div className="absolute inset-x-0 bottom-0 flex h-[48%] flex-col justify-between bg-white/96 px-4 py-4 sm:px-6 sm:py-5 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] translate-y-0 opacity-100 lg:translate-y-6 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#8a6a3c]">
+                  <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#2a92ce]">
                     <span className="truncate">{item.developer}</span>
-                    <span className="truncate text-[#6b6e74] font-medium">{item.community}</span>
+                    <span className="truncate text-[#64748b] font-medium">{item.community}</span>
                   </div>
                   <h3 className="mt-1 sm:mt-1.5 text-[18px] sm:text-[20px] font-medium leading-tight tracking-[-0.03em] text-[#0e1925] line-clamp-1">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 sm:mt-2 line-clamp-2 text-[12.5px] sm:text-[13px] leading-relaxed text-[#4e5157]">
+                  <p className="mt-1.5 sm:mt-2 line-clamp-2 text-[12.5px] sm:text-[13px] leading-relaxed text-[#4b5563]">
                     {item.summary}
                   </p>
                 </div>
@@ -174,7 +174,7 @@ export function GalleryHoverCarousel({
                     {(item.tags ?? []).slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="truncate max-w-[115px] rounded-full bg-[#f5f1e8] px-2.5 py-0.5 text-[10px] font-medium text-[#6f5530]"
+                        className="truncate max-w-[115px] rounded-full bg-[#eef6fb] px-2.5 py-0.5 text-[10px] font-medium text-[#1b5a8a]"
                       >
                         {tag}
                       </span>
@@ -182,7 +182,7 @@ export function GalleryHoverCarousel({
                   </div>
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#0e1925] text-[#e8dcc3] md:bg-white md:text-[#0e1925] transition-all duration-500 md:group-hover:-rotate-45 md:group-hover:border-[#0e1925] md:group-hover:bg-[#0e1925] md:group-hover:text-[#e8dcc3]"
+                    className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-[#0e1925] text-[#60c6f4] md:bg-white md:text-[#0e1925] transition-all duration-500 md:group-hover:-rotate-45 md:group-hover:border-[#0e1925] md:group-hover:bg-[#0e1925] md:group-hover:text-[#60c6f4]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </span>

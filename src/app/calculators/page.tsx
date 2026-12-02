@@ -44,7 +44,7 @@ function sliderBg(val: number, min: number, max: number) {
   const safeVal = Number.isFinite(val) ? val : min;
   const pct = Math.max(0, Math.min(100, ((safeVal - min) / Math.max(1, max - min)) * 100));
   return {
-    background: `linear-gradient(to right, #0e1925 ${pct}%, #dcd6cb ${pct}%)`,
+    background: `linear-gradient(to right, #0e1925 ${pct}%, #cdd7e1 ${pct}%)`,
   };
 }
 
@@ -289,7 +289,7 @@ export default function CalculatorsPage() {
               className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                 mode === m.id
                   ? "bg-[#0e1925] text-white"
-                  : "border border-black/10 bg-white text-[#4a4d53] hover:border-[#0e1925] hover:text-[#0e1925]"
+                  : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925] hover:text-[#0e1925]"
               }`}
             >
               {m.label}
@@ -302,19 +302,19 @@ export default function CalculatorsPage() {
           <div className="mt-10">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               {/* Left Input Controls Card */}
-              <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8 space-y-6">
+              <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-6">
                 {/* Property Price */}
                 <div>
                   <div className="flex items-center justify-between text-xs">
                     <label htmlFor="m-price" className="font-medium text-[#0e1925]">
                       Property price
                     </label>
-                    <span className="font-medium text-[#6a6d73] tabular-nums">
+                    <span className="font-medium text-[#687586] tabular-nums">
                       {formatPrice(price, { includeApprox: false })}
                     </span>
                   </div>
                   <div className="mt-2 flex items-center rounded-xl border border-black/10 bg-white px-4 py-3">
-                    <span className="mr-2 text-xs font-medium text-[#7b7d82]">AED</span>
+                    <span className="mr-2 text-xs font-medium text-[#7a8797]">AED</span>
                     <input
                       id="m-price"
                       type="number"
@@ -345,12 +345,12 @@ export default function CalculatorsPage() {
                     <label htmlFor="m-loan" className="font-medium text-[#0e1925]">
                       Adjust loan amount
                     </label>
-                    <span className="font-medium text-[#8a6a3c] tabular-nums">
+                    <span className="font-medium text-[#2a92ce] tabular-nums">
                       {mortgage.ltv}% LTV · Down Payment {mortgage.depositPct}%
                     </span>
                   </div>
                   <div className="mt-2 flex items-center rounded-xl border border-black/10 bg-white px-4 py-3">
-                    <span className="mr-2 text-xs font-medium text-[#7b7d82]">AED</span>
+                    <span className="mr-2 text-xs font-medium text-[#7a8797]">AED</span>
                     <input
                       id="m-loan"
                       type="number"
@@ -386,7 +386,7 @@ export default function CalculatorsPage() {
                         className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
                           mortgage.depositPct === preset.pct
                             ? "bg-[#0e1925] text-white"
-                            : "border border-black/10 bg-white text-[#4a4d53] hover:border-[#0e1925] hover:text-[#0e1925]"
+                            : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925] hover:text-[#0e1925]"
                         }`}
                       >
                         {preset.label}
@@ -402,7 +402,7 @@ export default function CalculatorsPage() {
                       <label htmlFor="m-term" className="font-medium text-[#0e1925]">
                         Mortgage term
                       </label>
-                      <span className="text-[#6a6d73]">{termYears} years</span>
+                      <span className="text-[#687586]">{termYears} years</span>
                     </div>
                     <div className="mt-2 flex items-center justify-between rounded-xl border border-black/10 bg-white px-4 py-2.5">
                       <input
@@ -416,7 +416,7 @@ export default function CalculatorsPage() {
                         }
                         className="w-20 bg-transparent text-sm font-medium text-[#0e1925] tabular-nums focus:outline-none"
                       />
-                      <span className="text-xs text-[#7b7d82]">yrs</span>
+                      <span className="text-xs text-[#7a8797]">yrs</span>
                     </div>
                     <input
                       type="range"
@@ -435,7 +435,7 @@ export default function CalculatorsPage() {
                       <label htmlFor="m-rate" className="font-medium text-[#0e1925]">
                         Indicative interest rate
                       </label>
-                      <span className="text-[#6a6d73]">{ratePct.toFixed(2)}% p.a.</span>
+                      <span className="text-[#687586]">{ratePct.toFixed(2)}% p.a.</span>
                     </div>
                     <div className="mt-2 flex items-center justify-between rounded-xl border border-black/10 bg-white px-4 py-2.5">
                       <input
@@ -450,7 +450,7 @@ export default function CalculatorsPage() {
                         }
                         className="w-20 bg-transparent text-sm font-medium text-[#0e1925] tabular-nums focus:outline-none"
                       />
-                      <span className="text-xs text-[#7b7d82]">%</span>
+                      <span className="text-xs text-[#7a8797]">%</span>
                     </div>
                     <input
                       type="range"
@@ -467,8 +467,8 @@ export default function CalculatorsPage() {
                 </div>
 
                 {/* Off-Plan & Financing Rule Callout */}
-                <div className="rounded-xl border border-[#8a6a3c]/20 bg-[#8a6a3c]/[0.06] px-4 py-3 text-xs leading-relaxed text-[#3a3d43]">
-                  <span className="font-semibold text-[#8a6a3c]">UAE Financing Clarity:</span>{" "}
+                <div className="rounded-xl border border-[#2a92ce]/20 bg-[#2a92ce]/[0.06] px-4 py-3 text-xs leading-relaxed text-[#334155]">
+                  <span className="font-semibold text-[#1c75ab]">UAE Financing Clarity:</span>{" "}
                   Off-plan purchases carry <strong>no mortgage registration fees</strong> and <strong>no trustee fees</strong>. Mortgage terms are subject to bank underwriting &amp; UAE Central Bank LTV/DBR rules.
                 </div>
               </div>
@@ -477,10 +477,10 @@ export default function CalculatorsPage() {
               <div className="lg:col-span-6 flex flex-col justify-between rounded-2xl bg-[#0e1925] p-6 sm:p-9 text-white">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                       ESTIMATED MONTHLY MORTGAGE PAYMENT
                     </p>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8dcc3]/30 bg-[#e8dcc3]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#e8dcc3]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#60c6f4]/30 bg-[#60c6f4]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#60c6f4]">
                       <ShieldCheck className="h-3 w-3" />
                       {mortgage.ltv}% LTV
                     </span>
@@ -488,21 +488,21 @@ export default function CalculatorsPage() {
 
                   <p className="mt-3 text-[40px] sm:text-[54px] font-medium leading-none tracking-[-0.04em] text-white tabular-nums">
                     {formatPrice(mortgage.monthlyPI, { includeApprox: false })}
-                    <span className="ml-1.5 text-base font-normal text-[#7b7d82]">/ mo</span>
+                    <span className="ml-1.5 text-base font-normal text-[#7a8797]">/ mo</span>
                   </p>
-                  <p className="mt-2 text-xs text-[#a2a3a6]">
+                  <p className="mt-2 text-xs text-[#9ba7b4]">
                     {mortgage.borrowerProfile} · {termYears}-year term at {ratePct.toFixed(2)}% p.a.
                   </p>
 
                   {/* Static Financing Capital Structure Bar */}
                   <div className="mt-7 space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">
+                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">
                       <span>Loan Financing ({mortgage.ltv}%)</span>
                       <span>Down Payment Equity ({mortgage.depositPct}%)</span>
                     </div>
                     <div className="flex h-3 w-full overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full bg-[#e8dcc3] transition-all duration-300"
+                        className="h-full bg-[#60c6f4] transition-all duration-300"
                         style={{ width: `${mortgage.ltv}%` }}
                       />
                       <div
@@ -515,15 +515,15 @@ export default function CalculatorsPage() {
                   {/* Lifelong Static Calculation Data Grid */}
                   <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 border-t border-white/[0.12] pt-6">
                     <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-4">
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7b7d82]">
+                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7a8797]">
                         Loan Amount
                       </p>
-                      <p className="mt-1.5 text-lg sm:text-xl font-medium text-[#e8dcc3] tabular-nums">
+                      <p className="mt-1.5 text-lg sm:text-xl font-medium text-[#60c6f4] tabular-nums">
                         {formatPrice(mortgage.loan, { includeApprox: false })}
                       </p>
                     </div>
                     <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-4">
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7b7d82]">
+                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7a8797]">
                         Down Payment ({mortgage.depositPct}%)
                       </p>
                       <p className="mt-1.5 text-lg sm:text-xl font-medium text-white tabular-nums">
@@ -531,7 +531,7 @@ export default function CalculatorsPage() {
                       </p>
                     </div>
                     <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-4">
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7b7d82]">
+                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7a8797]">
                         Annual Repayment
                       </p>
                       <p className="mt-1.5 text-base sm:text-lg font-medium text-white tabular-nums">
@@ -539,12 +539,12 @@ export default function CalculatorsPage() {
                       </p>
                     </div>
                     <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-4">
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7b7d82]">
+                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#7a8797]">
                         Min. Qualifying Income (50% DBR)
                       </p>
                       <p className="mt-1.5 text-base sm:text-lg font-medium text-white tabular-nums">
                         {formatPrice(mortgage.minMonthlyIncome, { includeApprox: false })}
-                        <span className="text-xs font-normal text-[#7b7d82]"> / mo</span>
+                        <span className="text-xs font-normal text-[#7a8797]"> / mo</span>
                       </p>
                     </div>
                   </div>
@@ -552,7 +552,7 @@ export default function CalculatorsPage() {
 
                 {/* Direct WhatsApp & Email ID Action Buttons */}
                 <div className="mt-7 border-t border-white/[0.12] pt-6 space-y-3">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7b7d82]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7a8797]">
                     SEND THIS CALCULATION TO OUR ADVISORY DESK
                   </p>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -561,14 +561,14 @@ export default function CalculatorsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("whatsapp_click", { location: "mortgage_calculator" })}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#06130b] transition-all hover:-translate-y-0.5 hover:bg-[#e8dcc3]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#06130b] transition-all hover:-translate-y-0.5 hover:bg-[#60c6f4]"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
                       <span>WhatsApp Us</span>
                     </a>
                     <a
                       href={mortgageContact.emailHref}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-xs font-semibold tracking-[0.04em] text-white transition-all hover:-translate-y-0.5 hover:border-[#e8dcc3] hover:bg-white hover:text-[#0e1925]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-xs font-semibold tracking-[0.04em] text-white transition-all hover:-translate-y-0.5 hover:border-[#60c6f4] hover:bg-white hover:text-[#0e1925]"
                     >
                       <Mail className="h-4 w-4 shrink-0" />
                       <span className="truncate">{SITE.email}</span>
@@ -583,13 +583,13 @@ export default function CalculatorsPage() {
         {/* MODE 2: DLD 4% UPFRONT COSTS (No Trustee/Admin, No 0.25% Mortgage Fee; Developers Admin Fees Approx AED 4,000-5,500) */}
         {mode === "dld" ? (
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-6">
               <div>
                 <div className="flex items-center justify-between text-xs">
                   <label htmlFor="dld-price" className="font-medium text-[#0e1925]">
                     Purchase price (AED)
                   </label>
-                  <span className="text-[#6a6d73] tabular-nums">
+                  <span className="text-[#687586] tabular-nums">
                     {formatPrice(dldPrice, { includeApprox: false })}
                   </span>
                 </div>
@@ -623,7 +623,7 @@ export default function CalculatorsPage() {
                   className={`cursor-pointer rounded-xl px-4 py-3 text-xs font-medium transition-colors ${
                     dldType === "offplan"
                       ? "bg-[#0e1925] text-white"
-                      : "border border-black/10 bg-white text-[#4a4d53] hover:border-[#0e1925]"
+                      : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925]"
                   }`}
                 >
                   Primary Off-Plan Launch
@@ -634,7 +634,7 @@ export default function CalculatorsPage() {
                   className={`cursor-pointer rounded-xl px-4 py-3 text-xs font-medium transition-colors ${
                     dldType === "secondary"
                       ? "bg-[#0e1925] text-white"
-                      : "border border-black/10 bg-white text-[#4a4d53] hover:border-[#0e1925]"
+                      : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925]"
                   }`}
                 >
                   Ready Secondary Resale
@@ -642,7 +642,7 @@ export default function CalculatorsPage() {
               </div>
 
               {/* Explicit Transparent Fee Rules Card */}
-              <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-3 text-xs text-[#4b4e54]">
+              <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-3 text-xs text-[#475569]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-medium text-[#0e1925]">Developers Admin Fees (Approx.)</span>
                   <span className="font-mono font-semibold text-[#0e1925]">
@@ -651,13 +651,13 @@ export default function CalculatorsPage() {
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] pt-2.5">
                   <span className="font-medium text-[#0e1925]">Off-Plan Mortgage Registration Fee</span>
-                  <span className="font-mono font-semibold text-[#8a6a3c]">AED 0 (None)</span>
+                  <span className="font-mono font-semibold text-[#2a92ce]">AED 0 (None)</span>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] pt-2.5">
                   <span className="font-medium text-[#0e1925]">Off-Plan Trustee Fee</span>
-                  <span className="font-mono font-semibold text-[#8a6a3c]">AED 0 (None)</span>
+                  <span className="font-mono font-semibold text-[#2a92ce]">AED 0 (None)</span>
                 </div>
-                <p className="border-t border-black/[0.06] pt-2.5 leading-relaxed text-[#6b6e74]">
+                <p className="border-t border-black/[0.06] pt-2.5 leading-relaxed text-[#64748b]">
                   In off-plan purchases, there are <strong>no mortgage registration fees</strong> and <strong>no trustee fees</strong>. Exact developer admin fees vary by master developer (approx. AED 4,000 – 5,500) and are confirmed in your official SPA.
                 </p>
               </div>
@@ -665,12 +665,12 @@ export default function CalculatorsPage() {
 
             <div className="lg:col-span-6 rounded-2xl bg-[#0e1925] p-6 sm:p-9 text-white flex flex-col justify-between">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                   TOTAL UPFRONT TRANSACTION FEES ({dldCalc.pctMin}% – {dldCalc.pctMax}%)
                 </p>
                 <p className="mt-2 text-[32px] sm:text-[42px] font-medium leading-tight tracking-[-0.04em] tabular-nums">
                   {formatPrice(dldCalc.totalMin, { includeApprox: false })}
-                  <span className="mx-2 text-[#7b7d82]">–</span>
+                  <span className="mx-2 text-[#7a8797]">–</span>
                   {formatPrice(dldCalc.totalMax, { includeApprox: false })}
                 </p>
 
@@ -686,13 +686,13 @@ export default function CalculatorsPage() {
                       {
                         label: "Developers Admin Fees (Approx.)",
                         value: dldCalc.devAdminMid,
-                        color: "#7b7d82",
+                        color: "#7a8797",
                         display: "AED 4,000 – 5,500",
                       },
                       {
                         label: dldType === "secondary" ? "Agency Fee (2% + 5% VAT)" : "0% Primary Agency Fee",
                         value: dldCalc.agencyFee,
-                        color: "#e8dcc3",
+                        color: "#60c6f4",
                         display: formatPrice(dldCalc.agencyFee, { includeApprox: false }),
                       },
                     ]}
@@ -701,7 +701,7 @@ export default function CalculatorsPage() {
               </div>
 
               <div className="mt-8 border-t border-white/10 pt-5 space-y-4">
-                <p className="text-xs text-[#7b7d82]">
+                <p className="text-xs text-[#7a8797]">
                   {dldType === "offplan"
                     ? "Primary off-plan launches carry 0% buyer commission, no mortgage registration fees, and no trustee fees. Developers Admin fees are approximately AED 4,000 – 5,500 depending on the developer."
                     : "Ready secondary resales include 4% DLD transfer fee, standard 2% + 5% VAT buyer agency commission, and approximate Developers Admin / NOC fees of AED 4,000 – 5,500 (varying by developer). In off-plan purchases, there are no mortgage registration fees and no trustee fees."}
@@ -712,7 +712,7 @@ export default function CalculatorsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent("whatsapp_click", { location: "dld_calculator" })}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#06130b] transition-all hover:bg-[#e8dcc3]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#06130b] transition-all hover:bg-[#60c6f4]"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                     <span>WhatsApp Cost Sheet</span>
@@ -733,13 +733,13 @@ export default function CalculatorsPage() {
         {/* MODE 3: OFF-PLAN SCHEDULE */}
         {mode === "offplan" ? (
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-6">
               <div>
                 <div className="flex items-center justify-between text-xs">
                   <label htmlFor="op-price" className="font-medium text-[#0e1925]">
                     Off-plan unit price (AED)
                   </label>
-                  <span className="text-[#6a6d73] tabular-nums">
+                  <span className="text-[#687586] tabular-nums">
                     {formatPrice(opPrice, { includeApprox: false })}
                   </span>
                 </div>
@@ -777,7 +777,7 @@ export default function CalculatorsPage() {
                       className={`cursor-pointer rounded-xl px-4 py-3 text-left text-xs font-medium transition-colors ${
                         opPlanKey === k
                           ? "bg-[#0e1925] text-white"
-                          : "border border-black/10 bg-white text-[#4a4d53] hover:border-[#0e1925]"
+                          : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925]"
                       }`}
                     >
                       {OFFPLAN_PLANS[k].label}
@@ -786,17 +786,17 @@ export default function CalculatorsPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#8a6a3c]/20 bg-[#8a6a3c]/[0.06] px-4 py-3 text-xs leading-relaxed text-[#3a3d43]">
+              <div className="rounded-xl border border-[#2a92ce]/20 bg-[#2a92ce]/[0.06] px-4 py-3 text-xs leading-relaxed text-[#334155]">
                 <strong>Off-Plan Advantages:</strong> No mortgage registration fees, no trustee fees, and 0% buyer agency commission on primary launches. Developers Admin fees approx. AED 4,000 – 5,500.
               </div>
             </div>
 
             <div className="lg:col-span-6 rounded-2xl bg-[#0e1925] p-6 sm:p-9 text-white flex flex-col justify-between">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                   DAY-ONE BOOKING + 4% DLD OQOOD &amp; DEVELOPER ADMIN
                 </p>
-                <p className="mt-2 text-[30px] sm:text-[42px] font-medium leading-tight tracking-[-0.04em] text-[#e8dcc3] tabular-nums">
+                <p className="mt-2 text-[30px] sm:text-[42px] font-medium leading-tight tracking-[-0.04em] text-[#60c6f4] tabular-nums">
                   {formatPrice(opCalc.upfrontMin, { includeApprox: false })}
                   <span className="mx-1.5 text-white/40">–</span>
                   {formatPrice(opCalc.upfrontMax, { includeApprox: false })}
@@ -809,13 +809,13 @@ export default function CalculatorsPage() {
                         label: `Booking (${opCalc.plan.booking}%)`,
                         value: opCalc.bookingAed,
                         display: formatPrice(opCalc.bookingAed, { includeApprox: false }),
-                        color: "#e8dcc3",
+                        color: "#60c6f4",
                       },
                       {
                         label: "4% DLD Oqood + Developers Admin (Approx. AED 4,000–5,500)",
                         value: opCalc.dldOqoodMax,
                         display: `${formatPrice(opCalc.dldOqoodMin, { includeApprox: false })} – ${formatPrice(opCalc.dldOqoodMax, { includeApprox: false })}`,
-                        color: "#7b7d82",
+                        color: "#7a8797",
                       },
                       {
                         label: `During Construction (${opCalc.plan.during}%)`,
@@ -833,7 +833,7 @@ export default function CalculatorsPage() {
                   />
                 </div>
               </div>
-              <div className="mt-8 border-t border-white/10 pt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#7b7d82]">
+              <div className="mt-8 border-t border-white/10 pt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#7a8797]">
                 <span>0% Buyer Agency Fee · No Mortgage Reg or Trustee Fees</span>
                 <BracketLink href="/off-plan" variant="dark" size="sm">
                   Explore Premier Projects
@@ -846,7 +846,7 @@ export default function CalculatorsPage() {
         {/* MODE 4: NET RENTAL YIELD */}
         {mode === "yield" ? (
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8 space-y-5">
+            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="y-price" className="mb-1.5 block text-xs font-medium">
@@ -912,7 +912,7 @@ export default function CalculatorsPage() {
               <div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium">Property Management Allowance</span>
-                  <span className="text-[#6a6d73]">{yMgmtPct}% of rent</span>
+                  <span className="text-[#687586]">{yMgmtPct}% of rent</span>
                 </div>
                 <input
                   type="range"
@@ -932,15 +932,15 @@ export default function CalculatorsPage() {
               <div>
                 <div className="flex items-baseline justify-between gap-4">
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                       ESTIMATED NET YIELD
                     </p>
-                    <p className="mt-2 text-[44px] sm:text-[56px] font-medium leading-none tracking-[-0.04em] text-[#e8dcc3] tabular-nums">
+                    <p className="mt-2 text-[44px] sm:text-[56px] font-medium leading-none tracking-[-0.04em] text-[#60c6f4] tabular-nums">
                       {yieldCalc.netPct.toFixed(2)}%
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#7b7d82]">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#7a8797]">
                       Gross Yield
                     </p>
                     <p className="mt-1 text-2xl font-medium text-white tabular-nums">
@@ -955,7 +955,7 @@ export default function CalculatorsPage() {
                       {
                         label: "Net Annual Income",
                         value: yieldCalc.netRent,
-                        color: "#e8dcc3",
+                        color: "#60c6f4",
                         display: formatPrice(yieldCalc.netRent, { includeApprox: false }),
                       },
                       {
@@ -967,14 +967,14 @@ export default function CalculatorsPage() {
                       {
                         label: "Management Fee",
                         value: yieldCalc.mgmtFee,
-                        color: "#7b7d82",
+                        color: "#7a8797",
                         display: formatPrice(yieldCalc.mgmtFee, { includeApprox: false }),
                       },
                     ]}
                   />
                 </div>
               </div>
-              <p className="mt-8 border-t border-white/10 pt-5 text-xs text-[#7b7d82]">
+              <p className="mt-8 border-t border-white/10 pt-5 text-xs text-[#7a8797]">
                 Dubai residential rental income currently carries 0% personal income tax; confirm building-specific Mollak charges before acquisition.
               </p>
             </div>
@@ -984,7 +984,7 @@ export default function CalculatorsPage() {
         {/* MODE 5: 5-YEAR BUY VS RENT */}
         {mode === "buyrent" ? (
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8 space-y-5">
+            <div className="lg:col-span-6 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="br-price" className="mb-1.5 block text-xs font-medium">
@@ -1020,7 +1020,7 @@ export default function CalculatorsPage() {
               <div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium">Expected Annual Rent Escalation</span>
-                  <span className="text-[#6a6d73]">{brRentGrowth}% / yr</span>
+                  <span className="text-[#687586]">{brRentGrowth}% / yr</span>
                 </div>
                 <input
                   type="range"
@@ -1037,7 +1037,7 @@ export default function CalculatorsPage() {
               <div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium">Assumed Annual Capital Growth</span>
-                  <span className="text-[#6a6d73]">{brAppreciation}% / yr</span>
+                  <span className="text-[#687586]">{brAppreciation}% / yr</span>
                 </div>
                 <input
                   type="range"
@@ -1055,10 +1055,10 @@ export default function CalculatorsPage() {
 
             <div className="lg:col-span-6 rounded-2xl bg-[#0e1925] p-6 sm:p-9 text-white flex flex-col justify-between">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                   5-YEAR NET BUYING ADVANTAGE (ILLUSTRATIVE)
                 </p>
-                <p className="mt-2 text-[40px] sm:text-[50px] font-medium leading-none tracking-[-0.04em] text-[#e8dcc3] tabular-nums">
+                <p className="mt-2 text-[40px] sm:text-[50px] font-medium leading-none tracking-[-0.04em] text-[#60c6f4] tabular-nums">
                   {buyRent.advantage >= 0 ? "+" : ""}
                   {formatPrice(buyRent.advantage, { includeApprox: false })}
                 </p>
@@ -1070,13 +1070,13 @@ export default function CalculatorsPage() {
                         label: "5-Year Cumulative Rent Paid",
                         value: buyRent.totalRent5Yr,
                         display: formatPrice(buyRent.totalRent5Yr, { includeApprox: false }),
-                        color: "#7b7d82",
+                        color: "#7a8797",
                       },
                       {
                         label: "Net 5-Year Buying Outlay (After Equity)",
                         value: buyRent.netBuyCost,
                         display: formatPrice(buyRent.netBuyCost, { includeApprox: false }),
-                        color: "#e8dcc3",
+                        color: "#60c6f4",
                       },
                       {
                         label: "Projected Year-5 Property Value",
@@ -1088,7 +1088,7 @@ export default function CalculatorsPage() {
                   />
                 </div>
               </div>
-              <p className="mt-8 border-t border-white/10 pt-5 text-xs text-[#7b7d82]">
+              <p className="mt-8 border-t border-white/10 pt-5 text-xs text-[#7a8797]">
                 Assumes 20% resident deposit ({formatPrice(buyRent.downPayment, { includeApprox: false })}), 4.5% indicative rate over 25 years, 4% DLD, and approx. developer admin fees.
               </p>
             </div>
@@ -1096,9 +1096,9 @@ export default function CalculatorsPage() {
         ) : null}
 
         {/* Mandatory AED, Developer Pricing & Financial Disclaimer */}
-        <p className="mt-8 text-center text-xs leading-relaxed text-[#6b6e74]">
+        <p className="mt-8 text-center text-xs leading-relaxed text-[#64748b]">
           All calculator outputs, properties, and prices depend on the respective developer, lending bank, and current market conditions. Figures are indicative estimates in UAE Dirhams (AED) for general guidance only—not binding offers, financial, mortgage, or tax advice.{" "}
-          <Link href="/terms" className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#8a6a3c]">
+          <Link href="/terms" className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]">
             Read full Terms &amp; Conditions
           </Link>
           .

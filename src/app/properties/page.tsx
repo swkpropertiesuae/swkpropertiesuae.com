@@ -382,7 +382,7 @@ function PropertiesExplorer() {
                 className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                   active
                     ? "bg-[#0e1925] text-white"
-                    : "border border-black/10 bg-white text-[#4a4d53] hover:border-[#0e1925] hover:text-[#0e1925]"
+                    : "border border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925] hover:text-[#0e1925]"
                 }`}
               >
                 {pill.label}
@@ -392,17 +392,17 @@ function PropertiesExplorer() {
         </div>
 
         {/* Crisp Search, Community, Beds, Price & Utility Row */}
-        <div className="mt-8 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-4 sm:p-5">
+        <div className="mt-8 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
             <div className="relative lg:col-span-4">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7b7d82]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7a8797]" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search tower, community, developer or ref..."
                 aria-label="Search properties"
-                className="w-full rounded-lg border border-black/10 bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#0e1925] placeholder:text-[#a2a3a6] focus:border-[#0e1925] focus:outline-none"
+                className="w-full rounded-lg border border-black/10 bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#0e1925] placeholder:text-[#9ba7b4] focus:border-[#0e1925] focus:outline-none"
               />
             </div>
 
@@ -458,12 +458,12 @@ function PropertiesExplorer() {
             </button>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-3.5 text-xs text-[#4a4d53]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-3.5 text-xs text-[#4a5768]">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-medium text-[#0e1925]">
                 Showing curated Dubai &amp; UAE portfolio
               </span>
-              <span className="hidden sm:inline text-[#6b6e74]">
+              <span className="hidden sm:inline text-[#64748b]">
                 · Additional private &amp; off-market stock available on request
               </span>
               {(query || purpose || completion || propertyType || community || bedrooms || maxPrice || activeAdvancedCount > 0) ? (
@@ -494,7 +494,7 @@ function PropertiesExplorer() {
               <button
                 type="button"
                 onClick={handleSaveSearch}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#ebe6dc]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
               >
                 <Bookmark className="h-3.5 w-3.5" />
                 <span>Save &amp; get alerts</span>
@@ -503,7 +503,7 @@ function PropertiesExplorer() {
               <button
                 type="button"
                 onClick={handleShareSearch}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#ebe6dc]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 <span>Share</span>
@@ -514,7 +514,7 @@ function PropertiesExplorer() {
                   type="button"
                   onClick={() => setViewMode("grid")}
                   className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium ${
-                    viewMode === "grid" ? "bg-[#0e1925] text-white" : "text-[#4a4d53]"
+                    viewMode === "grid" ? "bg-[#0e1925] text-white" : "text-[#4a5768]"
                   }`}
                 >
                   <Grid2x2 className="h-3.5 w-3.5" />
@@ -524,7 +524,7 @@ function PropertiesExplorer() {
                   type="button"
                   onClick={() => setViewMode("map")}
                   className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium ${
-                    viewMode === "map" ? "bg-[#0e1925] text-white" : "text-[#4a4d53]"
+                    viewMode === "map" ? "bg-[#0e1925] text-white" : "text-[#4a5768]"
                   }`}
                 >
                   <MapIcon className="h-3.5 w-3.5" />
@@ -570,7 +570,7 @@ function PropertiesExplorer() {
                   className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium ${
                     mapZone === z
                       ? "bg-[#0e1925] text-white"
-                      : "border border-black/10 bg-[#f6f4ef] text-[#4a4d53]"
+                      : "border border-black/10 bg-[#f4f8fb] text-[#4a5768]"
                   }`}
                 >
                   {label}
@@ -583,11 +583,11 @@ function PropertiesExplorer() {
 
         {/* Results Grid (First 2 Large Featured Cards + 3-Col Grid per Avenlo) */}
         {filtered.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-12 text-center">
+          <div className="mt-12 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-12 text-center">
             <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
               No listings match those exact filters
             </h2>
-            <p className="mt-2 text-sm text-[#6a6d73]">
+            <p className="mt-2 text-sm text-[#687586]">
               Clear a filter or ask our Sheikh Zayed Road desk for off-market stock in your target building.
             </p>
             <button
@@ -650,7 +650,7 @@ function PropertiesExplorer() {
 
             <div className="flex-1 space-y-5 overflow-y-auto p-6 text-sm">
               <div>
-                <label htmlFor={`${drawerUid}-dev`} className="mb-1.5 block text-xs font-medium text-[#4a4d53]">Developer</label>
+                <label htmlFor={`${drawerUid}-dev`} className="mb-1.5 block text-xs font-medium text-[#4a5768]">Developer</label>
                 <select
                   id={`${drawerUid}-dev`}
                   value={developer}
@@ -668,7 +668,7 @@ function PropertiesExplorer() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#4a4d53]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                     Min Bathrooms
                   </label>
                   <select
@@ -685,7 +685,7 @@ function PropertiesExplorer() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#4a4d53]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                     Furnishing
                   </label>
                   <select
@@ -702,7 +702,7 @@ function PropertiesExplorer() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[#4a4d53]">
+                <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                   Primary View
                 </label>
                 <select
@@ -720,7 +720,7 @@ function PropertiesExplorer() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[#4a4d53]">
+                <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                   Feature / Amenity
                 </label>
                 <select
@@ -738,7 +738,7 @@ function PropertiesExplorer() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-[#4a4d53]">
+                <label className="mb-1.5 block text-xs font-medium text-[#4a5768]">
                   Max Service Charge (AED / sq ft)
                 </label>
                 <input
@@ -787,7 +787,7 @@ function PropertiesExplorer() {
               <button
                 type="button"
                 onClick={resetAll}
-                className="cursor-pointer text-xs font-medium text-[#4a4d53] underline underline-offset-4"
+                className="cursor-pointer text-xs font-medium text-[#4a5768] underline underline-offset-4"
               >
                 Clear all
               </button>

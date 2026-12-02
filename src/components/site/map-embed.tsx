@@ -39,7 +39,7 @@ export function MapEmbed({ query, lat, lng, zoom = 15, title, className = "" }: 
         className="block h-72 w-full border-0 md:h-96"
         allowFullScreen
       />
-      <figcaption className="flex items-center justify-between gap-3 border-t border-black/[0.06] bg-[#f6f4ef] px-4 py-3 text-xs text-[#4a4d53]">
+      <figcaption className="flex items-center justify-between gap-3 border-t border-black/[0.06] bg-[#f4f8fb] px-4 py-3 text-xs text-[#4a5768]">
         <span className="inline-flex items-center gap-1.5">
           <MapPin className="h-3.5 w-3.5 text-[#0e1925]" aria-hidden="true" />
           {title}
@@ -48,7 +48,7 @@ export function MapEmbed({ query, lat, lng, zoom = 15, title, className = "" }: 
           href={directions}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#8a6a3c]"
+          className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]"
         >
           Get directions
         </a>

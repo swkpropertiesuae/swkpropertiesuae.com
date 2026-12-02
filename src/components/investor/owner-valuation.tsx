@@ -49,13 +49,13 @@ export function OwnerValuation() {
           }}
         >
           <div className="flex items-center gap-2">
-            <Gauge className="h-5 w-5 text-[#8a6a3c]" aria-hidden />
+            <Gauge className="h-5 w-5 text-[#2a92ce]" aria-hidden />
             <Eyebrow>60-second owner valuation</Eyebrow>
           </div>
           <h2 className="text-3xl font-medium tracking-[-0.035em] text-[#0e1925]">What is my property worth?</h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="block text-xs font-medium text-[#4a4d53]">
+            <label className="block text-xs font-medium text-[#4a5768]">
               Building or project
               <input
                 value={building}
@@ -65,7 +65,7 @@ export function OwnerValuation() {
                 className="mt-1.5 w-full rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
               />
             </label>
-            <label className="block text-xs font-medium text-[#4a4d53]">
+            <label className="block text-xs font-medium text-[#4a5768]">
               Community
               <select
                 value={inputs.communitySlug}
@@ -79,7 +79,7 @@ export function OwnerValuation() {
                 ))}
               </select>
             </label>
-            <label className="block text-xs font-medium text-[#4a4d53]">
+            <label className="block text-xs font-medium text-[#4a5768]">
               Property type
               <select
                 value={inputs.propertyType}
@@ -91,7 +91,7 @@ export function OwnerValuation() {
                 ))}
               </select>
             </label>
-            <label className="block text-xs font-medium text-[#4a4d53]">
+            <label className="block text-xs font-medium text-[#4a5768]">
               Built-up area (sq ft)
               <input
                 type="number"
@@ -109,7 +109,7 @@ export function OwnerValuation() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-medium text-[#4a4d53]">View</p>
+            <p className="mb-2 text-xs font-medium text-[#4a5768]">View</p>
             <Segmented
               label="View"
               value={inputs.viewId}
@@ -119,7 +119,7 @@ export function OwnerValuation() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p className="mb-2 text-xs font-medium text-[#4a4d53]">Floor</p>
+              <p className="mb-2 text-xs font-medium text-[#4a5768]">Floor</p>
               <Segmented
                 label="Floor"
                 value={inputs.floor}
@@ -132,7 +132,7 @@ export function OwnerValuation() {
               />
             </div>
             <div>
-              <p className="mb-2 text-xs font-medium text-[#4a4d53]">Condition</p>
+              <p className="mb-2 text-xs font-medium text-[#4a5768]">Condition</p>
               <Segmented
                 label="Condition"
                 value={inputs.condition}
@@ -158,7 +158,7 @@ export function OwnerValuation() {
             <Eyebrow>Indicative asking-price band</Eyebrow>
             {revealed && result.ok ? (
               <>
-                <p className="mt-4 text-3xl font-medium tracking-[-0.03em] text-[#e8dcc3] sm:text-4xl">
+                <p className="mt-4 text-3xl font-medium tracking-[-0.03em] text-[#60c6f4] sm:text-4xl">
                   {aedCompact(result.lowAed)} – {aedCompact(result.highAed).replace("AED ", "")}
                 </p>
                 <p className="mt-1 text-sm text-white/70">Mid-point {aed(result.midAed)}</p>
@@ -200,7 +200,7 @@ export function OwnerValuation() {
                 href={`${SITE.salesWhatsappUrl}?text=${encodeURIComponent(message)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#e8dcc3] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e1925] hover:bg-white"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#60c6f4] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e1925] hover:bg-white"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 List exclusively

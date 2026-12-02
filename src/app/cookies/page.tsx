@@ -107,17 +107,17 @@ export default function CookieSettingsPage() {
 
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-8 space-y-12">
         {/* Interactive Consent Panel */}
-        <section className="rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(24,22,18,0.09)] p-6 sm:p-8 space-y-6">
+        <section className="rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] p-6 sm:p-8 space-y-6">
           <div className="flex items-start justify-between gap-4 border-b border-black/[0.08] pb-5">
             <div>
               <h2 className="text-base font-medium text-[#0e1925]">
                 1. Strictly Necessary &amp; Security Storage
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5e6167]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
                 Required for form spam protection, duplicate-submission prevention, and saving your privacy consent choice.
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-[#0e1925] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#e8dcc3]">
+            <span className="shrink-0 rounded-full bg-[#0e1925] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#60c6f4]">
               Always Active
             </span>
           </div>
@@ -127,7 +127,7 @@ export default function CookieSettingsPage() {
               <h2 className="text-base font-medium text-[#0e1925]">
                 2. Functional Preferences (Currency, sq ft/sq m &amp; Shortlist)
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5e6167]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
                 Remembers your preferred reference currency, area unit, saved searches, and shortlisted residences.
               </p>
             </div>
@@ -145,7 +145,7 @@ export default function CookieSettingsPage() {
               <h2 className="text-base font-medium text-[#0e1925]">
                 3. Analytics &amp; Enquiry Attribution (Google Consent Mode v2)
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5e6167]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
                 Measures anonymous search, calculator, and UTM performance without sharing personal contact details.
               </p>
             </div>
@@ -169,19 +169,19 @@ export default function CookieSettingsPage() {
             <button
               type="button"
               onClick={() => persist(true, true)}
-              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#0e1925] hover:bg-[#ebe6dc]"
+              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#0e1925] hover:bg-[#e4ecf3]"
             >
               Accept All
             </button>
             <button
               type="button"
               onClick={() => persist(false, false)}
-              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#4a4d53] hover:text-[#0e1925]"
+              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#4a5768] hover:text-[#0e1925]"
             >
               Essential Only
             </button>
             {savedToast ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8a6a3c]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2a92ce]">
                 <Check className="h-4 w-4" /> Preferences saved
               </span>
             ) : null}
@@ -195,7 +195,7 @@ export default function CookieSettingsPage() {
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-black/[0.08]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f6f4ef] text-[#0e1925]">
+              <thead className="bg-[#f4f8fb] text-[#0e1925]">
                 <tr>
                   <th className="p-4 font-medium">Key / Identifier</th>
                   <th className="p-4 font-medium">Category</th>
@@ -204,7 +204,7 @@ export default function CookieSettingsPage() {
                   <th className="p-4 font-medium">Retention</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.06] text-[#4a4d53]">
+              <tbody className="divide-y divide-black/[0.06] text-[#4a5768]">
                 {TRACKER_INVENTORY.map((row) => (
                   <tr key={row.name}>
                     <td className="p-4 font-mono text-[#0e1925]">{row.name}</td>

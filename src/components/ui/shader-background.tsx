@@ -285,15 +285,14 @@ void main() {
 `
 
 const UNIFORMS = {
-  // Original SWK blues (white · ice · cerulean · sky), lifted a step lighter for a softer glow.
-  colors: [[1,1,1],[0.8471,0.9451,0.9922],[0.3922,0.6824,0.8706],[0.5412,0.7843,0.9255],[0.6588,0.8667,0.9765],[0.6588,0.8667,0.9765],[0.6588,0.8667,0.9765],[0.6588,0.8667,0.9765]] as [number, number, number][],
+  colors: [[1,1,1],[0.8471,0.9451,0.9922],[0.1098,0.4588,0.6706],[0.1647,0.5725,0.8078],[0.3765,0.7765,0.9569],[0.3765,0.7765,0.9569],[0.3765,0.7765,0.9569],[0.3765,0.7765,0.9569]] as [number, number, number][],
   colorCount: 4,
   scale: 1.300,
   intensity: 0.560,
   paramA: 0.670,
   warp: 0.192,
   detail: 2.016,
-  contrast: 1.080,
+  contrast: 1.167,
   brightness: 0.000,
   saturation: 1.000,
   hue: 0.0000,

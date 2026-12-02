@@ -113,11 +113,11 @@ export default async function InsightArticlePage({
         meta={
           <>
             <span>Published {article.date}</span>
-            <span className="text-[#d8d2c7]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>Market year {article.covers}</span>
-            <span className="text-[#d8d2c7]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>{article.readTime}</span>
-            <span className="text-[#d8d2c7]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             {authorInTeam ? (
               <Link
                 href={`/agents/${article.author.slug}`}
@@ -133,8 +133,8 @@ export default async function InsightArticlePage({
       />
 
       {/* Avenlo Single-Column Frosted Glass Editorial Reading Flow */}
-      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-10 sm:px-10 shadow-[0_20px_54px_rgba(24,22,18,0.09)] backdrop-blur-2xl space-y-10">
-        <div className="overflow-hidden rounded-2xl bg-[#f2efe8]">
+      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-10 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-10">
+        <div className="overflow-hidden rounded-2xl bg-[#eef4f9]">
           <img
             src={article.image}
             alt={article.title}
@@ -143,15 +143,15 @@ export default async function InsightArticlePage({
         </div>
 
         {/* Direct Summary Callout (AEO/GEO Speakable Direct Answer) */}
-        <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8a6a3c]">
+        <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1c75ab]">
             KEY SUMMARY · DIRECT ANSWER
           </p>
           <p data-speakable className="mt-3 text-[16px] leading-[1.7] text-[#0e1925]">{article.directAnswer}</p>
         </div>
 
         {showDistinctBody ? (
-          <p className="text-[17px] leading-[1.75] text-[#45484e]">{article.content}</p>
+          <p className="text-[17px] leading-[1.75] text-[#44515f]">{article.content}</p>
         ) : null}
 
         {/* Long-Form Sections */}
@@ -160,20 +160,20 @@ export default async function InsightArticlePage({
             <h2 className="text-2xl sm:text-[30px] font-medium tracking-[-0.03em] text-[#0e1925]">
               {sec.title}
             </h2>
-            <p className="text-[16px] leading-[1.75] text-[#45484e]">{sec.text}</p>
+            <p className="text-[16px] leading-[1.75] text-[#44515f]">{sec.text}</p>
           </section>
         ))}
 
         {/* Key Takeaways */}
         {article.keyTakeaways.length > 0 ? (
-          <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+          <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
               TAKEAWAYS
             </p>
             <ul className="mt-4 space-y-3 text-sm text-[#0e1925]">
               {article.keyTakeaways.map((kt) => (
                 <li key={kt} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6a3c]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
                   <span>{kt}</span>
                 </li>
               ))}
@@ -183,8 +183,8 @@ export default async function InsightArticlePage({
 
         {/* Sources */}
         {safeSources.length > 0 ? (
-          <div className="border-t border-black/[0.08] pt-6 text-xs text-[#6a6d73]">
-            <p className="font-medium uppercase tracking-[0.18em] text-[#7b7d82]">
+          <div className="border-t border-black/[0.08] pt-6 text-xs text-[#687586]">
+            <p className="font-medium uppercase tracking-[0.18em] text-[#7a8797]">
               Official References
             </p>
             <ul className="mt-3 space-y-1.5">

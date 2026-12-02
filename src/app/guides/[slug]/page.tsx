@@ -84,9 +84,9 @@ export default async function GuideDetailPage({
         meta={
           <>
             <span>{guide.readTime}</span>
-            <span className="text-[#d8d2c7]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>Updated {guide.lastUpdated}</span>
-            <span className="text-[#d8d2c7]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>Reviewed by {guide.reviewedBy}</span>
           </>
         }
@@ -98,10 +98,10 @@ export default async function GuideDetailPage({
       />
 
       {/* Uncluttered Single-Column Frosted Glass Reading Layout */}
-      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(24,22,18,0.09)] backdrop-blur-2xl space-y-12">
+      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-12">
         {/* Direct Executive Summary */}
-        <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+        <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
             DIRECT ANSWER
           </p>
           <p data-speakable className="mt-3 text-[16px] leading-[1.7] text-[#0e1925]">{guide.directAnswer}</p>
@@ -113,17 +113,17 @@ export default async function GuideDetailPage({
             <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
               {sec.heading}
             </h2>
-            <p className="text-[16px] leading-[1.7] text-[#45484e]">{sec.summary}</p>
-            <ul className="space-y-3 pt-2 text-sm leading-relaxed text-[#45484e]">
+            <p className="text-[16px] leading-[1.7] text-[#44515f]">{sec.summary}</p>
+            <ul className="space-y-3 pt-2 text-sm leading-relaxed text-[#44515f]">
               {sec.bullets.map((b) => (
                 <li key={b} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6a3c]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
                   <span>{b}</span>
                 </li>
               ))}
             </ul>
             {sec.callout ? (
-              <div className="rounded-xl border-l-2 border-[#0e1925] bg-[#f6f4ef] px-5 py-4 text-sm font-medium text-[#0e1925]">
+              <div className="rounded-xl border-l-2 border-[#0e1925] bg-[#f4f8fb] px-5 py-4 text-sm font-medium text-[#0e1925]">
                 {sec.callout}
               </div>
             ) : null}
@@ -137,7 +137,7 @@ export default async function GuideDetailPage({
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-black/[0.08]">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#f6f4ef] text-[#0e1925]">
+              <thead className="bg-[#f4f8fb] text-[#0e1925]">
                 <tr>
                   {guide.comparisonTable.headers.map((h) => (
                     <th key={h} scope="col" className="px-4 py-3.5 font-medium">
@@ -146,7 +146,7 @@ export default async function GuideDetailPage({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.06] text-[#45484e]">
+              <tbody className="divide-y divide-black/[0.06] text-[#44515f]">
                 {guide.comparisonTable.rows.map((row, idx) => (
                   <tr key={idx}>
                     {row.map((cell, ci) => (
@@ -170,7 +170,7 @@ export default async function GuideDetailPage({
             <Link
               key={g.slug}
               href={`/guides/${g.slug}`}
-              className="rounded-full border border-black/10 bg-[#f6f4ef] px-4 py-2 text-xs font-medium text-[#0e1925] hover:bg-[#0e1925] hover:text-white transition-colors"
+              className="rounded-full border border-black/10 bg-[#f4f8fb] px-4 py-2 text-xs font-medium text-[#0e1925] hover:bg-[#0e1925] hover:text-white transition-colors"
             >
               {g.eyebrow} Guide →
             </Link>

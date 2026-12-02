@@ -84,17 +84,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.svg?v=11", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=11", sizes: "any" },
-      { url: "/favicon-16x16.png?v=11", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png?v=11", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-48x48.png?v=11", sizes: "48x48", type: "image/png" },
-      { url: "/favicon-96x96.png?v=11", sizes: "96x96", type: "image/png" },
-      { url: "/android-chrome-192x192.png?v=11", sizes: "192x192", type: "image/png" },
-      { url: "/android-chrome-512x512.png?v=11", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.svg?v=12", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=12", sizes: "any" },
+      { url: "/favicon-16x16.png?v=12", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=12", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png?v=12", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png?v=12", sizes: "96x96", type: "image/png" },
+      { url: "/android-chrome-192x192.png?v=12", sizes: "192x192", type: "image/png" },
+      { url: "/android-chrome-512x512.png?v=12", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=11", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/favicon.ico?v=11"],
+    apple: [{ url: "/apple-touch-icon.png?v=12", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico?v=12"],
   },
   openGraph: {
     type: "website",
@@ -134,7 +134,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="ICBM" content="25.213925, 55.277978" />
       </head>
       <body
-        className={`${inter.variable} ${geistMono.variable} min-h-screen overflow-x-clip bg-transparent text-[#0e1925] antialiased selection:bg-[#0e1925] selection:text-[#e8dcc3]`}
+        className={`${inter.variable} ${geistMono.variable} min-h-screen overflow-x-clip bg-transparent text-[#0e1925] antialiased selection:bg-[#0e1925] selection:text-[#60c6f4]`}
       >
         <Script
           id="swk-consent-default"

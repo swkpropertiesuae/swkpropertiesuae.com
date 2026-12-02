@@ -35,7 +35,7 @@ export function AgentStatusCard({ listing }: { listing: PropertyListing }) {
   const brn = member?.brn || (listing.dld.permitVerified ? listing.dld.brn : "");
 
   return (
-    <div className="rounded-2xl border border-white/80 bg-white/85 p-5 shadow-[0_14px_40px_rgba(24,22,18,0.08)] backdrop-blur-xl">
+    <div className="rounded-2xl border border-white/80 bg-white/85 p-5 shadow-[0_14px_40px_rgba(12,56,96,0.08)] backdrop-blur-xl">
       <div className="flex items-start gap-4">
         {member?.photo ? (
           <img
@@ -46,14 +46,14 @@ export function AgentStatusCard({ listing }: { listing: PropertyListing }) {
           />
         ) : null}
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">Your area specialist</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">Your area specialist</p>
           <Link
             href={`/agents/${listing.agentSlug}`}
             className="mt-1 block text-lg font-medium text-[#0e1925] hover:underline"
           >
             {listing.agentName}
           </Link>
-          <p className="text-xs text-[#6a6d73]">{listing.agentRole}</p>
+          <p className="text-xs text-[#687586]">{listing.agentRole}</p>
         </div>
       </div>
 
@@ -64,20 +64,20 @@ export function AgentStatusCard({ listing }: { listing: PropertyListing }) {
           ) : null}
           <span
             className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-              status?.online ? "bg-emerald-500" : "bg-[#a2a3a6]"
+              status?.online ? "bg-emerald-500" : "bg-[#9ba7b4]"
             }`}
           />
         </span>
         <span className="font-medium text-[#0e1925]">{status ? status.label : SITE.hours.full}</span>
       </div>
 
-      <dl className="mt-4 grid grid-cols-1 gap-2 text-xs text-[#4a4d53]">
+      <dl className="mt-4 grid grid-cols-1 gap-2 text-xs text-[#4a5768]">
         <div className="flex items-center gap-2">
-          <Languages className="h-3.5 w-3.5 text-[#8a6a3c]" aria-hidden />
+          <Languages className="h-3.5 w-3.5 text-[#2a92ce]" aria-hidden />
           <dd>{listing.agentLanguages.join(" · ")}</dd>
         </div>
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#8a6a3c]" aria-hidden />
+          <ShieldCheck className="h-3.5 w-3.5 text-[#2a92ce]" aria-hidden />
           <dd>
             {brn ? `RERA BRN ${brn} · ` : ""}Brokerage ORN {SITE.reraOrn}
           </dd>
@@ -85,10 +85,10 @@ export function AgentStatusCard({ listing }: { listing: PropertyListing }) {
         {member?.dealsCount || zoneDeals > 0 ? (
           <div className="flex flex-wrap gap-1.5 pt-1">
             {member?.dealsCount ? (
-              <span className="rounded-full bg-[#f6f4ef] px-2.5 py-1">{member.dealsCount}</span>
+              <span className="rounded-full bg-[#f4f8fb] px-2.5 py-1">{member.dealsCount}</span>
             ) : null}
             {zoneDeals > 0 ? (
-              <span className="rounded-full bg-[#f6f4ef] px-2.5 py-1">
+              <span className="rounded-full bg-[#f4f8fb] px-2.5 py-1">
                 {zoneDeals} active {zoneDeals === 1 ? "listing" : "listings"} in {listing.community}
               </span>
             ) : null}
