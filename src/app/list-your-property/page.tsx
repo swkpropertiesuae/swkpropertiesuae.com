@@ -4,6 +4,7 @@ import { SITE } from "@/lib/swk";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { EnquiryForm } from "@/components/site/enquiry-form";
+import { OwnerValuation } from "@/components/investor/owner-valuation";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 
@@ -87,6 +88,8 @@ export default function ListYourPropertyPage() {
         ]}
       />
 
+      <OwnerValuation />
+
       {/* Staggered 4-Stage Mandate Wave */}
       <section className="border-b border-white/60 bg-white/24 backdrop-blur-[2px] py-20">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
@@ -149,7 +152,7 @@ export default function ListYourPropertyPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div id="list-form" className="lg:col-span-7 scroll-mt-28">
             <EnquiryForm
               context="selling"
               heading="Request a DLD comparative valuation"

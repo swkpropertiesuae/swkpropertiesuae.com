@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { HomeSearch } from "@/components/site/home-search";
+import { SmartSearchBar } from "@/components/investor/smart-search-bar";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Flame, MessageCircle, Play, ShieldCheck, X } from "lucide-react";
 import {
@@ -99,6 +100,7 @@ export function AvenloHero() {
 
           <div className="mt-9 sm:mt-10">
             <HomeSearch />
+            <SmartSearchBar className="mx-auto mt-4 max-w-3xl text-left" maxExamples={2} />
           </div>
 
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-5">
