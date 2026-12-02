@@ -36,13 +36,6 @@ export default function Home() {
           faqSchema(faqs),
         ]}
       />
-      <link
-        rel="preload"
-        as="image"
-        href="/img/hero/uae-skyline-flagship.webp"
-        fetchPriority="high"
-      />
-
       {/* 01 · Active Architectural Hero Over Live 21st.dev Mesh Drift ShaderBackground */}
       <AvenloHero />
 

@@ -257,5 +257,5 @@ export const testimonials = testimonialsJson
 
 /** Architectural photography paths (unique per section — zero repetition). */
 export const officeImage = img("about/al-saqr-suite.webp");
-export const skylineImage = img("hero/uae-skyline-flagship.webp");
+export const skylineImage = img("hero/cta-dubai-banner.webp");
 export const cinematicImage = img("hero/banner-services.webp");
