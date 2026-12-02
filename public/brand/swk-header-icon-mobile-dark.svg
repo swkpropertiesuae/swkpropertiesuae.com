@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 34 956 956" fill="none" shape-rendering="geometricPrecision">
+  <title>SWK Properties — Mobile Header Icon (Dark Theme)</title>
+  <defs>
+    <linearGradient id="swkTowerRD" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D8F1FD"/><stop offset="50%" stop-color="#8ACEEB"/><stop offset="100%" stop-color="#5C9AB8"/></linearGradient>
+    <linearGradient id="swkTowerLD" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#A2D6E9"/><stop offset="55%" stop-color="#8CC8DF"/><stop offset="100%" stop-color="#548DA9"/></linearGradient>
+    <linearGradient id="swkSwooshD" x1="0%" y1="15%" x2="100%" y2="85%"><stop offset="0%" stop-color="#D8F1FD"/><stop offset="50%" stop-color="#8AC3DB"/><stop offset="100%" stop-color="#447D9B"/></linearGradient>
+    <linearGradient id="swkLoopD" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#558AA3"/><stop offset="55%" stop-color="#98D2E6"/><stop offset="100%" stop-color="#77A9C6"/></linearGradient>
+    <linearGradient id="swkBaseD" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60C6F4"/><stop offset="50%" stop-color="#5C91A9"/><stop offset="100%" stop-color="#3B738D"/></linearGradient>
+    <linearGradient id="swkWordD" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCECF4"/></linearGradient>
+  </defs>
+  <path fill="url(#swkBaseD)" d="M922 958L882 940L844 901L817 853L766 737L741 699L703 667L656 649L617 660L570 684L465 761L463 893L459 916L451 925L439 923L433 910L433 786L359 838L300 871L299 911L292 924L273 916L266 883L193 901L133 899L137 926L151 953L172 971L207 983L270 983L302 978L320 969L351 924L366 876L385 934L400 957L418 973L473 984L520 984L551 978L578 961L596 925L599 725L641 769L705 909L728 942L751 962L787 979L830 985L872 978Z"/>
+  <path fill="url(#swkLoopD)" d="M268 431L247 433L228 438L204 447L182 459L165 472L152 487L143 502L135 525L133 538L133 559L140 587L150 606L161 620L197 655L203 664L208 676L210 698L207 715L203 725L191 741L211 737L238 728L267 715L270 696L270 675L268 662L263 646L248 621L205 577L198 561L198 542L200 535L207 522L221 510L230 507L245 507L258 512L268 520Z"/>
+  <path fill="url(#swkSwooshD)" d="M984 311L918 298L858 298L807 308L750 333L686 387L595 504L531 564L340 703L293 731L232 758L193 767L157 767L121 755L101 738L88 717L81 692L83 651L100 604L62 659L42 713L39 767L54 814L71 838L97 859L122 870L154 876L229 869L312 835L387 787L567 656L626 629L749 590L816 552L851 518L871 489L933 356L954 332Z"/>
+  <path fill="url(#swkTowerLD)" d="M433 226L369 267L339 291L318 317L305 347L300 376L300 697L349 667L433 606Z"/>
+  <path fill="url(#swkTowerRD)" d="M465 38L465 581L537 526L597 465L597 185L590 150L577 124L552 97L519 72Z"/>
+</svg>

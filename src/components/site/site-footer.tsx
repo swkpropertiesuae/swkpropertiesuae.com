@@ -6,7 +6,7 @@ import { ArrowUp, Check, ChevronDown, ChevronUp, ShieldCheck } from "lucide-reac
 import { SITE } from "@/lib/swk";
 import { usePrefs } from "@/lib/prefs";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
-import { BrandLockup } from "@/components/site/brand-lockup";
+import { BrandStacked } from "@/components/site/brand-lockup";
 import { PORTAL_PROFILES, SOCIAL_PROFILES, SocialIconRow } from "@/components/site/social-links";
 import { deskContact } from "@/lib/swk";
 
@@ -140,7 +140,7 @@ export function SiteFooter() {
             className="group inline-flex items-center rounded-xl transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             aria-label="SWK Properties — Home"
           >
-            <BrandLockup tone="dark" className="text-[15px] sm:text-[20px]" />
+            <BrandStacked tone="dark" className="h-20 md:h-[110px]" />
           </Link>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#162436] px-4 py-2 text-xs text-white/85">
