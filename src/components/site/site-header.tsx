@@ -205,7 +205,7 @@ export function SiteHeader() {
           className="group flex shrink-0 items-center rounded-2xl px-2 py-1.5 transition-colors duration-300 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e1925]"
           aria-label="SWK Properties — Home"
         >
-          <BrandLockup priority shine imgClassName="h-9 md:h-11" />
+          <BrandLockup priority shine className="text-[13px] sm:text-[15.5px] lg:text-[14px] xl:text-[16px]" />
         </Link>
 
         {/* Center-Right: Avenlo "+ LINK" Architectural Navigation */}
