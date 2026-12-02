@@ -34,9 +34,41 @@ const ATTACK_SIGNATURE_RE =
 const UPLOAD_CONTENT_TYPE_RE =
   /(?:multipart\/form-data|application\/octet-stream|application\/x-msdownload|application\/zip|application\/x-sh)/i;
 
-const CSP_HEADER = [
+function generateCspNonce() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function buildStrictHtmlCsp(nonce) {
+  return [
+    "default-src 'self'",
+    `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https://www.googletagmanager.com https://www.google-analytics.com`,
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
+    "font-src 'self' data:",
+    "media-src 'self' blob:",
+    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
+    "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com https://www.googletagmanager.com",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self' https://wa.me mailto:",
+    "object-src 'none'",
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+}
+
+const STATIC_ASSET_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
+  "script-src 'self'",
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
   "font-src 'self' data:",
@@ -66,7 +98,6 @@ const SECURITY_HEADERS = [
   ["Origin-Agent-Cluster", "?1"],
   ["X-Permitted-Cross-Domain-Policies", "none"],
   ["X-DNS-Prefetch-Control", "off"],
-  ["Content-Security-Policy", CSP_HEADER],
 ];
 
 function withSecurityHeaders(response) {
@@ -76,6 +107,39 @@ function withSecurityHeaders(response) {
   }
   headers.delete("x-powered-by");
   headers.delete("server");
+
+  const contentType = (headers.get("content-type") || "").toLowerCase();
+  const isHtml = contentType.includes("text/html");
+
+  // Upgrade every HTML response to a strict per-request cryptographic nonce CSP (zero script-src 'unsafe-inline')
+  if (isHtml && typeof HTMLRewriter !== "undefined") {
+    const nonce = generateCspNonce();
+    headers.set("Content-Security-Policy", buildStrictHtmlCsp(nonce));
+    // Never allow a shared CDN/proxy to cache a nonced HTML response across visitors
+    headers.set("Cache-Control", "private, no-cache, must-revalidate");
+
+    const baseResponse = new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+
+    return new HTMLRewriter()
+      .on("script", {
+        element(el) {
+          const type = (el.getAttribute("type") || "").trim().toLowerCase();
+          if (!type || type === "text/javascript" || type === "application/javascript" || type === "module") {
+            el.setAttribute("nonce", nonce);
+          }
+        },
+      })
+      .transform(baseResponse);
+  }
+
+  if (!headers.has("Content-Security-Policy")) {
+    headers.set("Content-Security-Policy", STATIC_ASSET_CSP);
+  }
+
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -140,6 +204,9 @@ function safeRedirect(cleanPath) {
 }
 
 async function serveMedia(request, env, key) {
+  if (!/^hero-swk-[a-z0-9-]{1,64}\.mp4$/.test(key)) {
+    return blockResponse(403, "Forbidden media key.");
+  }
   const head = request.method === "HEAD";
   const rangeHeader = request.headers.get("range");
 

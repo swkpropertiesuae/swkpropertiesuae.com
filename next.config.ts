@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
+// Baseline CSP for local `next start` / dev. In Cloudflare production, worker/index.js
+// overrides HTML responses with a strict per-request cryptographic nonce + 'strict-dynamic'
+// policy via HTMLRewriter (eliminating 'unsafe-inline' from script-src).
 const cspValue = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
   "font-src 'self' data:",

@@ -54,7 +54,8 @@ See `.env.example`:
 | --- | --- |
 | `LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_SECRET` | Forward enquiries to SWK OS (or a CRM / Make / Zapier webhook) |
 | `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Send enquiry notifications via Resend |
-| `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA_ID` | Google Tag Manager & GA4 (Consent Mode v2) |
+| `LEADS` (R2 binding -> `swk-leads`) | Dedicated private Cloudflare R2 bucket for enquiry archives (separate from `swk-media`) |
+| `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA_ID` | Single-source Consent Mode v2 analytics: GTM is loaded alone when set (manage GA4 inside GTM to prevent double-counting); `NEXT_PUBLIC_GA_ID` is a fallback only when GTM is unset |
 | `NEXT_PUBLIC_*_VERIFICATION` | Google, Bing, Yandex, and Meta domain verification tags |
 
 ## SWK OS link
@@ -64,7 +65,7 @@ See `.env.example`:
 
 ## Production Deployment
 
-Merging into `main` triggers automatic production deployments:
+Merging into `main` triggers automatic production deployment on the single canonical host:
 
-- **Cloudflare Workers Builds (`swkpropertiesuae-site`)**: runs `npm run build:cloudflare` & `npm run deploy` serving `https://www.swkpropertiesuae.com` (with `wrangler.jsonc` & `worker/index.js`).
-- **Vercel**: builds and deploys Next.js App Router directly from `main`.
+- **Cloudflare Workers Builds (`swkpropertiesuae-site`)**: runs `npm run build:cloudflare` & `npm run deploy` serving `https://www.swkpropertiesuae.com` (with `wrangler.jsonc`, Edge WAF + native rate limiters + per-request cryptographic CSP nonces via `HTMLRewriter` in `worker/index.js`).
+- **Vercel (`vercel.json`)**: retired duplicate copy — any `*.vercel.app` host permanently `308` redirects at Vercel Edge straight to `https://www.swkpropertiesuae.com` with `X-Robots-Tag: noindex, nofollow`.

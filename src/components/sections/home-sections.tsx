@@ -407,7 +407,7 @@ export function EditorialBento() {
           <div className="relative min-h-[420px] sm:min-h-[460px] overflow-hidden rounded-2xl border border-white/80 bg-[#0b1623] shadow-[0_20px_54px_rgba(12,56,96,0.16)]">
             <img
               src="/img/hero/palm-waterfront-twilight.webp"
-              alt="Contemporary Dubai travertine and glass beachfront villa overlooking the Arabian Gulf"
+              alt="Illuminated Dubai Marina luxury waterfront residences and moored superyachts at twilight"
               loading="lazy"
               className="h-full w-full object-cover"
             />

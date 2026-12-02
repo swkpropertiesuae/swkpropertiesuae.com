@@ -176,7 +176,7 @@ export function HeroDubaiReel() {
       }}
       className="relative overflow-hidden rounded-t-[22px] sm:rounded-t-3xl border border-b-0 border-white/80 bg-[#0b1623] shadow-[0_-24px_80px_rgba(12,56,96,0.22)]"
     >
-      {/* Razor-Sharp 1920x1080 Photographic Slide Stage (Zero Video Blur!) */}
+      {/* Razor-Sharp 4K UHD (3840x2160) Photographic Slide Stage (Zero Blur) */}
       <div className="relative h-[340px] sm:h-[490px] md:h-[600px] w-full overflow-hidden bg-[#091320]">
         <AnimatePresence initial={false} mode="sync">
           <motion.div

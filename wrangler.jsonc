@@ -32,7 +32,7 @@
     ]
   },
   "vars": {
-    "NEXT_PUBLIC_GA_ID": "G-1FXMV3FTYL",
+    // Single-source analytics: manage GA4 (G-1FXMV3FTYL) inside GTM to prevent double-counting
     "NEXT_PUBLIC_GTM_ID": "GTM-NMJ9MVNG"
   },
   "ratelimits": [
@@ -54,6 +54,9 @@
   ],
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "swk-media" }
+    // Private lead-archive bucket: create once via `npx wrangler r2 bucket create swk-leads`
+    // (keep Public Access disabled), then uncomment the line below:
+    // ,{ "binding": "LEADS", "bucket_name": "swk-leads" }
   ],
   "routes": [
     { "pattern": "swkpropertiesuae.com", "custom_domain": true },
