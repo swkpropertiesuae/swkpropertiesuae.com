@@ -50,13 +50,15 @@ type LockupProps = {
   tone?: "light" | "dark" | "white";
   className?: string;
   priority?: boolean;
+  /** Enables a liquid-glass specular shine sweep & spire glint across the skyline icon. */
+  shine?: boolean;
 };
 
-export function BrandLockup({ tone = "light", className = "", priority = false }: LockupProps) {
+export function BrandLockup({ tone = "light", className = "", priority = false, shine = false }: LockupProps) {
   const src = tone === "light" ? "/brand/swk-logo-horizontal-light.webp" : "/brand/swk-logo-horizontal-dark.webp";
 
   return (
-    <span className={`inline-flex items-center leading-none select-none ${className}`}>
+    <span className={`relative inline-flex items-center leading-none select-none ${className}`}>
       <img
         src={src}
         width={900}
@@ -66,8 +68,36 @@ export function BrandLockup({ tone = "light", className = "", priority = false }
         draggable={false}
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? "eager" : undefined}
-        className="block h-[3.6em] w-auto max-w-none"
+        className={`block h-[3.6em] w-auto max-w-none transition-[filter] duration-300 ${
+          shine ? "swk-icon-gloss-img" : ""
+        }`}
       />
+      {shine ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="swk-icon-gloss-mask"
+            style={{
+              WebkitMaskImage: `url(${src})`,
+              maskImage: `url(${src})`,
+            }}
+          />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="swk-icon-glint"
+            fill="none"
+          >
+            <path
+              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+              fill="#FFFFFF"
+              stroke="#60C6F4"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </>
+      ) : null}
     </span>
   );
 }

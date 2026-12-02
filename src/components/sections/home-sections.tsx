@@ -43,6 +43,7 @@ import {
   type SignatureDeckItem,
 } from "@/components/ui/signature-horizontal-deck";
 import { HeroDubaiReel } from "@/components/site/hero-dubai-reel";
+import { DubaiGlobalAdvantageCard } from "@/components/site/dubai-global-advantage-card";
 
 /* -------------------------------------------------------------------------- */
 /* 01. ACTIVE ARCHITECTURAL HERO OVER LIVE 21ST.DEV MESH DRIFT SHADER WAVES   */
@@ -179,7 +180,7 @@ export function AvenloHero() {
         </div>
       </div>
 
-      {/* Cinematic HD Dubai Real Estate Landmark Video Transition Reel Over "Since 2008" Watermark */}
+      {/* Interactive Dubai 2040 Architectural Skyline & Buyer Intelligence Atlas Over "Since 2008" Watermark */}
       <div className="relative z-10 mt-10 sm:mt-14 w-full overflow-hidden">
         <div
           aria-hidden="true"
@@ -403,53 +404,8 @@ export function EditorialBento() {
             </div>
           </SpotlightCard>
 
-          {/* Right Card: Ultra-Sharp Palm Waterfront Villa + Frosted Team Bar */}
-          <div className="relative min-h-[420px] sm:min-h-[460px] overflow-hidden rounded-2xl border border-white/80 bg-[#0b1623] shadow-[0_20px_54px_rgba(12,56,96,0.16)]">
-            <img
-              src="/img/hero/palm-waterfront-twilight.webp"
-              alt="Illuminated Dubai Marina luxury waterfront residences and moored superyachts at twilight"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#08131f]/78 via-transparent to-transparent" />
-
-            <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 rounded-2xl border border-white/25 bg-[#08131f]/62 p-5 text-white backdrop-blur-xl">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center -space-x-1.5">
-                  {team.slice(0, 5).map((advisor) => (
-                    <img
-                      key={advisor.slug}
-                      src={advisor.photo}
-                      alt={advisor.name}
-                      loading="lazy"
-                      className="h-9 w-9 rounded-full border border-white/60 object-cover object-top"
-                    />
-                  ))}
-                </div>
-                <Link
-                  href="/agents"
-                  className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#60c6f4] hover:text-[#0e1925]"
-                >
-                  <span>Our Team</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-
-              <div className="mt-4 flex items-end justify-between gap-4">
-                <p className="max-w-[260px] text-xs sm:text-sm leading-snug text-white/95">
-                  Turning a Dubai brief into direct master-developer allocation and Title Deed security.
-                </p>
-                <div className="text-right leading-none shrink-0">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#60c6f4]">
-                    Sheikh Zayed Rd
-                  </span>
-                  <span className="mt-1 block text-xs text-white/80">
-                    25th Fl · Al Saqr
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* Right Card: Interactive Dubai Global Yield & Tax Advantage Card + Frosted Team Bar */}
+          <DubaiGlobalAdvantageCard />
         </div>
 
         {/* 21st.dev Interactive Focus Image Gallery — Hover to Spotlight Any Landmark */}
