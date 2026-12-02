@@ -1477,7 +1477,7 @@ export function InsightsPreview() {
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionEyebrow>JOURNAL &amp; RESEARCH ARCHIVE · SINCE 2008</SectionEyebrow>
+            <SectionEyebrow>DUBAI MARKET HISTORY · 2008–2026</SectionEyebrow>
             <SplitHeading
               primary="Notes from Sheikh"
               muted="Zayed Road"
@@ -1553,7 +1553,7 @@ export function InsightsPreview() {
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-t border-black/[0.06] px-6 py-4 text-xs font-medium text-[#0e1925]">
-                  <span className="font-mono text-[11px] text-[#64748b]">{art.date}</span>
+                  <span className="font-mono text-[11px] text-[#64748b]">Market year {art.covers}</span>
                   <span className="inline-flex items-center gap-1 transition-all group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
                     Read <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>

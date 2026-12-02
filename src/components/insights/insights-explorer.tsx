@@ -28,10 +28,10 @@ export function InsightsExplorer({
     const q = query.trim().toLowerCase();
     return entries.filter((item) => {
       if (category !== "All" && item.category !== category) return false;
-      const yr = Number(item.date.slice(0, 4));
+      const yr = item.covers;
       if (Number.isFinite(yr) && (yr < selectedEra.minYear || yr > selectedEra.maxYear)) return false;
       if (q) {
-        const hay = `${item.title} ${item.excerpt} ${item.category} ${item.date} ${item.keywords.join(" ")}`.toLowerCase();
+        const hay = `${item.title} ${item.excerpt} ${item.category} ${item.covers} ${item.keywords.join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -146,7 +146,7 @@ export function InsightsExplorer({
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <span className="absolute top-4 left-4 rounded-full bg-[#0e1925]/90 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#60c6f4] backdrop-blur-md">
-                FEATURED BRIEFING · {featured.date}
+                FEATURED BRIEFING · MARKET YEAR {featured.covers}
               </span>
             </div>
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6">
@@ -206,7 +206,7 @@ export function InsightsExplorer({
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 rounded-full bg-[#0e1925]/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-white backdrop-blur-md">
-                      {art.date.slice(0, 4)}
+                      {art.covers}
                     </span>
                   </div>
                   <div className="p-6">
@@ -222,7 +222,7 @@ export function InsightsExplorer({
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-t border-black/[0.06] px-6 py-4 text-xs font-medium text-[#0e1925]">
-                  <span className="font-mono text-[11px] text-[#64748b]">{art.date}</span>
+                  <span className="font-mono text-[11px] text-[#64748b]">Market year {art.covers}</span>
                   <span className="inline-flex items-center gap-1 transition-all group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
                     Read Briefing <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>

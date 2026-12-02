@@ -71,7 +71,7 @@ export function buildLlmsTxt() {
     ...developers.map((d) => link(d.name, `/developers/${d.slug}`, d.tagline)),
     "",
     ...(recentBriefings.length
-      ? ["## Recent Dubai Market Briefings & Research", ...recentBriefings.map((b) => link(`${b.title} (${b.date})`, `/insights/${b.slug}`, b.excerpt)), ""]
+      ? ["## Recent Dubai Market Briefings & Research", ...recentBriefings.map((b) => link(`${b.title} (published ${b.date})`, `/insights/${b.slug}`, b.excerpt)), ""]
       : []),
     "## Advisory Desk",
     ...team.map((m) => {
@@ -114,7 +114,7 @@ export function buildLlmsFullTxt() {
   if (INDEX_INSIGHTS_ARCHIVE) {
     out.push("# Dubai Real Estate Research Archive", "")
     for (const b of blogIndex.slice(0, 120)) {
-      out.push(`- [${b.title}](${u(`/insights/${b.slug}`)}) (${b.date} · ${b.category}): ${b.excerpt}`)
+      out.push(`- [${b.title}](${u(`/insights/${b.slug}`)}) (published ${b.date} · ${b.category}): ${b.excerpt}`)
     }
   }
   out.push("", "# Off-Plan Developments Tracked", "", ...projects.map((p) => `- ${p.name} by ${p.devName}, ${p.community}: ${u(`/off-plan/${p.slug}`)}`), "")

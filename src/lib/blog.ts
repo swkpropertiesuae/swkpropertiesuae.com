@@ -2,7 +2,7 @@ import era20232026Json from "@/data/blog-articles/era-2023-2026.json"
 import era20192022Json from "@/data/blog-articles/era-2019-2022.json"
 import era20142018Json from "@/data/blog-articles/era-2014-2018.json"
 import era20082013Json from "@/data/blog-articles/era-2008-2013.json"
-import { blogIndex, blogCategories, BLOG_ERAS, type BlogIndexEntry } from "@/lib/blog-index"
+import { blogIndex, blogCategories, BLOG_ERAS, ARCHIVE_PUBLISHED, coverageYear, type BlogIndexEntry } from "@/lib/blog-index"
 
 export { blogIndex, blogCategories, BLOG_ERAS, type BlogIndexEntry }
 
@@ -22,6 +22,8 @@ export interface BlogArticle {
   category: string
   date: string
   updatedAt: string
+  /** Market year the article covers; `date` is the real publish date. */
+  covers: number
   readTime: string
   image: string
   excerpt: string
@@ -156,8 +158,9 @@ function hydrateArticle(item: RawBlogItem, idx: number): BlogArticle {
     slug: item.slug,
     title: item.title,
     category: item.category,
-    date: item.date,
-    updatedAt: item.updated || item.date,
+    date: ARCHIVE_PUBLISHED,
+    updatedAt: ARCHIVE_PUBLISHED,
+    covers: coverageYear(item),
     readTime: item.readTime,
     image: normalizedImage,
     excerpt: cleanExcerpt,
