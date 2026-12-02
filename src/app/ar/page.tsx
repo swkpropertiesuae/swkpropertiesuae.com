@@ -93,28 +93,28 @@ export default function ArabicHomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden pt-14 pb-12 sm:pt-20">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8 text-center">
-          <p className="text-sm text-[#4a4d53]">
+          <p className="text-sm text-[#4a5768]">
             <Link href="/" hrefLang="en" className="underline underline-offset-4 hover:text-[#0e1925]">
               English
             </Link>
           </p>
-          <div className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/72 px-4 py-1.5 shadow-[0_8px_24px_rgba(24,22,18,0.08)] backdrop-blur-xl">
-            <span className="h-2 w-2 rounded-full bg-[#8a6a3c]" aria-hidden="true" />
-            <span className="text-xs font-semibold text-[#0e1925]">
+          <div className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/72 px-4 py-1.5 shadow-[0_8px_24px_rgba(12,56,96,0.08)] backdrop-blur-xl">
+            <span className="h-2 w-2 rounded-full bg-[#2a92ce]" aria-hidden="true" />
+            <span className="text-xs font-semibold text-[#0c233a]">
               وسيط عقاري مرخّص من مؤسسة التنظيم العقاري (ريرا) · رقم المكتب {ltr(SITE.orn)}
             </span>
           </div>
           <h1 className="mt-7 text-[42px] sm:text-[64px] md:text-[84px] font-bold leading-[1.15] text-[#0a1624]">
-            امتلك الأفق <span className="text-[#8a6a3c]">قبل أن يرتفع</span>
+            امتلك الأفق <span className="text-[#0f3457]">قبل أن يرتفع</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-[1.8] text-[#3a3d43]">
+          <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-[1.8] text-[#334155]">
             وساطة عقارية في شارع الشيخ زايد، دبي. نساعدك في شراء العقارات الجاهزة وعلى الخارطة، والإيجار، والتمويل العقاري،
             وإدارة العقارات في جميع أنحاء الإمارات.
           </p>
           <div className="mt-9">
             <HomeSearch locale="ar" />
           </div>
-          <p className="mt-3 text-xs text-[#6a6d73]">تفاصيل العقارات معروضة باللغة الإنجليزية.</p>
+          <p className="mt-3 text-xs text-[#687586]">تفاصيل العقارات معروضة باللغة الإنجليزية.</p>
         </div>
       </section>
 
@@ -126,11 +126,11 @@ export default function ArabicHomePage() {
             <Link
               key={title}
               href={href}
-              className="group rounded-2xl border border-white/85 bg-white/86 p-6 shadow-[0_14px_40px_rgba(24,22,18,0.08)] backdrop-blur-xl transition-transform hover:-translate-y-1"
+              className="group rounded-2xl border border-white/85 bg-white/86 p-6 shadow-[0_14px_40px_rgba(12,56,96,0.08)] backdrop-blur-xl transition-transform hover:-translate-y-1"
             >
-              <Icon className="h-6 w-6 text-[#8a6a3c]" aria-hidden="true" />
+              <Icon className="h-6 w-6 text-[#2a92ce]" aria-hidden="true" />
               <h3 className="mt-4 text-lg font-semibold text-[#0e1925]">{title}</h3>
-              <p className="mt-2 text-[15px] leading-[1.8] text-[#4a4d53]">{text}</p>
+              <p className="mt-2 text-[15px] leading-[1.8] text-[#4a5768]">{text}</p>
             </Link>
           ))}
         </div>
@@ -162,7 +162,7 @@ export default function ArabicHomePage() {
           ].map(({ d, title, scope, msg }) => (
             <div key={title} className="rounded-2xl border border-black/[0.08] bg-white p-6">
               <h3 className="text-lg font-semibold text-[#0e1925]">{title}</h3>
-              <p className="mt-1 text-sm text-[#4a4d53]">{scope}</p>
+              <p className="mt-1 text-sm text-[#4a5768]">{scope}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={`${d.whatsappUrl}?text=${msg}`}
@@ -182,7 +182,7 @@ export default function ArabicHomePage() {
             </div>
           ))}
         </div>
-        <p className="mt-5 text-sm text-[#4a4d53]">
+        <p className="mt-5 text-sm text-[#4a5768]">
           ساعات العمل: الاثنين إلى الجمعة 10:00 – 19:00 · السبت 10:00 – 16:00 · الأحد مغلق (بتوقيت الإمارات).{" "}
           <Link href="/ar/contact" className="font-semibold text-[#0e1925] underline underline-offset-4">
             كل طرق التواصل
@@ -197,7 +197,7 @@ export default function ArabicHomePage() {
           {FAQS.map((f) => (
             <details key={f.q} className="group p-5">
               <summary className="cursor-pointer list-none text-[17px] font-semibold text-[#0e1925]">{f.q}</summary>
-              <p className="mt-3 text-[15px] leading-[1.9] text-[#4a4d53]">{f.a}</p>
+              <p className="mt-3 text-[15px] leading-[1.9] text-[#4a5768]">{f.a}</p>
             </details>
           ))}
         </div>

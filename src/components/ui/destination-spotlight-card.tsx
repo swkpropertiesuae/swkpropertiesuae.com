@@ -31,7 +31,7 @@ export function DestinationSpotlightCard({
   description,
   image,
   href,
-  gradientClass = "from-[#e8dcc3] via-[#ffffff] to-[#e8dcc3]",
+  gradientClass = "from-[#60c6f4] via-[#bae6fd] to-[#60c6f4]",
   className,
 }: DestinationSpotlightProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -42,7 +42,7 @@ export function DestinationSpotlightCard({
       href={href}
       onFocus={() => setIsHovered(true)}
       onBlur={() => setIsHovered(false)}
-      className={cn("block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8dcc3] rounded-[2rem]", className)}
+      className={cn("block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60c6f4] rounded-[2rem]", className)}
     >
       <motion.div
         className="relative flex h-full min-h-[470px] w-full flex-col justify-between overflow-hidden rounded-[2rem] border border-white/15 bg-[#08121e]/92 p-4 shadow-[0_30px_70px_-18px_rgba(6,18,32,0.55)] backdrop-blur-xl transition-colors"
@@ -55,7 +55,7 @@ export function DestinationSpotlightCard({
             ? undefined
             : {
                 scale: 1.018,
-                borderColor: "rgba(232,220,195, 0.45)",
+                borderColor: "rgba(96, 198, 244, 0.45)",
                 boxShadow: "0 36px 78px -15px rgba(8, 25, 44, 0.72)",
               }
         }
@@ -70,7 +70,7 @@ export function DestinationSpotlightCard({
               transition={{ type: "spring", stiffness: 300 }}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white"
             >
-              <Compass className="h-4 w-4 text-[#e8dcc3]" />
+              <Compass className="h-4 w-4 text-[#60c6f4]" />
             </motion.div>
             <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/75">
               {developer}
@@ -78,13 +78,13 @@ export function DestinationSpotlightCard({
           </div>
 
           <motion.div
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8dcc3] text-[#08121e] shadow-[0_0_20px_rgba(232,220,195,0.45)]"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#60c6f4] text-[#08121e] shadow-[0_0_20px_rgba(96,198,244,0.45)]"
             animate={{
               scale: isHovered ? 1.1 : 1,
-              backgroundColor: isHovered ? "#e8dcc3" : "#e8dcc3",
+              backgroundColor: isHovered ? "#60c6f4" : "#60c6f4",
               boxShadow: isHovered
-                ? "0 0 24px rgba(232,220,195, 0.7)"
-                : "0 0 18px rgba(232,220,195, 0.45)",
+                ? "0 0 24px rgba(96, 198, 244, 0.7)"
+                : "0 0 18px rgba(96, 198, 244, 0.45)",
             }}
             transition={{ duration: 0.25 }}
           >

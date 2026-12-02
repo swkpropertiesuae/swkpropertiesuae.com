@@ -84,9 +84,9 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
 
       {/* 2. Interactive Master-Developer Spotlight Stage */}
       {activeSpotlight ? (
-        <div className="rounded-[30px] border border-white/85 bg-white/84 p-6 sm:p-8 shadow-[0_24px_64px_rgba(24,22,18,0.11)] backdrop-blur-2xl">
+        <div className="rounded-[30px] border border-white/85 bg-white/84 p-6 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.11)] backdrop-blur-2xl">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.06] pb-5">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3c]">
+            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2a92ce]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>FEATURED MASTER-DEVELOPER SPOTLIGHT</span>
             </div>
@@ -101,7 +101,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                     className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                       isSelected
                         ? "text-white"
-                        : "border border-black/10 bg-white text-[#4b4e54] hover:border-[#0e1925] hover:text-[#0e1925]"
+                        : "border border-black/10 bg-white text-[#475569] hover:border-[#0e1925] hover:text-[#0e1925]"
                     }`}
                   >
                     {isSelected && (
@@ -127,7 +127,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
             >
-              <div className="lg:col-span-4 flex flex-col items-center justify-center rounded-2xl border border-black/[0.06] bg-gradient-to-br from-[#fdfcfa] via-white to-[#f7f5f0] p-10 min-h-[200px]">
+              <div className="lg:col-span-4 flex flex-col items-center justify-center rounded-2xl border border-black/[0.06] bg-gradient-to-br from-[#fafdff] via-white to-[#f2f8fc] p-10 min-h-[200px]">
                 {activeSpotlight.logo ? (
                   <img
                     src={activeSpotlight.logo}
@@ -139,7 +139,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                     {activeSpotlight.name}
                   </span>
                 )}
-                <span className="mt-5 rounded-full bg-[#0e1925] px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e8dcc3]">
+                <span className="mt-5 rounded-full bg-[#0e1925] px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#60c6f4]">
                   {activeSpotlight.emirate} · {activeSpotlight.knownFor}
                 </span>
               </div>
@@ -148,7 +148,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                 <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
                   {activeSpotlight.name}
                 </h2>
-                <p className="text-sm sm:text-base leading-relaxed text-[#4b4e54]">
+                <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
                   {activeSpotlight.tagline}
                 </p>
 
@@ -156,9 +156,9 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                   {activeSpotlight.flagshipAreas.slice(0, 5).map((area) => (
                     <span
                       key={area}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-[#3a3d43]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-[#334155]"
                     >
-                      <MapPin className="h-3 w-3 text-[#8a6a3c]" />
+                      <MapPin className="h-3 w-3 text-[#1c75ab]" />
                       {area}
                     </span>
                   ))}
@@ -167,13 +167,13 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                 <div className="flex flex-wrap items-center gap-4 pt-3">
                   <Link
                     href={`/developers/${activeSpotlight.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0e1925] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#8a6a3c] hover:shadow-lg"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0e1925] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a92ce] hover:shadow-lg"
                   >
                     <span>Explore {activeSpotlight.name} Portfolio</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#6b6e74]">
-                    <Building2 className="h-3.5 w-3.5 text-[#8a6a3c]" />
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#64748b]">
+                    <Building2 className="h-3.5 w-3.5 text-[#1c75ab]" />
                     HQ: {activeSpotlight.headquarters}
                   </span>
                 </div>
@@ -197,7 +197,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                 className={`relative cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                   active
                     ? "text-white"
-                    : "border border-white/85 bg-white/82 text-[#3a3d43] shadow-xs backdrop-blur-xl hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
+                    : "border border-white/85 bg-white/82 text-[#334155] shadow-xs backdrop-blur-xl hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
                 }`}
               >
                 {active && (
@@ -214,14 +214,14 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
         </div>
 
         <div className="mx-auto mt-6 max-w-xl relative">
-          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#6b6e74]" />
+          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Nakheel, Binghatti, Emaar, DAMAC, Azizi, Sobha, Omniyat, Aldar..."
             aria-label="Search UAE developers"
-            className="w-full rounded-full border border-white/85 bg-white/86 backdrop-blur-xl shadow-[0_12px_32px_rgba(24,22,18,0.08)] py-3.5 pr-5 pl-11 text-sm text-[#0e1925] placeholder:text-[#a0a2a6] focus:border-[#0e1925] focus:bg-white focus:outline-none"
+            className="w-full rounded-full border border-white/85 bg-white/86 backdrop-blur-xl shadow-[0_12px_32px_rgba(12,56,96,0.08)] py-3.5 pr-5 pl-11 text-sm text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -229,7 +229,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
         {filtered.length === 0 ? (
           <div className="mt-10 rounded-3xl border border-white/85 bg-white/84 p-12 text-center backdrop-blur-xl">
             <h3 className="text-xl font-medium text-[#0e1925]">No developers match your filter</h3>
-            <p className="mt-2 text-sm text-[#4b4e54]">
+            <p className="mt-2 text-sm text-[#475569]">
               Try resetting your search or switching to All UAE Developers.
             </p>
             <button
@@ -238,7 +238,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                 setActiveTab("All");
                 setQuery("");
               }}
-              className="mt-5 cursor-pointer rounded-full bg-[#0e1925] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#8a6a3c]"
+              className="mt-5 cursor-pointer rounded-full bg-[#0e1925] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#2a92ce]"
             >
               Reset Filter
             </button>
@@ -268,7 +268,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                     className="group flex h-full flex-col justify-between"
                   >
                     <div>
-                      <div className="relative flex h-44 w-full items-center justify-center overflow-hidden border-b border-black/[0.06] bg-gradient-to-br from-[#fdfcfa] via-white to-[#f7f5f0] px-8">
+                      <div className="relative flex h-44 w-full items-center justify-center overflow-hidden border-b border-black/[0.06] bg-gradient-to-br from-[#fafdff] via-white to-[#f2f8fc] px-8">
                         <div
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-arch-grid-fade opacity-50"
@@ -276,7 +276,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                         <span className="absolute top-3.5 left-3.5 rounded-full bg-[#0e1925] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
                           {dev.emirate}
                         </span>
-                        <span className="absolute top-3.5 right-3.5 rounded-full border border-black/10 bg-white/95 px-3 py-1 text-[10px] font-medium text-[#4b4e54]">
+                        <span className="absolute top-3.5 right-3.5 rounded-full border border-black/10 bg-white/95 px-3 py-1 text-[10px] font-medium text-[#475569]">
                           {dev.knownFor}
                         </span>
 
@@ -288,17 +288,17 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                             className="relative z-10 mt-5 max-h-16 max-w-[190px] object-contain transition-transform duration-300 group-hover:scale-110"
                           />
                         ) : (
-                          <span className="relative z-10 mt-5 text-2xl font-medium tracking-[-0.035em] text-[#0e1925] transition-colors group-hover:text-[#8a6a3c]">
+                          <span className="relative z-10 mt-5 text-2xl font-medium tracking-[-0.035em] text-[#0e1925] transition-colors group-hover:text-[#2a92ce]">
                             {dev.name}
                           </span>
                         )}
                       </div>
 
                       <div className="p-6">
-                        <h3 className="text-xl font-medium tracking-[-0.025em] text-[#0e1925] transition-colors group-hover:text-[#8a6a3c]">
+                        <h3 className="text-xl font-medium tracking-[-0.025em] text-[#0e1925] transition-colors group-hover:text-[#2a92ce]">
                           {dev.name}
                         </h3>
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4b4e54]">
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#475569]">
                           {dev.tagline}
                         </p>
 
@@ -307,7 +307,7 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                             {dev.flagshipAreas.slice(0, 3).map((area) => (
                               <span
                                 key={area}
-                                className="rounded-full border border-black/[0.06] bg-[#f8fafc] px-2.5 py-1 text-[10.5px] font-medium text-[#4b4e54] transition-colors group-hover:border-[#8a6a3c]/25"
+                                className="rounded-full border border-black/[0.06] bg-[#f8fafc] px-2.5 py-1 text-[10.5px] font-medium text-[#475569] transition-colors group-hover:border-[#1c75ab]/25"
                               >
                                 {area}
                               </span>
@@ -318,8 +318,8 @@ export function DevelopersDirectory({ developers }: { developers: Developer[] })
                     </div>
 
                     <div className="flex items-center justify-between border-t border-black/[0.06] px-6 py-4 text-xs font-medium text-[#0e1925]">
-                      <span className="text-[#6b6e74]">{dev.headquarters}</span>
-                      <span className="inline-flex items-center gap-1 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#8a6a3c]">
+                      <span className="text-[#64748b]">{dev.headquarters}</span>
+                      <span className="inline-flex items-center gap-1 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
                         Explore Projects <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
                     </div>

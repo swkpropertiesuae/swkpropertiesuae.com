@@ -132,7 +132,7 @@ export function HoverExpand({
             className={cn(
               "relative min-h-0 flex-1 overflow-hidden rounded-2xl border bg-[#101c2b] text-left transition-colors",
               isHorizontal ? "min-w-[64px]" : "min-h-[56px] w-full",
-              isActive ? "border-[#e8dcc3]/60" : "border-white/15"
+              isActive ? "border-[#60c6f4]/60" : "border-white/15"
             )}
             initial={false}
             key={item.id}
@@ -158,7 +158,7 @@ export function HoverExpand({
               onClick={() => setActive(index)}
               onFocus={() => setActive(index)}
               onKeyDown={(event) => handleKeyDown(event as unknown as KeyboardEvent<HTMLDivElement>, index)}
-              className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e8dcc3]"
+              className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#60c6f4]"
             />
             {item.image ? (
               <img
@@ -200,7 +200,7 @@ export function HoverExpand({
               >
                 <div className="min-w-0">
                   {isActive && item.tag ? (
-                    <span className="mb-1 inline-block text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e8dcc3]">
+                    <span className="mb-1 inline-block text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-[#60c6f4]">
                       {item.tag}
                     </span>
                   ) : null}
@@ -215,7 +215,7 @@ export function HoverExpand({
                 </div>
 
                 {!isActive && isMobileViewport ? (
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-[#e8dcc3]">
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-[#60c6f4]">
                     Tap +
                   </span>
                 ) : null}
@@ -223,7 +223,7 @@ export function HoverExpand({
                 {isActive && item.href ? (
                   <Link
                     href={item.href}
-                    className="pointer-events-auto relative z-30 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a1624] transition-colors hover:bg-[#e8dcc3]"
+                    className="pointer-events-auto relative z-30 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a1624] transition-colors hover:bg-[#60c6f4]"
                   >
                     <span>Explore</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

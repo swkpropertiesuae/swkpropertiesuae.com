@@ -52,17 +52,17 @@ export default function ContactPage() {
         ]}
       />
 
-      {/* Avenlo 2-Column Contact Split: Left #f2efe8 THE OFFICE + Right Crisp Form */}
+      {/* Avenlo 2-Column Contact Split: Left #EEF4F9 THE OFFICE + Right Crisp Form */}
       <section className="mx-auto max-w-[1260px] px-4 py-16 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
           {/* Left Column: THE OFFICE Card + Office Photo + Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-black/[0.06] bg-[#f2efe8] p-7 sm:p-8 space-y-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7b7d82]">
+            <div className="rounded-2xl border border-black/[0.06] bg-[#eef4f9] p-7 sm:p-8 space-y-6">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
                 THE OFFICE
               </p>
 
-              <div className="space-y-4 text-sm text-[#45484e]">
+              <div className="space-y-4 text-sm text-[#44515f]">
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0e1925]" />
                   <div>
@@ -77,19 +77,19 @@ export default function ContactPage() {
                     <div key={k} className="flex items-start gap-3">
                       <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0e1925]" />
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">
+                        <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">
                           {d.label} · <span className="normal-case tracking-normal">{d.scope}</span>
                         </p>
                         <div className="mt-0.5 flex flex-wrap items-center gap-2">
                           <a href={`tel:${d.phoneRaw}`} className="font-medium text-[#0e1925] hover:underline">
                             {d.phone}
                           </a>
-                          <span className="text-[#d8d2c7]">·</span>
+                          <span className="text-[#c8d3de]">·</span>
                           <a
                             href={d.whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-[#8a6a3c] hover:underline"
+                            className="inline-flex items-center gap-1 font-medium text-[#2a92ce] hover:underline"
                           >
                             <WhatsAppIcon className="h-3.5 w-3.5" />
                             WhatsApp
@@ -103,19 +103,19 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0e1925]" />
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#7b7d82]">
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">
                       UK &amp; International Advisory · <span className="normal-case tracking-normal">Mohammed Islam (Rex)</span>
                     </p>
                     <div className="mt-0.5 flex flex-wrap items-center gap-2">
                       <a href={`tel:${SITE.ukAdvisoryPhoneRaw}`} className="font-medium text-[#0e1925] hover:underline">
                         {SITE.ukAdvisoryPhone}
                       </a>
-                      <span className="text-[#d8d2c7]">·</span>
+                      <span className="text-[#c8d3de]">·</span>
                       <a
                         href={SITE.ukAdvisoryWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-[#8a6a3c] hover:underline"
+                        className="inline-flex items-center gap-1 font-medium text-[#2a92ce] hover:underline"
                       >
                         <WhatsAppIcon className="h-3.5 w-3.5" />
                         WhatsApp
@@ -144,22 +144,22 @@ export default function ContactPage() {
               </div>
 
               <div className="border-t border-black/[0.08] pt-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7b7d82]">Follow SWK</p>
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">Follow SWK</p>
                 <SocialIconRow
                   className="mt-2.5"
-                  buttonClassName="border border-black/10 bg-white text-[#0e1925] hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#e8dcc3]"
+                  buttonClassName="border border-black/10 bg-white text-[#0e1925] hover:border-[#0e1925] hover:bg-[#0e1925] hover:text-[#60c6f4]"
                 />
               </div>
 
-              <div className="border-t border-black/[0.08] pt-5 flex items-center gap-2 text-xs text-[#4a4d53]">
-                <ShieldCheck className="h-4 w-4 text-[#8a6a3c]" />
+              <div className="border-t border-black/[0.08] pt-5 flex items-center gap-2 text-xs text-[#4a5768]">
+                <ShieldCheck className="h-4 w-4 text-[#2a92ce]" />
                 <span>
                   <strong className="font-medium text-[#0e1925]">{SITE.legalName}</strong> · RERA ORN {SITE.reraOrn}
                 </span>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)]">
+            <div className="overflow-hidden rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)]">
               <img
                 src="/img/about/contact-reception.webp"
                 alt="SWK Properties Private Advisory Suite, 25th Floor, Al Saqr Building"
@@ -169,7 +169,7 @@ export default function ContactPage() {
               <div className="divide-y divide-black/[0.06] px-5 py-3 text-xs">
                 {CORRIDOR_TIMES.map((c) => (
                   <div key={c.destination} className="flex items-center justify-between py-2.5">
-                    <span className="text-[#4a4d53]">{c.destination}</span>
+                    <span className="text-[#4a5768]">{c.destination}</span>
                     <span className="font-mono font-medium text-[#0e1925]">{c.time}</span>
                   </div>
                 ))}

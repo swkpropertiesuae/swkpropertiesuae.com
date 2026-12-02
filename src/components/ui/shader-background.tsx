@@ -285,8 +285,7 @@ void main() {
 `
 
 const UNIFORMS = {
-  // Ivory · porcelain · champagne, with one soft mist-blue so the brand blue reads as ambience, not paint.
-  colors: [[1,1,1],[0.9686,0.9569,0.9333],[0.7843,0.8471,0.8941],[0.8902,0.8510,0.7843],[0.9686,0.9569,0.9333],[0.9686,0.9569,0.9333],[0.9686,0.9569,0.9333],[0.9686,0.9569,0.9333]] as [number, number, number][],
+  colors: [[1,1,1],[0.8471,0.9451,0.9922],[0.1098,0.4588,0.6706],[0.1647,0.5725,0.8078],[0.3765,0.7765,0.9569],[0.3765,0.7765,0.9569],[0.3765,0.7765,0.9569],[0.3765,0.7765,0.9569]] as [number, number, number][],
   colorCount: 4,
   scale: 1.300,
   intensity: 0.560,

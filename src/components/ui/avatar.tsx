@@ -54,7 +54,7 @@ export function AvatarFallback({
     <span
       data-slot="avatar-fallback"
       className={cn(
-        "flex h-full w-full items-center justify-center rounded-full bg-[#0e1925] text-xs font-semibold text-white",
+        "flex h-full w-full items-center justify-center rounded-full bg-[#0c233a] text-xs font-semibold text-white",
         className
       )}
       {...props}

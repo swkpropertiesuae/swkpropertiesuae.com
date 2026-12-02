@@ -92,7 +92,7 @@ export function HomeSearch({ locale = "en" }: { locale?: Locale }) {
       onSubmit={submit}
       role="search"
       aria-label={t.form}
-      className="mx-auto w-full max-w-4xl rounded-2xl border border-white/85 bg-white/86 p-3 text-start shadow-[0_18px_48px_rgba(24,22,18,0.12)] backdrop-blur-xl sm:p-4"
+      className="mx-auto w-full max-w-4xl rounded-2xl border border-white/85 bg-white/86 p-3 text-start shadow-[0_18px_48px_rgba(12,56,96,0.12)] backdrop-blur-xl sm:p-4"
     >
       <div role="tablist" aria-label={t.tablist} className="flex gap-1 rounded-xl bg-[#f1f4f7] p-1">
         {TABS.map((t) => (
@@ -103,7 +103,7 @@ export function HomeSearch({ locale = "en" }: { locale?: Locale }) {
             aria-selected={purpose === t.id}
             onClick={() => choosePurpose(t.id)}
             className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-              purpose === t.id ? "bg-[#0e1925] text-white" : "text-[#4a4d53] hover:text-[#0e1925]"
+              purpose === t.id ? "bg-[#0e1925] text-white" : "text-[#4a5768] hover:text-[#0e1925]"
             }`}
           >
             {t.label}
@@ -142,7 +142,7 @@ export function HomeSearch({ locale = "en" }: { locale?: Locale }) {
 
         <button
           type="submit"
-          className="col-span-2 sm:col-span-1 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0e1925] px-6 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#8a6a3c]"
+          className="col-span-2 sm:col-span-1 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0e1925] px-6 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#2a92ce]"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           {t.search}

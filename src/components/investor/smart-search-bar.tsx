@@ -52,10 +52,10 @@ export function SmartSearchBar({
         className={`flex items-center gap-2 rounded-2xl border p-2 pl-4 ${
           dark
             ? "border-white/15 bg-white/10 backdrop-blur-xl"
-            : "border-white/80 bg-white/85 shadow-[0_14px_40px_rgba(24,22,18,0.08)] backdrop-blur-xl"
+            : "border-white/80 bg-white/85 shadow-[0_14px_40px_rgba(12,56,96,0.08)] backdrop-blur-xl"
         }`}
       >
-        <Sparkles className={`h-4 w-4 shrink-0 ${dark ? "text-[#e8dcc3]" : "text-[#8a6a3c]"}`} aria-hidden />
+        <Sparkles className={`h-4 w-4 shrink-0 ${dark ? "text-[#60c6f4]" : "text-[#2a92ce]"}`} aria-hidden />
         <label htmlFor="smart-search" className="sr-only">
           Describe the property you want
         </label>
@@ -67,7 +67,7 @@ export function SmartSearchBar({
           onChange={(e) => setText(e.target.value)}
           placeholder="Describe it: “2-bed waterfront apartment under AED 3.2M with payment plan”"
           className={`min-w-0 flex-1 bg-transparent py-2 text-sm focus:outline-none ${
-            dark ? "text-white placeholder:text-white/50" : "text-[#0e1925] placeholder:text-[#a2a3a6]"
+            dark ? "text-white placeholder:text-white/50" : "text-[#0e1925] placeholder:text-[#9ba7b4]"
           }`}
         />
         <button
@@ -82,12 +82,12 @@ export function SmartSearchBar({
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs sm:justify-start">
         {chips && chips.length > 0 ? (
           <>
-            <span className={dark ? "text-white/60" : "text-[#7b7d82]"}>Understood:</span>
+            <span className={dark ? "text-white/60" : "text-[#7a8797]"}>Understood:</span>
             {chips.map((c) => (
               <span
                 key={c}
                 className={`rounded-full px-2.5 py-1 font-medium ${
-                  dark ? "bg-white/10 text-white" : "bg-[#f3ede1] text-[#0e1925]"
+                  dark ? "bg-white/10 text-white" : "bg-[#e6f4fc] text-[#0e1925]"
                 }`}
               >
                 {c}
@@ -95,12 +95,12 @@ export function SmartSearchBar({
             ))}
           </>
         ) : chips ? (
-          <span className={dark ? "text-white/60" : "text-[#7b7d82]"}>
+          <span className={dark ? "text-white/60" : "text-[#7a8797]"}>
             Searching listing titles for your words — try adding beds, budget or a community.
           </span>
         ) : (
           <>
-            <span className={dark ? "text-white/60" : "text-[#7b7d82]"}>Try:</span>
+            <span className={dark ? "text-white/60" : "text-[#7a8797]"}>Try:</span>
             {EXAMPLES.slice(0, maxExamples).map((ex) => (
               <button
                 key={ex}
@@ -112,7 +112,7 @@ export function SmartSearchBar({
                 className={`cursor-pointer rounded-full border px-2.5 py-1 ${
                   dark
                     ? "border-white/15 text-white/80 hover:bg-white/10"
-                    : "border-black/10 bg-white text-[#4a4d53] hover:border-[#0e1925] hover:text-[#0e1925]"
+                    : "border-black/10 bg-white text-[#4a5768] hover:border-[#0e1925] hover:text-[#0e1925]"
                 }`}
               >
                 {ex}

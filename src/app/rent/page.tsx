@@ -80,7 +80,7 @@ export default function RentPage() {
                 muted="registered contracts"
                 size="md"
               />
-              <p className="text-sm leading-relaxed text-[#4a4d53]">
+              <p className="text-sm leading-relaxed text-[#4a5768]">
                 Whether relocating to Dubai or letting a newly handed-over apartment, our leasing desk coordinates curated viewings, unified RERA tenancy contracts, Ejari filing, and DEWA utility setup.
               </p>
               <div className="grid grid-cols-2 gap-4">
@@ -90,9 +90,9 @@ export default function RentPage() {
                   { v: "Ejari", l: "Official DLD Registration" },
                   { v: "RERA", l: "Renewal Index Checked" },
                 ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-5">
+                  <div key={m.l} className="rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5">
                     <p className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">{m.v}</p>
-                    <p className="mt-1 text-xs text-[#6a6d73]">{m.l}</p>
+                    <p className="mt-1 text-xs text-[#687586]">{m.l}</p>
                   </div>
                 ))}
               </div>

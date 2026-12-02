@@ -76,7 +76,7 @@ export function SplitHeading({
         <span
           className={cn(
             inline ? "inline ml-2" : "block",
-            tone === "dark" ? "text-[#a0a2a6]" : "text-[#4b4e54]"
+            tone === "dark" ? "text-[#94a3b8]" : "text-[#475569]"
           )}
         >
           {muted}
@@ -125,7 +125,7 @@ function ScrollWord({
   return (
     <>
       <span className="relative mr-[0.26em] inline-block">
-        <span className="text-[#7b7d82]/45" aria-hidden="true">
+        <span className="text-[#7a8797]/45" aria-hidden="true">
           {word}
         </span>
         <motion.span
@@ -193,11 +193,11 @@ export function LiveStatusDot({
 }) {
   const dotColor =
     tone === "launch"
-      ? "bg-[#e8dcc3]"
+      ? "bg-[#60c6f4]"
       : tone === "sale"
-      ? "bg-[#8a6a3c]"
+      ? "bg-[#2a92ce]"
       : tone === "offer"
-      ? "bg-[#e8dcc3]"
+      ? "bg-[#60c6f4]"
       : "bg-[#dc2626]";
 
   return (

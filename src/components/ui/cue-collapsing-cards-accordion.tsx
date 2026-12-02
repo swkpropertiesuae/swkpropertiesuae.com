@@ -83,7 +83,7 @@ export function CollapsingCards({
                 aria-expanded={isActive}
                 aria-label={`Expand ${c.title}`}
                 onClick={() => setActiveIdx(c.idx)}
-                className="absolute inset-0 z-[1] cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#e8dcc3]"
+                className="absolute inset-0 z-[1] cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#60c6f4]"
               />
               <img
                 src={c.img}

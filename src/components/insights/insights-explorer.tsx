@@ -54,11 +54,11 @@ export function InsightsExplorer({
   return (
     <section className="mx-auto max-w-[1260px] px-4 py-14 sm:px-8 space-y-10">
       {/* Interactive Frosted-Glass Filter, Search & Era Timeline Deck */}
-      <div className="rounded-[28px] border border-white/85 bg-white/84 p-5 sm:p-7 shadow-[0_20px_54px_rgba(24,22,18,0.09)] backdrop-blur-2xl space-y-5">
+      <div className="rounded-[28px] border border-white/85 bg-white/84 p-5 sm:p-7 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-5">
         {/* Search + Era Scrubber Row */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-center">
           <div className="relative lg:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#6b6e74]" />
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
             <input
               type="search"
               value={query}
@@ -68,13 +68,13 @@ export function InsightsExplorer({
               }}
               placeholder="Search Palm Jebel Ali, Blue Line Metro, Golden Visa, DLD, JVC..."
               aria-label="Search Dubai real estate briefings"
-              className="w-full rounded-full border border-black/10 bg-white py-3 pr-5 pl-11 text-sm text-[#0e1925] placeholder:text-[#a0a2a6] focus:border-[#0e1925] focus:outline-none"
+              className="w-full rounded-full border border-black/10 bg-white py-3 pr-5 pl-11 text-sm text-[#0e1925] placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:outline-none"
             />
           </div>
 
           <div className="lg:col-span-7 flex flex-wrap items-center gap-1.5 lg:justify-end">
-            <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b6e74]">
-              <Calendar className="h-3.5 w-3.5 text-[#8a6a3c]" />
+            <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#64748b]">
+              <Calendar className="h-3.5 w-3.5 text-[#1c75ab]" />
               ERA:
             </span>
             {BLOG_ERAS.map((era) => {
@@ -90,7 +90,7 @@ export function InsightsExplorer({
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                     active
                       ? "bg-[#0e1925] text-white shadow-sm"
-                      : "border border-black/10 bg-white text-[#4b4e54] hover:border-[#0e1925] hover:text-[#0e1925]"
+                      : "border border-black/10 bg-white text-[#475569] hover:border-[#0e1925] hover:text-[#0e1925]"
                   }`}
                 >
                   {era.label}
@@ -115,7 +115,7 @@ export function InsightsExplorer({
                 className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                   active
                     ? "text-white"
-                    : "border border-black/[0.08] bg-white/90 text-[#3a3d43] hover:border-[#0e1925] hover:text-[#0e1925]"
+                    : "border border-black/[0.08] bg-white/90 text-[#334155] hover:border-[#0e1925] hover:text-[#0e1925]"
                 }`}
               >
                 {active && (
@@ -139,33 +139,33 @@ export function InsightsExplorer({
             href={`/insights/${featured.slug}`}
             className="group grid grid-cols-1 overflow-hidden lg:grid-cols-12"
           >
-            <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] lg:col-span-6 overflow-hidden bg-[#f3efe7]">
+            <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] lg:col-span-6 overflow-hidden bg-[#e7f2f9]">
               <img
                 src={featured.image}
                 alt={featured.title}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <span className="absolute top-4 left-4 rounded-full bg-[#0e1925]/90 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e8dcc3] backdrop-blur-md">
+              <span className="absolute top-4 left-4 rounded-full bg-[#0e1925]/90 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#60c6f4] backdrop-blur-md">
                 FEATURED BRIEFING · MARKET YEAR {featured.covers}
               </span>
             </div>
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3c]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c75ab]">
                   {featured.category} · {featured.readTime}
                 </p>
-                <h2 className="mt-3 text-2xl sm:text-3xl font-medium leading-[1.15] tracking-[-0.03em] text-[#0e1925] transition-colors group-hover:text-[#8a6a3c]">
+                <h2 className="mt-3 text-2xl sm:text-3xl font-medium leading-[1.15] tracking-[-0.03em] text-[#0e1925] transition-colors group-hover:text-[#2a92ce]">
                   {featured.title}
                 </h2>
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#4b4e54]">
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#475569]">
                   {featured.excerpt}
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between border-t border-black/[0.06] pt-5 text-xs font-semibold text-[#0e1925]">
-                <span className="font-mono uppercase tracking-[0.14em] text-[#6b6e74]">
+                <span className="font-mono uppercase tracking-[0.14em] text-[#64748b]">
                   Sheikh Zayed Road Research Desk
                 </span>
-                <span className="inline-flex items-center gap-1.5 transition-all group-hover:translate-x-0.5 group-hover:text-[#8a6a3c]">
+                <span className="inline-flex items-center gap-1.5 transition-all group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
                   Read Full Briefing <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>
@@ -178,13 +178,13 @@ export function InsightsExplorer({
       {gridItems.length === 0 ? (
         <div className="rounded-3xl border border-white/85 bg-white/84 p-12 text-center backdrop-blur-xl">
           <h3 className="text-xl font-medium text-[#0e1925]">No briefings match that filter</h3>
-          <p className="mt-2 text-sm text-[#4b4e54]">
+          <p className="mt-2 text-sm text-[#475569]">
             Try broadening your era or keyword search across our Dubai real estate archive.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 cursor-pointer rounded-full bg-[#0e1925] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#8a6a3c]"
+            className="mt-5 cursor-pointer rounded-full bg-[#0e1925] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#2a92ce]"
           >
             Reset Filters
           </button>
@@ -198,7 +198,7 @@ export function InsightsExplorer({
                 className="group flex h-full flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f3efe7]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e7f2f9]">
                     <img
                       src={art.image}
                       alt={art.title}
@@ -210,20 +210,20 @@ export function InsightsExplorer({
                     </span>
                   </div>
                   <div className="p-6">
-                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#8a6a3c]">
+                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1c75ab]">
                       {art.category} · {art.readTime}
                     </p>
-                    <h3 className="mt-2.5 text-[19px] font-medium leading-[1.25] tracking-[-0.025em] text-[#0e1925] transition-colors group-hover:text-[#8a6a3c]">
+                    <h3 className="mt-2.5 text-[19px] font-medium leading-[1.25] tracking-[-0.025em] text-[#0e1925] transition-colors group-hover:text-[#2a92ce]">
                       {art.title}
                     </h3>
-                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#4b4e54]">
+                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#475569]">
                       {art.excerpt}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-t border-black/[0.06] px-6 py-4 text-xs font-medium text-[#0e1925]">
-                  <span className="font-mono text-[11px] text-[#6b6e74]">Market year {art.covers}</span>
-                  <span className="inline-flex items-center gap-1 transition-all group-hover:translate-x-0.5 group-hover:text-[#8a6a3c]">
+                  <span className="font-mono text-[11px] text-[#64748b]">Market year {art.covers}</span>
+                  <span className="inline-flex items-center gap-1 transition-all group-hover:translate-x-0.5 group-hover:text-[#2a92ce]">
                     Read Briefing <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

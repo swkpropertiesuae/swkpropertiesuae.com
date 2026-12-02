@@ -75,18 +75,18 @@ export function Faq({
             <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
               <SectionEyebrow>{eyebrow}</SectionEyebrow>
               <SplitHeading primary={primary} muted={muted} className="mt-5" />
-              <p className="mt-6 max-w-md text-[15px] leading-[1.62] text-[#3a3d43]">
+              <p className="mt-6 max-w-md text-[15px] leading-[1.62] text-[#334155]">
                 Every answer is grounded in Dubai Land Department (DLD) &amp; RERA procedures. Need building-specific guidance? Call our Sales Desk (off-plan, secondary, handover &amp; mortgages) on{" "}
                 <a
                   href={`tel:${SITE.salesPhoneRaw}`}
-                  className="font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#8a6a3c]"
+                  className="font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#2a92ce]"
                 >
                   {SITE.salesPhone}
                 </a>{" "}
                 or our Leasing &amp; General Desk on{" "}
                 <a
                   href={`tel:${SITE.phoneRaw}`}
-                  className="font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#8a6a3c]"
+                  className="font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#2a92ce]"
                 >
                   {SITE.phone}
                 </a>
@@ -94,12 +94,12 @@ export function Faq({
               </p>
 
               {/* Quick AEO Direct Assurance Card */}
-              <div className="mt-7 rounded-2xl border border-white/85 bg-white/84 p-5 shadow-[0_14px_38px_rgba(24,22,18,0.08)] backdrop-blur-xl">
-                <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3c]">
+              <div className="mt-7 rounded-2xl border border-white/85 bg-white/84 p-5 shadow-[0_14px_38px_rgba(12,56,96,0.08)] backdrop-blur-xl">
+                <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#2a92ce]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>RERA ORN {SITE.reraOrn} · WRITTEN CLARITY</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#4b4e54]">
+                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
                   Before any reservation or Form F signature, we provide a written AED closing cost sheet, DLD escrow/Title Deed check, and Mollak service-charge comparison.
                 </p>
               </div>
@@ -110,14 +110,14 @@ export function Faq({
               {showToolbar ? (
                 <div className="mb-6 space-y-3.5">
                   <div className="relative">
-                    <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#6b6e74]" />
+                    <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
                     <input
                       type="search"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="Search DLD 4%, Oqood, Golden Visa, Ejari, mortgage..."
                       aria-label="Search frequently asked questions"
-                      className="w-full rounded-full border border-white/85 bg-white/86 py-3 pr-5 pl-11 text-sm text-[#0e1925] shadow-xs backdrop-blur-xl placeholder:text-[#a0a2a6] focus:border-[#0e1925] focus:bg-white focus:outline-none"
+                      className="w-full rounded-full border border-white/85 bg-white/86 py-3 pr-5 pl-11 text-sm text-[#0e1925] shadow-xs backdrop-blur-xl placeholder:text-[#94a3b8] focus:border-[#0e1925] focus:bg-white focus:outline-none"
                     />
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -131,7 +131,7 @@ export function Faq({
                           className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                             active
                               ? "text-white"
-                              : "border border-white/85 bg-white/80 text-[#3a3d43] hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
+                              : "border border-white/85 bg-white/80 text-[#334155] hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
                           }`}
                         >
                           {active && (
@@ -151,7 +151,7 @@ export function Faq({
 
               <div className="space-y-3.5">
                 {filtered.length === 0 ? (
-                  <div className="rounded-2xl border border-white/85 bg-white/84 p-8 text-center text-sm text-[#4b4e54] backdrop-blur-xl">
+                  <div className="rounded-2xl border border-white/85 bg-white/84 p-8 text-center text-sm text-[#475569] backdrop-blur-xl">
                     No matching questions found.{" "}
                     <button
                       type="button"
@@ -173,15 +173,15 @@ export function Faq({
                         layout
                         className={`group/faq relative overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
                           open
-                            ? "border-[#8a6a3c]/40 bg-white/95 shadow-[0_22px_52px_rgba(24,22,18,0.13)]"
-                            : "border-white/85 bg-white/84 shadow-[0_12px_34px_rgba(24,22,18,0.07)] hover:-translate-y-0.5 hover:border-[#8a6a3c]/35 hover:bg-white/95 hover:shadow-[0_18px_44px_rgba(24,22,18,0.12)]"
+                            ? "border-[#1c75ab]/40 bg-white/95 shadow-[0_22px_52px_rgba(12,56,96,0.13)]"
+                            : "border-white/85 bg-white/84 shadow-[0_12px_34px_rgba(12,56,96,0.07)] hover:-translate-y-0.5 hover:border-[#1c75ab]/35 hover:bg-white/95 hover:shadow-[0_18px_44px_rgba(12,56,96,0.12)]"
                         }`}
                       >
                         {/* Active Vertical Emerald Indicator Rail */}
                         <span
                           aria-hidden="true"
                           className={`absolute inset-y-0 left-0 w-1 transition-all duration-300 ${
-                            open ? "bg-gradient-to-b from-[#8a6a3c] to-[#8a6a3c] opacity-100" : "opacity-0"
+                            open ? "bg-gradient-to-b from-[#1c75ab] to-[#2a92ce] opacity-100" : "opacity-0"
                           }`}
                         />
 
@@ -192,10 +192,10 @@ export function Faq({
                           className="flex w-full cursor-pointer items-center justify-between gap-5 px-6 py-5 sm:px-7 sm:py-6 text-left"
                         >
                           <div className="flex items-baseline gap-3.5">
-                            <span className="font-mono text-[11px] font-semibold text-[#8a6a3c]/75 tabular-nums">
+                            <span className="font-mono text-[11px] font-semibold text-[#1c75ab]/75 tabular-nums">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <span className="text-[15.5px] sm:text-[17px] font-medium tracking-[-0.02em] text-[#0e1925] transition-colors group-hover/faq:text-[#8a6a3c]">
+                            <span className="text-[15.5px] sm:text-[17px] font-medium tracking-[-0.02em] text-[#0e1925] transition-colors group-hover/faq:text-[#2a92ce]">
                               {f.q}
                             </span>
                           </div>
@@ -203,8 +203,8 @@ export function Faq({
                             aria-hidden="true"
                             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                               open
-                                ? "border-[#0e1925] bg-[#0e1925] text-[#e8dcc3]"
-                                : "border-black/10 bg-white/90 text-[#0e1925] group-hover/faq:border-[#0e1925] group-hover/faq:bg-[#0e1925] group-hover/faq:text-[#e8dcc3]"
+                                ? "border-[#0e1925] bg-[#0e1925] text-[#60c6f4]"
+                                : "border-black/10 bg-white/90 text-[#0e1925] group-hover/faq:border-[#0e1925] group-hover/faq:bg-[#0e1925] group-hover/faq:text-[#60c6f4]"
                             }`}
                           >
                             {open ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -220,7 +220,7 @@ export function Faq({
                           <div className="overflow-hidden">
                             <div
                               data-speakable
-                              className="px-6 pb-6 pl-14 sm:px-7 sm:pb-7 sm:pl-16 text-[15px] leading-[1.68] text-[#4b4e54]"
+                              className="px-6 pb-6 pl-14 sm:px-7 sm:pb-7 sm:pl-16 text-[15px] leading-[1.68] text-[#475569]"
                             >
                               {f.a}
                             </div>

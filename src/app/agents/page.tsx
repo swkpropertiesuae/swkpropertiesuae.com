@@ -48,9 +48,9 @@ export default function AgentsPage() {
             <Link
               key={member.slug}
               href={`/agents/${member.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(24,22,18,0.08)] transition-all duration-300 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all duration-300 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f2efe8]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#eef4f9]">
                 <img
                   src={member.photo}
                   alt={member.name}
@@ -65,16 +65,16 @@ export default function AgentsPage() {
                       <h2 className="text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
                         {member.name}
                       </h2>
-                      <p className="mt-1 text-xs text-[#7b7d82]">{member.role}</p>
+                      <p className="mt-1 text-xs text-[#7a8797]">{member.role}</p>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#7b7d82] group-hover:text-[#0e1925]" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#7a8797] group-hover:text-[#0e1925]" />
                   </div>
-                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#5e6167]">
+                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#5d6a7a]">
                     {member.bio}
                   </p>
                 </div>
 
-                <div className="mt-5 space-y-2 border-t border-black/[0.06] pt-4 text-[11px] text-[#6a6d73]">
+                <div className="mt-5 space-y-2 border-t border-black/[0.06] pt-4 text-[11px] text-[#687586]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span>
                       {member.languages.join(" · ")}
@@ -85,7 +85,7 @@ export default function AgentsPage() {
                     <span className="font-medium text-[#0e1925]">{member.experienceYears}</span>
                   </div>
                   {member.directPhone ? (
-                    <p className="font-mono text-[11px] font-medium text-[#8a6a3c]">
+                    <p className="font-mono text-[11px] font-medium text-[#2a92ce]">
                       Direct: {member.phoneDisplay}
                     </p>
                   ) : null}

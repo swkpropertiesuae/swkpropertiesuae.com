@@ -115,9 +115,9 @@ export default async function OffPlanProjectDetailPage({
         meta={
           <>
             <span>{project.collection}</span>
-            <span className="text-[#d8d2c7]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>0% Buyer Commission (Primary Release)</span>
-            <span className="text-[#d8d2c7]">·</span>
+            <span className="text-[#c8d3de]">·</span>
             <span>{regBadge}</span>
           </>
         }
@@ -135,7 +135,7 @@ export default async function OffPlanProjectDetailPage({
 
       {/* Full-Width Architectural Render Showcase */}
       <section className="mx-auto max-w-[1260px] px-4 py-12 sm:px-8">
-        <div className="relative overflow-hidden rounded-2xl bg-[#f2efe8]">
+        <div className="relative overflow-hidden rounded-2xl bg-[#eef4f9]">
           <img
             src={heroImage}
             alt={`${project.name} architectural render by ${project.developer}`}
@@ -156,9 +156,9 @@ export default async function OffPlanProjectDetailPage({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-5"
+              className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5"
             >
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7b7d82]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7a8797]">
                 {stat.label}
               </p>
               <p className="mt-2 text-base sm:text-lg font-medium tracking-[-0.02em] text-[#0e1925]">
@@ -178,13 +178,13 @@ export default async function OffPlanProjectDetailPage({
               <h2 className="mt-4 text-3xl sm:text-4xl font-medium tracking-[-0.035em] text-[#0e1925]">
                 What to verify before reserving at {project.name}
               </h2>
-              <p className="mt-4 text-[16px] leading-[1.7] text-[#45484e]">{project.blurb}</p>
+              <p className="mt-4 text-[16px] leading-[1.7] text-[#44515f]">{project.blurb}</p>
 
               <div className="mt-6 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-black/10 bg-[#f6f4ef] px-3.5 py-1.5 text-xs font-medium text-[#0e1925]"
+                    className="rounded-full border border-black/10 bg-[#f4f8fb] px-3.5 py-1.5 text-xs font-medium text-[#0e1925]"
                   >
                     {tag}
                   </span>
@@ -192,14 +192,14 @@ export default async function OffPlanProjectDetailPage({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-6 sm:p-8">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7b7d82]">
+            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
                 SWK DUE DILIGENCE PROTOCOL
               </p>
-              <ul className="mt-5 space-y-3.5 text-sm text-[#45484e]">
+              <ul className="mt-5 space-y-3.5 text-sm text-[#44515f]">
                 {dueDiligencePoints.map((pt) => (
                   <li key={pt} className="flex items-start gap-3">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6a3c]" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -209,10 +209,10 @@ export default async function OffPlanProjectDetailPage({
             <ListingDisclaimer variant="off-plan" />
 
             {dev ? (
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(24,22,18,0.09)] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] p-6">
                 <div className="flex items-center gap-4">
                   {dev.logo ? (
-                    <div className="flex h-14 w-24 items-center justify-center rounded-xl bg-[#f6f4ef] p-2.5">
+                    <div className="flex h-14 w-24 items-center justify-center rounded-xl bg-[#f4f8fb] p-2.5">
                       <img
                         src={dev.logo}
                         alt={dev.name}
@@ -221,18 +221,18 @@ export default async function OffPlanProjectDetailPage({
                     </div>
                   ) : null}
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7b7d82]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7a8797]">
                       MASTER DEVELOPER
                     </p>
                     <p className="mt-0.5 text-lg font-medium text-[#0e1925]">{dev.name}</p>
-                    <p className="text-xs text-[#6a6d73]">
+                    <p className="text-xs text-[#687586]">
                       {dev.emirate} · {dev.knownFor}
                     </p>
                   </div>
                 </div>
                 <Link
                   href={`/developers/${dev.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#0e1925] underline underline-offset-4 hover:text-[#8a6a3c]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]"
                 >
                   <span>Developer Profile</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -258,9 +258,9 @@ export default async function OffPlanProjectDetailPage({
               compact
             />
 
-            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(24,22,18,0.08)] p-5 text-xs text-[#4a4d53] space-y-3">
+            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5 text-xs text-[#4a5768] space-y-3">
               <div className="flex items-center gap-2 font-medium text-[#0e1925]">
-                <ShieldCheck className="h-4 w-4 text-[#8a6a3c]" />
+                <ShieldCheck className="h-4 w-4 text-[#2a92ce]" />
                 <span>Direct Developer Desk · RERA ORN {SITE.reraOrn}</span>
               </div>
               <a
@@ -269,7 +269,7 @@ export default async function OffPlanProjectDetailPage({
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0e1925] px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#22344a]"
               >
-                <WhatsAppIcon className="h-4 w-4 text-[#e8dcc3]" />
+                <WhatsAppIcon className="h-4 w-4 text-[#60c6f4]" />
                 <span>WhatsApp for Live Availability</span>
               </a>
             </div>
@@ -294,9 +294,9 @@ export default async function OffPlanProjectDetailPage({
                 <Link
                   key={rel.slug}
                   href={`/off-plan/${rel.slug}`}
-                  className="group overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(24,22,18,0.08)] transition-all hover:border-black/20"
+                  className="group overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all hover:border-black/20"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#ebe6dc]">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
                     <img
                       src={rel.image}
                       alt={rel.name}
@@ -305,7 +305,7 @@ export default async function OffPlanProjectDetailPage({
                     />
                   </div>
                   <div className="p-5">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7d82]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]">
                       {rel.developer} · {rel.community}
                     </p>
                     <h3 className="mt-2 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">

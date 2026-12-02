@@ -5,7 +5,7 @@
  * - BrandLockup: horizontal lockup — [Emblem] SWK / PROPERTIES
  *
  * Palette (SWK Brand Specs): Deep Navy #0E1925 · Midnight Slate #162436 ·
- * Cerulean Blue #8a6a3c · Sky Blue #e8dcc3 · Ice #efe7d6 · White #FFFFFF.
+ * Cerulean Blue #2A92CE · Sky Blue #60C6F4 · Ice #D8F1FD · White #FFFFFF.
  *
  * Tones:
  * - light: full-colour artwork for white / ice surfaces
@@ -91,7 +91,7 @@ export function BrandLockup({ tone = "light", className = "", priority = false, 
             <path
               d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
               fill="#FFFFFF"
-              stroke="#e8dcc3"
+              stroke="#60C6F4"
               strokeWidth="1.2"
               strokeLinejoin="round"
             />

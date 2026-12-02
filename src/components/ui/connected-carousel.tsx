@@ -504,9 +504,9 @@ export function CalendlyCarousel({
                 willChange: "transform",
               }}
               className={cn(
-                "group rounded-[28px] sm:rounded-[32px] bg-card text-card-foreground shadow-[0_18px_48px_rgba(24,22,18,0.12),0_4px_14px_rgba(24,22,18,0.06)] overflow-visible transition-shadow duration-300",
+                "group rounded-[28px] sm:rounded-[32px] bg-card text-card-foreground shadow-[0_18px_48px_rgba(12,56,96,0.12),0_4px_14px_rgba(12,56,96,0.06)] overflow-visible transition-shadow duration-300",
                 !isActive &&
-                  "cursor-pointer hover:shadow-[0_22px_52px_rgba(24,22,18,0.18)]"
+                  "cursor-pointer hover:shadow-[0_22px_52px_rgba(12,56,96,0.18)]"
               )}
             >
               {offset === -1 && (
@@ -647,8 +647,8 @@ export function CalendlyCarousel({
                     <div className="order-2 md:order-1 flex-1 min-w-0 flex flex-col items-center md:items-start text-center md:text-left justify-between py-0.5 md:py-1 gap-2 sm:gap-3">
                       <div className="w-full space-y-1.5 sm:space-y-2">
                         {item.badge ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8a6a3c]/25 bg-[#8a6a3c]/[0.07] px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#8a6a3c]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#8a6a3c]" />
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2a92ce]/25 bg-[#2a92ce]/[0.07] px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2a92ce]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#2a92ce]" />
                             {item.badge}
                           </span>
                         ) : null}
@@ -768,14 +768,14 @@ export function CalendlyCarousel({
                 className={cn(
                   "h-[8px] rounded-[4px] overflow-hidden border-0 p-0 cursor-pointer transition-all duration-300 ease-out outline-none hover:scale-y-125 focus-visible:ring-2 focus-visible:ring-ring",
                   isSelected
-                    ? "w-[42px] sm:w-[80px] bg-[#0e1925]/18 ring-1 ring-white/80"
-                    : "w-[8px] sm:w-[10px] bg-[#0e1925]/25 hover:bg-[#0e1925]/60"
+                    ? "w-[42px] sm:w-[80px] bg-[#0c233a]/18 ring-1 ring-white/80"
+                    : "w-[8px] sm:w-[10px] bg-[#0c233a]/25 hover:bg-[#0c233a]/60"
                 )}
               >
                 {isSelected && (
                   <div
                     ref={progressBarRef}
-                    className="h-full rounded-[4px] bg-gradient-to-r from-[#0e1925] via-[#8a6a3c] to-[#8a6a3c]"
+                    className="h-full rounded-[4px] bg-gradient-to-r from-[#0e1925] via-[#1c75ab] to-[#2a92ce]"
                     style={{
                       transformOrigin: "0% 50%",
                       transform: "scaleX(0)",
