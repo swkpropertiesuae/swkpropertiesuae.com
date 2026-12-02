@@ -5,7 +5,7 @@
  * Palette: Deep Navy #0E1925 (ink & authority) · Midnight Slate #162436
  *          Brass #8A6A3C (accent on light) · Champagne #E8DCC3 (accent on dark)
  *          Porcelain #F6F4EF · Pure White #FFFFFF
- * The brand blue lives in the logo and the faint mist of the background only;
+ * The brand blue lives in the logo and the soft background glow;
  * neutrals are warm graphite so nothing competes with the navy.
  * Digital UI typography: Inter (brand spec: Segoe UI / Inter / Helvetica Neue).
  */
@@ -117,7 +117,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-x: clip;
-  background: linear-gradient(135deg, #fbf9f5 0%, #f1ece2 48%, #fdfcf9 100%);
+  background: linear-gradient(135deg, #f2fafe 0%, #e0f3fd 48%, #f7fcff 100%);
 }
 
 body {
