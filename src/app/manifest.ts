@@ -17,9 +17,11 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: "ltr",
     categories: ["business", "lifestyle", "finance"],
     icons: [
-      { src: "/android-chrome-192x192.png?v=12", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/android-chrome-512x512.png?v=12", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/android-chrome-512x512.png?v=12", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/android-chrome-192x192.png?v=11", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/android-chrome-512x512.png?v=11", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/android-chrome-512x512.png?v=11", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/app-icon-1024.png?v=11", sizes: "1024x1024", type: "image/png", purpose: "any" },
+      { src: "/app-icon-1024.png?v=11", sizes: "1024x1024", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
       { name: "Off-plan projects", url: "/off-plan" },
