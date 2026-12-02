@@ -2,20 +2,19 @@
 
 import { useEffect } from "react";
 import { usePrefs } from "@/lib/prefs";
-import { GA_ID, GTM_ID } from "@/lib/analytics-config";
-
+import { GTM_ID, USE_DIRECT_GA } from "@/lib/analytics-config";
 
 type Gtag = (...args: unknown[]) => void;
 
 /**
- * Google Tag Manager & direct GA4 (gtag.js) with UAE PDPL / Consent Mode v2.
+ * Google Tag Manager (or fallback direct GA4) with UAE PDPL / Consent Mode v2.
  * All non-essential storage defaults to "denied" until the visitor grants consent.
  */
 export function Analytics() {
   const { cookieConsent } = usePrefs();
 
   useEffect(() => {
-    if ((!GTM_ID && !GA_ID) || !cookieConsent.decided) return;
+    if ((!GTM_ID && !USE_DIRECT_GA) || !cookieConsent.decided) return;
     const gtag = (window as unknown as { gtag?: Gtag }).gtag;
     const state = (on: boolean) => (on ? "granted" : "denied");
     gtag?.("consent", "update", {

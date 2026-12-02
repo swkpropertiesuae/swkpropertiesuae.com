@@ -29,10 +29,15 @@ export const ALLOWED_HTTP_METHODS = new Set<string>(["GET", "HEAD", "POST", "OPT
  * Allows Next.js hydration, self-hosted next/font, Google Tag Manager / GA4 (Consent Mode v2),
  * and OpenStreetMap embeds while blocking arbitrary third-party scripts, objects, plugins, and clickjacking.
  */
-export function buildCspHeader(includeUpgradeInsecure = true): string {
+export function buildCspHeader(includeUpgradeInsecure = true, nonce?: string): string {
+  const scriptSrc = nonce
+    ? `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https://www.googletagmanager.com https://www.google-analytics.com`
+    : "script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com";
+
   const directives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
+    scriptSrc,
+    "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
     "font-src 'self' data:",

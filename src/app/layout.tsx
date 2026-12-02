@@ -11,7 +11,7 @@ import { AvenloPreloader } from "@/components/avenlo/preloader";
 import { ShaderBackground } from "@/components/ui/shader-background";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics } from "@/components/seo/analytics";
-import { CONSENT_DEFAULT_SCRIPT, GA_ID, GTM_ID } from "@/lib/analytics-config";
+import { GA_ID, GTM_ID, USE_DIRECT_GA } from "@/lib/analytics-config";
 import { KEYWORDS, OG_DEFAULT, languageAlternates, organizationLd, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/swk";
 
@@ -138,8 +138,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <Script
           id="swk-consent-default"
+          src="/scripts/consent-init.js"
           strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }}
+          data-ga-id={USE_DIRECT_GA ? GA_ID : undefined}
         />
         {GTM_ID ? (
           <Script
@@ -147,8 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`}
             strategy="afterInteractive"
           />
-        ) : null}
-        {GA_ID ? (
+        ) : USE_DIRECT_GA ? (
           <Script
             id="swk-ga4"
             src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`}

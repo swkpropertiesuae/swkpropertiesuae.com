@@ -43,7 +43,8 @@ type LeadEnv = {
   RESEND_API_KEY?: string;
   LEAD_EMAIL_TO?: string;
   LEAD_EMAIL_FROM?: string;
-  MEDIA?: { put: (key: string, value: string, options?: object) => Promise<unknown> };
+  /** Dedicated private R2 bucket (`swk-leads`) — never share the public/media bucket for customer PII. */
+  LEADS?: { put: (key: string, value: string, options?: object) => Promise<unknown> };
   API_ENQUIRY_LIMITER?: RateLimiterBinding;
 };
 
@@ -288,13 +289,13 @@ async function deliver(lead: Record<string, unknown> & { enquiryId: string }, en
     }
   }
 
-  if (env.MEDIA?.put) {
+  if (env.LEADS?.put) {
     const d = new Date();
     const key = `leads/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${lead.enquiryId}.json`;
     jobs.push(
-      env.MEDIA.put(key, JSON.stringify(lead, null, 2), {
+      env.LEADS.put(key, JSON.stringify(lead, null, 2), {
         httpMetadata: { contentType: "application/json" },
-      }).then(() => "r2")
+      }).then(() => "r2-private")
     );
   }
 
