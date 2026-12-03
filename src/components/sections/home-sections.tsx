@@ -20,7 +20,6 @@ import { acquireBodyScrollLock } from "@/lib/scroll-lock";
 import { BracketLink } from "@/components/avenlo/bracket-button";
 import {
   BlurReveal,
-  LiveStatusDot,
   ScrollRevealStatement,
   SectionEyebrow,
   SplitHeading,
@@ -33,6 +32,8 @@ import {
   type Testimonial,
 } from "@/components/ui/animated-testimonials";
 import { HoverExpand, type HoverExpandItem } from "@/components/ui/hover-expand";
+import { OrbitalShowcaseCarousel } from "@/components/ui/orbital-showcase-carousel";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { DubaiGlobalAdvantageCard } from "@/components/site/dubai-global-advantage-card";
 
 const LOGO_DEVELOPERS = developers
@@ -74,7 +75,8 @@ export function AvenloHero() {
 
       <div className="relative z-10 mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="mx-auto max-w-5xl text-center">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/85 bg-white/80 px-4 py-1.5 shadow-[0_8px_24px_rgba(12,56,96,0.08)] backdrop-blur-xl">
+          <div className="relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-white/85 bg-white/84 px-4 py-1.5 shadow-[0_8px_24px_rgba(12,56,96,0.08)] backdrop-blur-xl">
+            <BorderBeam duration={8} borderWidth={1.25} colorFrom="#2a92ce" colorMid="#60c6f4" colorTo="#ffffff" />
             <span className="h-2 w-2 rounded-full bg-[#1c75ab]" aria-hidden="true" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0c233a]">
               RERA ORN {SITE.reraOrn} · SHEIKH ZAYED ROAD, DUBAI
@@ -88,40 +90,58 @@ export function AvenloHero() {
             before it rises
           </h1>
 
-          {/* Single Unified Search Box with Mode Toggle */}
+          {/* Single Unified Search Box with 21st.dev Spring Pill Toggle */}
           <div className="mt-8 sm:mt-9">
-            <div className="mb-3 inline-flex rounded-full border border-black/10 bg-white/86 p-1 text-xs shadow-xs backdrop-blur-xl">
-              <button
-                type="button"
-                aria-pressed={searchMode === "guided"}
-                onClick={() => setSearchMode("guided")}
-                className={`cursor-pointer rounded-full px-4 py-1.5 font-medium transition-colors ${
-                  searchMode === "guided"
-                    ? "bg-[#0e1925] text-white"
-                    : "text-[#475569] hover:text-[#0e1925]"
-                }`}
-              >
-                Filter Search
-              </button>
-              <button
-                type="button"
-                aria-pressed={searchMode === "plain"}
-                onClick={() => setSearchMode("plain")}
-                className={`cursor-pointer rounded-full px-4 py-1.5 font-medium transition-colors ${
-                  searchMode === "plain"
-                    ? "bg-[#0e1925] text-white"
-                    : "text-[#475569] hover:text-[#0e1925]"
-                }`}
-              >
-                Describe What You Want
-              </button>
+            <div className="mb-3 inline-flex rounded-full border border-black/10 bg-white/88 p-1 text-xs shadow-xs backdrop-blur-xl">
+              {(
+                [
+                  { id: "guided", label: "Filter Search" },
+                  { id: "plain", label: "Describe What You Want" },
+                ] as const
+              ).map((m) => {
+                const active = searchMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSearchMode(m.id)}
+                    className={`relative cursor-pointer rounded-full px-4 py-1.5 font-medium transition-colors ${
+                      active ? "text-white" : "text-[#475569] hover:text-[#0e1925]"
+                    }`}
+                  >
+                    {active ? (
+                      <motion.span
+                        layoutId="hero-search-pill"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0.1 }
+                            : { type: "spring", stiffness: 380, damping: 32 }
+                        }
+                        className="absolute inset-0 rounded-full bg-[#0e1925]"
+                      />
+                    ) : null}
+                    <span className="relative z-10">{m.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            {searchMode === "guided" ? (
-              <HomeSearch />
-            ) : (
-              <SmartSearchBar className="mx-auto max-w-4xl text-left" maxExamples={3} />
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={searchMode}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {searchMode === "guided" ? (
+                  <HomeSearch />
+                ) : (
+                  <SmartSearchBar className="mx-auto max-w-4xl text-left" maxExamples={3} />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
@@ -464,161 +484,11 @@ const SHOWCASE_PANELS = [
 ];
 
 export function FullBleedResidences() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const current = SHOWCASE_PANELS[activeIndex] ?? SHOWCASE_PANELS[0];
-  const marqueePanels = useMemo(
-    () => [
-      ...SHOWCASE_PANELS.map((p, idx) => ({
-        ...p,
-        originalIdx: idx,
-        isDuplicate: false,
-        loopKey: `a-${p.title}`,
-      })),
-      ...SHOWCASE_PANELS.map((p, idx) => ({
-        ...p,
-        originalIdx: idx,
-        isDuplicate: true,
-        loopKey: `b-${p.title}`,
-      })),
-    ],
-    [],
-  );
-
   return (
-    <section
-      aria-label="Featured UAE Developer Projects Showcase"
-      className="relative overflow-hidden bg-gradient-to-b from-[#07111d]/96 via-[#0a1829]/95 to-[#0b131e]/97 py-20 sm:py-24 text-white backdrop-blur-xl border-b border-white/10"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[860px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(96,198,244,0.14)_0%,rgba(28,117,171,0.06)_42%,transparent_72%)] blur-3xl"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1260px] px-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <LiveStatusDot label={current.status} tone={current.tone} surface="dark" />
-            <h2 className="mt-4 text-[32px] sm:text-[46px] md:text-[54px] font-medium leading-[1.04] tracking-[-0.04em] text-white">
-              {current.title}
-            </h2>
-            <p className="mt-2.5 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.2em] text-white/75">
-              {current.specs}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <BracketLink href={current.href} variant="white" size="md">
-              Inspect Project
-            </BracketLink>
-          </div>
-        </div>
-      </div>
-
-      {/* Horizontal Showcase Marquee (Pauses on Hover & Focus) */}
-      <div
-        className="group/res-marquee relative z-10 mt-10 w-full overflow-hidden py-5"
-        style={{
-          maskImage:
-            "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
-        }}
-      >
-        <div className="animate-residence-marquee gap-6 pr-6 group-hover/res-marquee:[animation-play-state:paused] group-focus-within/res-marquee:[animation-play-state:paused]">
-          {marqueePanels.map((panel) => {
-            const isHighlighted = panel.originalIdx === activeIndex;
-            return (
-              <Link
-                key={panel.loopKey}
-                href={panel.href}
-                aria-hidden={panel.isDuplicate ? true : undefined}
-                tabIndex={panel.isDuplicate ? -1 : undefined}
-                onMouseEnter={() => setActiveIndex(panel.originalIdx)}
-                onFocus={() => setActiveIndex(panel.originalIdx)}
-                className={`group/rcard relative flex h-[380px] sm:h-[470px] w-[275px] sm:w-[390px] lg:w-[430px] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] border bg-[#0d1928] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:-translate-y-2 hover:border-[#60c6f4]/80 ${
-                  isHighlighted
-                    ? "border-[#60c6f4]/55 shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
-                    : "border-white/15 shadow-[0_18px_46px_rgba(0,0,0,0.4)]"
-                }`}
-              >
-                <img
-                  src={panel.image}
-                  alt={`${panel.title} by ${panel.developer}`}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/rcard:scale-105"
-                />
-
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#050d17]/94 via-[#050d17]/28 to-[#050d17]/45"
-                />
-
-                <div className="relative z-10 flex items-center justify-between gap-3 p-5 sm:p-6">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#08131f]/78 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        panel.tone === "offer" ? "bg-[#f59e0b]" : "bg-[#60c6f4]"
-                      }`}
-                      aria-hidden="true"
-                    />
-                    {panel.status}
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#08131f]/72 font-mono text-xs font-semibold text-white/90 backdrop-blur-md">
-                    0{panel.originalIdx + 1}
-                  </span>
-                </div>
-
-                <div className="relative z-10 p-5 sm:p-6">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#60c6f4]">
-                    {panel.developer}
-                  </p>
-                  <h3 className="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-white">
-                    {panel.title}
-                  </h3>
-                  <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.15em] text-white/78">
-                    {panel.specs}
-                  </p>
-
-                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/15 pt-4">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a1624] transition-colors group-hover/rcard:bg-[#60c6f4]">
-                      <span>Open Project</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-white/70">
-                      0% Buyer Fee
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Direct Quick Links to All 8 Flagship Projects */}
-      <div className="relative z-10 mx-auto mt-5 max-w-[1260px] px-4 sm:px-8">
-        <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {SHOWCASE_PANELS.map((panel, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <Link
-                key={panel.title}
-                href={panel.href}
-                onMouseEnter={() => setActiveIndex(idx)}
-                className={`shrink-0 rounded-full px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.13em] transition-colors ${
-                  active
-                    ? "bg-white text-[#0a1624]"
-                    : "border border-white/20 bg-white/[0.08] text-white/88 hover:border-[#60c6f4]/70 hover:bg-white/16 hover:text-white"
-                }`}
-              >
-                <span className="mr-1.5 font-mono opacity-65">0{idx + 1}</span>
-                {panel.title}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+    <OrbitalShowcaseCarousel
+      items={SHOWCASE_PANELS}
+      ariaLabel="Featured UAE Developer Projects Showcase"
+    />
   );
 }
 
@@ -1051,6 +921,7 @@ const HOME_INSIGHT_TABS = [
 ] as const;
 
 export function InsightsPreview({ articles }: { articles: BlogIndexEntry[] }) {
+  const prefersReducedMotion = useReducedMotion();
   const [tab, setTab] = useState<string>("latest");
 
   const visibleArticles = useMemo(() => {
@@ -1101,13 +972,24 @@ export function InsightsPreview({ articles }: { articles: BlogIndexEntry[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setTab(t.id)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+                className={`relative cursor-pointer overflow-hidden rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-[#0e1925] text-white shadow-md"
+                    ? "text-white shadow-md"
                     : "border border-black/10 bg-white/88 text-[#334155] hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
                 }`}
               >
-                {t.label}
+                {active ? (
+                  <motion.span
+                    layoutId="home-insights-tab"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0.1 }
+                        : { type: "spring", stiffness: 380, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-full bg-[#0e1925]"
+                  />
+                ) : null}
+                <span className="relative z-10">{t.label}</span>
               </button>
             );
           })}

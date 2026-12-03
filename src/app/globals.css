@@ -192,7 +192,7 @@ input[type="range"].swk-range::-moz-range-thumb {
   transition: transform 180ms var(--ease-swiss), background-color 180ms ease;
 }
 
-/* Smooth Marquees */
+/* Smooth Marquees & 21st.dev Border Beam */
 @keyframes swk-marquee {
   0% {
     transform: translate3d(0%, 0, 0);
@@ -211,21 +211,48 @@ input[type="range"].swk-range::-moz-range-thumb {
   }
 }
 
+@keyframes swk-border-beam-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.swk-border-beam-spinner {
+  animation: swk-border-beam-spin 7s linear infinite;
+  will-change: transform;
+}
+
 .swk-marquee-track {
   display: flex;
   width: max-content;
   animation: swk-marquee 42s linear infinite;
+  will-change: transform;
 }
 
-.swk-marquee-track:hover {
+.animate-residence-marquee {
+  display: flex;
+  width: max-content;
+  animation: swk-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.swk-marquee-track:hover,
+.animate-residence-marquee:hover {
   animation-play-state: paused;
 }
 
 .animate-logo-marquee {
+  display: flex;
+  width: max-content;
   animation: swk-marquee 40s linear infinite;
 }
 
 .animate-logo-marquee-reverse {
+  display: flex;
+  width: max-content;
   animation: logo-marquee-reverse 44s linear infinite;
 }
 
@@ -262,8 +289,10 @@ input[type="range"].swk-range::-moz-range-thumb {
 
 @media (prefers-reduced-motion: reduce) {
   .swk-marquee-track,
+  .animate-residence-marquee,
   .animate-logo-marquee,
-  .animate-logo-marquee-reverse {
+  .animate-logo-marquee-reverse,
+  .swk-border-beam-spinner {
     animation: none;
   }
   ::view-transition-old(*),

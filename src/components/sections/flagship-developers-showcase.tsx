@@ -24,6 +24,7 @@ import { usePrefs } from "@/lib/prefs";
 import { acquireBodyScrollLock } from "@/lib/scroll-lock";
 import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 import { BracketLink } from "@/components/avenlo/bracket-button";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 
 export function FlagshipDevelopersShowcase() {
@@ -104,7 +105,7 @@ export function FlagshipDevelopersShowcase() {
           </BracketLink>
         </div>
 
-        {/* 8-Developer Interactive Tab Rail */}
+        {/* 8-Developer Interactive Tab Rail with 21st.dev Shared-Element Spring Pill */}
         <div
           role="tablist"
           aria-label="Select flagship developer"
@@ -121,14 +122,25 @@ export function FlagshipDevelopersShowcase() {
                 aria-selected={isSelected}
                 aria-controls={`${uid}-panel`}
                 onClick={() => handleSelectDeveloper(dev.slug)}
-                className={`group flex min-h-[72px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-center transition-all duration-200 ${
+                className={`group relative flex min-h-[72px] cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border px-3 py-2.5 text-center transition-colors duration-200 ${
                   isSelected
-                    ? "border-[#0e1925] bg-[#0e1925] text-white shadow-[0_14px_32px_rgba(12,35,58,0.24)]"
+                    ? "border-[#0e1925] text-white"
                     : "border-black/[0.08] bg-white/92 text-[#0e1925] hover:border-[#1c75ab]/50 hover:bg-white hover:shadow-sm"
                 }`}
               >
+                {isSelected ? (
+                  <motion.span
+                    layoutId="flagship-dev-active-bg"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0.1 }
+                        : { type: "spring", stiffness: 360, damping: 30 }
+                    }
+                    className="absolute inset-0 rounded-2xl bg-[#0e1925] shadow-[0_14px_32px_rgba(12,35,58,0.24)]"
+                  />
+                ) : null}
                 <span
-                  className={`flex h-7 w-full items-center justify-center rounded-lg px-2 ${
+                  className={`relative z-10 flex h-7 w-full items-center justify-center rounded-lg px-2 ${
                     isSelected ? "bg-white/95" : "bg-transparent"
                   }`}
                 >
@@ -141,8 +153,8 @@ export function FlagshipDevelopersShowcase() {
                   />
                 </span>
                 <span
-                  className={`text-[11px] font-semibold tracking-[-0.01em] ${
-                    isSelected ? "text-[#60c6f4]" : "text-[#0e1925]"
+                  className={`relative z-10 text-[11px] font-semibold tracking-[-0.01em] ${
+                    isSelected ? "text-[#7ad1f7]" : "text-[#0e1925]"
                   }`}
                 >
                   {dev.shortName}
@@ -157,8 +169,16 @@ export function FlagshipDevelopersShowcase() {
           id={`${uid}-panel`}
           role="tabpanel"
           aria-labelledby={`${uid}-tab-${active.slug}`}
-          className="mt-7 rounded-[28px] border border-white/85 bg-white/92 p-5 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.12)] backdrop-blur-2xl"
+          className="relative mt-7 overflow-hidden rounded-[28px] border border-white/85 bg-white/94 p-5 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.12)] backdrop-blur-2xl"
         >
+          <BorderBeam
+            duration={9}
+            borderWidth={1.6}
+            colorFrom="#2a92ce"
+            colorMid="#60c6f4"
+            colorTo="#0e1925"
+            className="z-20 opacity-75"
+          />
           <AnimatePresence mode="wait">
             <motion.div
               key={active.slug}
