@@ -3,9 +3,10 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
 
 export type CurrencyCode = "AED" | "USD" | "EUR" | "GBP" | "INR" | "RUB" | "CNY" | "USDT";
-export type AreaUnit = "sqft" | "sqm";
-export type LanguageCode = "en" | "ar";
+type AreaUnit = "sqft" | "sqm";
 
+/** Indicative FX rates relative to AED (AED pegged at 3.6725 to USD). Settlement is always in AED via DLD. */
+export const CURRENCY_RATES_UPDATED = "December 2026";
 export const CURRENCY_RATES: Record<
   CurrencyCode,
   { symbol: string; rateFromAed: number; label: string }
@@ -17,11 +18,10 @@ export const CURRENCY_RATES: Record<
   INR: { symbol: "₹", rateFromAed: 23.0, label: "INR · Indian Rupee (Approx.)" },
   RUB: { symbol: "₽", rateFromAed: 25.4, label: "RUB · Russian Ruble (Approx.)" },
   CNY: { symbol: "CN¥", rateFromAed: 1.94, label: "CNY · Chinese Yuan (Approx.)" },
-  // Tether tracks the US dollar; shown for crypto-funded buyers. Settlement still completes in AED via DLD.
   USDT: { symbol: "USDT", rateFromAed: 1 / 3.6725, label: "USDT · Tether stablecoin (≈ USD)" },
 };
 
-export type AnalyticsEventName =
+type AnalyticsEventName =
   | "property_view"
   | "property_search"
   | "search_no_results"
@@ -29,25 +29,26 @@ export type AnalyticsEventName =
   | "enquiry_success"
   | "whatsapp_click"
   | "phone_click"
-  | "brochure_download"
-  | "viewing_booked"
-  | "lead_qualified"
-  | "deal_won";
+  | "lead_qualified";
 
-export interface AttributionSnapshot {
+interface AttributionSnapshot {
   firstTouchSource: string;
   firstTouchAt: string;
   latestTouchSource: string;
   latestTouchAt: string;
-  utmSource: string;
-  utmMedium: string;
-  utmCampaign: string;
-  utmTerm: string;
-  utmContent: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_term: string;
+  utm_content: string;
+  gclid: string;
+  fbclid: string;
+  msclkid: string;
   referrer: string;
+  landingPage: string;
 }
 
-export interface CookieConsentState {
+interface CookieConsentState {
   decided: boolean;
   essential: true;
   analytics: boolean;
@@ -61,10 +62,8 @@ interface PrefsContextValue {
   setCurrency: (c: CurrencyCode) => void;
   areaUnit: AreaUnit;
   setAreaUnit: (u: AreaUnit) => void;
-  lang: LanguageCode;
-  setLang: (l: LanguageCode) => void;
   formatPrice: (aed: number, opts?: { compact?: boolean; includeApprox?: boolean }) => string;
-  formatArea: (sqFt: number) => string;
+  formatArea: (sqFt: number, opts?: { short?: boolean }) => string;
   savedSlugs: string[];
   toggleSaved: (slug: string) => void;
   compareSlugs: string[];
@@ -87,12 +86,16 @@ const DEFAULT_ATTRIBUTION: AttributionSnapshot = {
   firstTouchAt: "",
   latestTouchSource: "direct",
   latestTouchAt: "",
-  utmSource: "",
-  utmMedium: "",
-  utmCampaign: "",
-  utmTerm: "",
-  utmContent: "",
+  utm_source: "",
+  utm_medium: "",
+  utm_campaign: "",
+  utm_term: "",
+  utm_content: "",
+  gclid: "",
+  fbclid: "",
+  msclkid: "",
   referrer: "",
+  landingPage: "",
 };
 
 const DEFAULT_CONSENT: CookieConsentState = {
@@ -105,6 +108,7 @@ const DEFAULT_CONSENT: CookieConsentState = {
 
 const SAFE_SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,160}$/i;
 const PII_KEY_PATTERN = /(?:email|mail|phone|mobile|tel|whatsapp|name|passport|emirates|card|password|token|secret|address)/i;
+const PREFERENCE_STORAGE_KEYS = ["swk_currency", "swk_area_unit", "swk_saved_slugs", "swk_compare_slugs"] as const;
 
 function clipParam(val: string | null, max = 100): string {
   return val ? val.replace(/[\r\n\t]+/g, " ").trim().slice(0, max) : "";
@@ -147,18 +151,25 @@ function parseAttribution(raw: string | null): AttributionSnapshot | null {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
     const obj = parsed as Record<string, unknown>;
-    const str = (k: string) => (typeof obj[k] === "string" ? (obj[k] as string).slice(0, 140) : "");
+    const str = (k: string, fallbackKey?: string) => {
+      const val = obj[k] ?? (fallbackKey ? obj[fallbackKey] : undefined);
+      return typeof val === "string" ? val.slice(0, 140) : "";
+    };
     return {
       firstTouchSource: str("firstTouchSource") || "direct",
       firstTouchAt: str("firstTouchAt"),
       latestTouchSource: str("latestTouchSource") || "direct",
       latestTouchAt: str("latestTouchAt"),
-      utmSource: str("utmSource"),
-      utmMedium: str("utmMedium"),
-      utmCampaign: str("utmCampaign"),
-      utmTerm: str("utmTerm"),
-      utmContent: str("utmContent"),
+      utm_source: str("utm_source", "utmSource"),
+      utm_medium: str("utm_medium", "utmMedium"),
+      utm_campaign: str("utm_campaign", "utmCampaign"),
+      utm_term: str("utm_term", "utmTerm"),
+      utm_content: str("utm_content", "utmContent"),
+      gclid: str("gclid"),
+      fbclid: str("fbclid"),
+      msclkid: str("msclkid"),
       referrer: str("referrer"),
+      landingPage: str("landingPage"),
     };
   } catch {
     return null;
@@ -182,7 +193,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [currency, setCurrencyState] = useState<CurrencyCode>("AED");
   const [areaUnit, setAreaUnitState] = useState<AreaUnit>("sqft");
-  const [lang, setLangState] = useState<LanguageCode>("en");
   const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -191,6 +201,11 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const [attribution, setAttribution] = useState<AttributionSnapshot>(DEFAULT_ATTRIBUTION);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const canPersistPrefsRef = useRef(false);
+
+  useEffect(() => {
+    canPersistPrefsRef.current = cookieConsent.decided && cookieConsent.preferences;
+  }, [cookieConsent.decided, cookieConsent.preferences]);
 
   useEffect(() => {
     return () => {
@@ -214,14 +229,17 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const captureAttributionSnapshot = useCallback((persist: boolean) => {
     try {
       const params = new URLSearchParams(window.location.search);
-      const utmSource = clipParam(params.get("utm_source"), 80);
-      const utmMedium = clipParam(params.get("utm_medium"), 80);
-      const utmCampaign = clipParam(params.get("utm_campaign"), 100);
-      const utmTerm = clipParam(params.get("utm_term"), 100);
-      const utmContent = clipParam(params.get("utm_content"), 100);
+      const utm_source = clipParam(params.get("utm_source"), 80);
+      const utm_medium = clipParam(params.get("utm_medium"), 80);
+      const utm_campaign = clipParam(params.get("utm_campaign"), 100);
+      const utm_term = clipParam(params.get("utm_term"), 100);
+      const utm_content = clipParam(params.get("utm_content"), 100);
+      const gclid = clipParam(params.get("gclid"), 100);
+      const fbclid = clipParam(params.get("fbclid"), 100);
+      const msclkid = clipParam(params.get("msclkid"), 100);
       const refHost = extractReferrerHost(document.referrer || "", window.location.hostname);
       const nowIso = new Date().toISOString();
-      const sourceLabel = utmSource ? `${utmSource}/${utmMedium || "referral"}` : refHost;
+      const sourceLabel = utm_source ? `${utm_source}/${utm_medium || "referral"}` : refHost;
 
       const existingAttr = persist ? parseAttribution(localStorage.getItem("swk_attribution")) : null;
       const nextAttr: AttributionSnapshot = {
@@ -229,12 +247,16 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         firstTouchAt: existingAttr?.firstTouchAt || nowIso,
         latestTouchSource: sourceLabel,
         latestTouchAt: nowIso,
-        utmSource: utmSource || existingAttr?.utmSource || "",
-        utmMedium: utmMedium || existingAttr?.utmMedium || "",
-        utmCampaign: utmCampaign || existingAttr?.utmCampaign || "",
-        utmTerm: utmTerm || existingAttr?.utmTerm || "",
-        utmContent: utmContent || existingAttr?.utmContent || "",
+        utm_source: utm_source || existingAttr?.utm_source || "",
+        utm_medium: utm_medium || existingAttr?.utm_medium || "",
+        utm_campaign: utm_campaign || existingAttr?.utm_campaign || "",
+        utm_term: utm_term || existingAttr?.utm_term || "",
+        utm_content: utm_content || existingAttr?.utm_content || "",
+        gclid: gclid || existingAttr?.gclid || "",
+        fbclid: fbclid || existingAttr?.fbclid || "",
+        msclkid: msclkid || existingAttr?.msclkid || "",
         referrer: refHost,
+        landingPage: existingAttr?.landingPage || window.location.pathname.slice(0, 140),
       };
       setAttribution(nextAttr);
       if (persist) {
@@ -245,36 +267,30 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Hydrate saved preferences safely from localStorage after mount (isolated try/catch per key).
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     try {
-      const savedCurr = localStorage.getItem("swk_currency");
-      if (savedCurr && Object.hasOwn(CURRENCY_RATES, savedCurr)) {
-        setCurrencyState(savedCurr as CurrencyCode);
-      }
-
-      const savedUnit = localStorage.getItem("swk_area_unit");
-      if (savedUnit === "sqft" || savedUnit === "sqm") {
-        setAreaUnitState(savedUnit);
-      }
-
-      // The Arabic section (/ar) sets its own language; everywhere else is English, left to right.
-      if (!/^\/ar(\/|$)/.test(window.location.pathname)) {
-        document.documentElement.lang = "en";
-        document.documentElement.dir = "ltr";
-      }
-
-      setSavedSlugs(parseSlugList(localStorage.getItem("swk_saved_slugs"), 50));
-      setCompareSlugs(parseSlugList(localStorage.getItem("swk_compare_slugs"), 4));
-
       const parsedConsent = parseConsent(localStorage.getItem("swk_cookie_consent"));
+      const prefsAllowed = Boolean(parsedConsent?.decided && parsedConsent.preferences);
+      canPersistPrefsRef.current = prefsAllowed;
+
+      if (prefsAllowed) {
+        const savedCurr = localStorage.getItem("swk_currency");
+        if (savedCurr && Object.hasOwn(CURRENCY_RATES, savedCurr)) {
+          setCurrencyState(savedCurr as CurrencyCode);
+        }
+        const savedUnit = localStorage.getItem("swk_area_unit");
+        if (savedUnit === "sqft" || savedUnit === "sqm") {
+          setAreaUnitState(savedUnit);
+        }
+        setSavedSlugs(parseSlugList(localStorage.getItem("swk_saved_slugs"), 50));
+        setCompareSlugs(parseSlugList(localStorage.getItem("swk_compare_slugs"), 4));
+      }
+
       if (parsedConsent) {
         setCookieConsent(parsedConsent);
-        // Only persist attribution to localStorage when visitor has consented to analytics (UAE PDPL).
         captureAttributionSnapshot(parsedConsent.analytics);
       } else {
-        // Keep attribution strictly ephemeral in memory until analytics consent is granted.
         captureAttributionSnapshot(false);
       }
     } catch {
@@ -288,6 +304,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const setCurrency = useCallback((c: CurrencyCode) => {
     if (!Object.hasOwn(CURRENCY_RATES, c)) return;
     setCurrencyState(c);
+    if (!canPersistPrefsRef.current) return;
     try {
       localStorage.setItem("swk_currency", c);
     } catch {}
@@ -296,19 +313,9 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const setAreaUnit = useCallback((u: AreaUnit) => {
     if (u !== "sqft" && u !== "sqm") return;
     setAreaUnitState(u);
+    if (!canPersistPrefsRef.current) return;
     try {
       localStorage.setItem("swk_area_unit", u);
-    } catch {}
-  }, []);
-
-  const setLang = useCallback((l: LanguageCode) => {
-    setLangState(l);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = l;
-      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-    }
-    try {
-      localStorage.setItem("swk_lang", l);
     } catch {}
   }, []);
 
@@ -318,10 +325,12 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       setSavedSlugs((prev) => {
         const exists = prev.includes(slug);
         const next = exists ? prev.filter((item) => item !== slug) : [...prev, slug].slice(0, 50);
-        try {
-          localStorage.setItem("swk_saved_slugs", JSON.stringify(next));
-        } catch {}
-        notify(exists ? "Removed from your shortlist" : "Saved to your property shortlist");
+        if (canPersistPrefsRef.current) {
+          try {
+            localStorage.setItem("swk_saved_slugs", JSON.stringify(next));
+          } catch {}
+        }
+        notify(exists ? "Removed from your shortlist" : "Saved to your shortlist");
         return next;
       });
     },
@@ -338,10 +347,12 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
           return prev;
         }
         const next = exists ? prev.filter((item) => item !== slug) : [...prev, slug];
-        try {
-          localStorage.setItem("swk_compare_slugs", JSON.stringify(next));
-        } catch {}
-        notify(exists ? "Removed from comparison" : "Added to comparison drawer");
+        if (canPersistPrefsRef.current) {
+          try {
+            localStorage.setItem("swk_compare_slugs", JSON.stringify(next));
+          } catch {}
+        }
+        notify(exists ? "Removed from comparison" : "Added to comparison");
         return next;
       });
     },
@@ -365,6 +376,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         updatedAt: new Date().toISOString(),
       };
       setCookieConsent(next);
+      canPersistPrefsRef.current = next.preferences;
       try {
         localStorage.setItem("swk_cookie_consent", JSON.stringify(next));
         if (next.analytics) {
@@ -372,30 +384,43 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         } else {
           localStorage.removeItem("swk_attribution");
         }
+        if (next.preferences) {
+          localStorage.setItem("swk_currency", currency);
+          localStorage.setItem("swk_area_unit", areaUnit);
+          localStorage.setItem("swk_saved_slugs", JSON.stringify(savedSlugs));
+          localStorage.setItem("swk_compare_slugs", JSON.stringify(compareSlugs));
+        } else {
+          for (const k of PREFERENCE_STORAGE_KEYS) localStorage.removeItem(k);
+        }
       } catch {}
       notify("Cookie preferences saved");
     },
-    [captureAttributionSnapshot, notify]
+    [areaUnit, captureAttributionSnapshot, compareSlugs, currency, notify, savedSlugs]
   );
 
   const formatPrice = useCallback(
     (aed: number, opts?: { compact?: boolean; includeApprox?: boolean }) => {
-      const safeAed = Number.isFinite(aed) && aed >= 0 ? aed : 0;
+      const isNeg = Number.isFinite(aed) && aed < 0;
+      const safeAed = Number.isFinite(aed) ? Math.abs(aed) : 0;
+      const sign = isNeg ? "-" : "";
+
+      const formatCompact = (symbol: string, val: number) => {
+        if (val >= 1_000_000) return `${sign}${symbol} ${(val / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M`;
+        if (val >= 1_000) return `${sign}${symbol} ${Math.round(val / 1000)}K`;
+        return `${sign}${symbol} ${Math.round(val).toLocaleString("en-US")}`;
+      };
+
       const aedFormatted = opts?.compact
-        ? safeAed >= 1_000_000
-          ? `AED ${(safeAed / 1_000_000).toFixed(2).replace(/\.00$/, "")}M`
-          : `AED ${Math.round(safeAed / 1000)}K`
-        : `AED ${Math.round(safeAed).toLocaleString("en-US")}`;
+        ? formatCompact("AED", safeAed)
+        : `${sign}AED ${Math.round(safeAed).toLocaleString("en-US")}`;
 
       if (currency === "AED" || !Object.hasOwn(CURRENCY_RATES, currency)) return aedFormatted;
 
       const info = CURRENCY_RATES[currency];
       const converted = Math.round(safeAed * info.rateFromAed);
       const convFormatted = opts?.compact
-        ? converted >= 1_000_000
-          ? `${info.symbol} ${(converted / 1_000_000).toFixed(2)}M`
-          : `${info.symbol} ${converted.toLocaleString("en-US")}`
-        : `${info.symbol} ${converted.toLocaleString("en-US")}`;
+        ? formatCompact(info.symbol, converted)
+        : `${sign}${info.symbol} ${converted.toLocaleString("en-US")}`;
 
       if (opts?.includeApprox === false) {
         return `${aedFormatted} (${convFormatted})`;
@@ -406,18 +431,20 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   );
 
   const formatArea = useCallback(
-    (sqFt: number) => {
+    (sqFt: number, opts?: { short?: boolean }) => {
       const safeSqFt = Number.isFinite(sqFt) && sqFt >= 0 ? Math.round(sqFt) : 0;
       if (areaUnit === "sqft") {
         return `${safeSqFt.toLocaleString("en-US")} sq ft`;
       }
       const sqM = Math.round(safeSqFt * 0.092903);
+      if (opts?.short) {
+        return `${sqM.toLocaleString("en-US")} sq m`;
+      }
       return `${sqM.toLocaleString("en-US")} sq m (${safeSqFt.toLocaleString("en-US")} sq ft)`;
     },
     [areaUnit]
   );
 
-  // UAE PDPL-compliant Event Tracking — gated behind explicit analytics consent & strips any PII keys
   const trackEvent = useCallback(
     (event: AnalyticsEventName, payload?: Record<string, string | number | boolean>) => {
       if (!cookieConsent.decided || !cookieConsent.analytics) return;
@@ -432,17 +459,15 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
           }
         }
 
-        const record = {
-          event,
-          timestamp: new Date().toISOString(),
-          path: typeof window !== "undefined" ? window.location.pathname : "",
-          payload: safePayload,
-        };
-
         if (typeof window !== "undefined") {
           const w = window as unknown as { dataLayer?: unknown[] };
           w.dataLayer = w.dataLayer || [];
-          w.dataLayer.push(record);
+          w.dataLayer.push({
+            event,
+            timestamp: new Date().toISOString(),
+            path: window.location.pathname,
+            payload: safePayload,
+          });
         }
       } catch {
         // non-blocking
@@ -459,8 +484,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         setCurrency,
         areaUnit,
         setAreaUnit,
-        lang,
-        setLang,
         formatPrice,
         formatArea,
         savedSlugs,

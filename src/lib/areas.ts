@@ -17,18 +17,25 @@ const AREA_ALIASES: Record<string, string> = {
   "yas island, abu dhabi": "Yas Island",
   "dubai land": "Dubailand",
   "dubailand (dlrc)": "Dubailand",
+  "dubai land residence complex": "Dubailand",
+  "dubai land residence complex (dlrc)": "Dubailand",
+  "dubailand / academic corridor": "Dubailand",
   "dubailand green corridor": "Dubailand",
   "the oasis, dubailand": "Dubailand",
+  "sobha hartland": "Sobha Hartland II",
   "sobha hartland ii waterfront": "Sobha Hartland II",
   "aljada, sharjah": "Aljada",
   "jumeirah village circle (jvc)": "Jumeirah Village Circle",
   "al marjan island, ras al khaimah": "Al Marjan Island",
+  "emaar south": "Dubai South",
+  "meydan horizon": "Meydan",
 }
 
 const GUIDE_ALIASES: Record<string, string> = {
   "mohammed bin rashid city": "mbr-city",
+  meydan: "mbr-city",
+  "sobha hartland ii": "mbr-city",
   "jumeirah village circle": "jvc",
-  "jumeirah lake towers": "jlt",
 }
 
 function normalizeAreaName(raw: string): string {

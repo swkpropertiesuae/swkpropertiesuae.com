@@ -10,7 +10,6 @@ import { CARD } from "@/components/investor/ui";
 
 type Tab = "cost" | "exit" | "charges";
 
-/** Listing-specific investor tools, pre-loaded with this unit's price, plan, size and service charge. */
 export function InvestorToolkit({ listing }: { listing: PropertyListing }) {
   const isSale = listing.purpose !== "rent";
   const isOffPlan = listing.purpose === "off-plan" || listing.completion === "Off-Plan";
@@ -20,16 +19,17 @@ export function InvestorToolkit({ listing }: { listing: PropertyListing }) {
     { id: "charges", label: isSale ? "Service charge & net yield" : "Service charge" },
   ];
   const [tab, setTab] = useState<Tab>(tabs[0].id);
+  const hasTabs = tabs.length > 1;
 
   return (
     <section id="investor-toolkit" className="mx-auto max-w-[1260px] px-4 py-14 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <SectionEyebrow>INVESTOR TOOLKIT</SectionEyebrow>
+          <SectionEyebrow>NUMBERS ON THIS UNIT</SectionEyebrow>
           <SplitHeading primary="Run the numbers" muted="on this exact unit" size="md" className="mt-4" />
         </div>
-        {tabs.length > 1 ? (
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Investor tools">
+        {hasTabs ? (
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Property calculators">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -42,7 +42,7 @@ export function InvestorToolkit({ listing }: { listing: PropertyListing }) {
                 className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                   tab === t.id
                     ? "bg-[#0e1925] text-white"
-                    : "border border-black/10 bg-white text-[#4a5768] hover:text-[#0e1925]"
+                    : "border border-black/12 bg-white text-[#4a5768] hover:text-[#0e1925]"
                 }`}
               >
                 {t.label}
@@ -53,9 +53,9 @@ export function InvestorToolkit({ listing }: { listing: PropertyListing }) {
       </div>
 
       <div
-        id={`tk-panel-${tab}`}
-        role="tabpanel"
-        aria-labelledby={`tk-tab-${tab}`}
+        id={hasTabs ? `tk-panel-${tab}` : undefined}
+        role={hasTabs ? "tabpanel" : undefined}
+        aria-labelledby={hasTabs ? `tk-tab-${tab}` : undefined}
         className={`${CARD} mt-8 p-5 sm:p-8`}
       >
         {tab === "cost" ? (

@@ -1,10 +1,4 @@
 import era20232026Json from "@/data/blog-articles/era-2023-2026.json"
-import era20192022Json from "@/data/blog-articles/era-2019-2022.json"
-import era20142018Json from "@/data/blog-articles/era-2014-2018.json"
-import era20082013Json from "@/data/blog-articles/era-2008-2013.json"
-import { blogIndex, blogCategories, BLOG_ERAS, ARCHIVE_PUBLISHED, coverageYear, type BlogIndexEntry } from "@/lib/blog-index"
-
-export { blogIndex, blogCategories, BLOG_ERAS, type BlogIndexEntry }
 
 export interface BlogSection {
   title: string
@@ -22,7 +16,6 @@ export interface BlogArticle {
   category: string
   date: string
   updatedAt: string
-  /** Market year the article covers; `date` is the real publish date. */
   covers: number
   readTime: string
   image: string
@@ -41,13 +34,14 @@ export interface BlogArticle {
   reviewer: {
     name: string
     role: string
+    slug: string
     credentials: string
   }
   keyTakeaways: string[]
   faqs: { q: string; a: string }[]
 }
 
-type RawBlogItem = {
+interface RawBlogItem {
   slug: string
   title: string
   category: string
@@ -57,10 +51,11 @@ type RawBlogItem = {
   image: string
   excerpt: string
   content: string
-  sections: BlogSection[]
+  sections?: BlogSection[]
   sources?: BlogSource[]
   keywords?: string[]
   authorSlug?: string
+  faqs?: { q: string; a: string }[]
 }
 
 const AUTHOR_BY_SLUG: Record<string, BlogArticle["author"]> = {
@@ -74,7 +69,7 @@ const AUTHOR_BY_SLUG: Record<string, BlogArticle["author"]> = {
     name: "Mohammed Islam (Rex)",
     role: "Assistant Director · UK & Dubai Advisory",
     slug: "mohammed-islam",
-    credentials: "SWK Advisory Desk · RERA ORN 51517",
+    credentials: "RERA BRN 75215 · ORN 51517",
   },
   "talha-shabbir": {
     name: "Talha Shabbir",
@@ -92,7 +87,7 @@ const AUTHOR_BY_SLUG: Record<string, BlogArticle["author"]> = {
     name: "Issaadi Chahrazed",
     role: "Off-Plan Property Consultant",
     slug: "issaadi-chahrazed",
-    credentials: "SWK Advisory Desk · RERA ORN 51517",
+    credentials: "RERA BRN 97226 · ORN 51517",
   },
   saifullah: {
     name: "Saifullah",
@@ -116,7 +111,7 @@ const AUTHOR_BY_SLUG: Record<string, BlogArticle["author"]> = {
 
 const AUTHOR_LIST = Object.values(AUTHOR_BY_SLUG)
 
-/** Extract the first full sentence without breaking on decimals (e.g. 6.5%) or abbreviations (No., St., Dr.). */
+/** Extract the first full sentence without breaking on abbreviations or decimals. */
 function firstSentence(text: string): string {
   const cleaned = text.replace(/\s+/g, " ").trim()
   if (!cleaned) return ""
@@ -128,41 +123,55 @@ function firstSentence(text: string): string {
     if (/(?:\bNo\.|\bArt\.|\bLaw\.|\bSt\.|\bDr\.|\bMr\.|\bMs\.|\bSq\.|\bEst\.|\bApprox\.|\bvs\.|\be\.g\.|\bi\.e\.)$/i.test(prefix)) {
       continue
     }
-    if (end >= 1 && /\d/.test(cleaned[end - 1]) && end + 1 < cleaned.length && /\d/.test(cleaned[end + 1])) {
-      continue
-    }
     return cleaned.slice(0, end + 1)
   }
   return cleaned.endsWith(".") ? cleaned : `${cleaned}.`
 }
 
-function hydrateArticle(item: RawBlogItem, idx: number): BlogArticle {
-  const normalizedImage = item.image.startsWith("assets/images/")
-    ? item.image.replace(/^assets\/images\//, "/img/")
-    : item.image.startsWith("/")
-      ? item.image
-      : `/img/${item.image}`
+function normalizeImage(image: string): string {
+  if (!image) return "/og-default.jpg"
+  if (image.startsWith("assets/images/")) return image.replace(/^assets\/images\//, "/img/")
+  if (image.startsWith("/") || image.startsWith("https://")) return image
+  return `/img/${image}`
+}
 
+function hydrateArticle(item: RawBlogItem, idx: number): BlogArticle {
   const author =
     (item.authorSlug ? AUTHOR_BY_SLUG[item.authorSlug] : undefined) ??
     AUTHOR_LIST[idx % AUTHOR_LIST.length]
 
+  const reviewer =
+    author.slug === "mohammad-haseeb"
+      ? AUTHOR_BY_SLUG["mohammed-islam"]
+      : AUTHOR_BY_SLUG["mohammad-haseeb"]
+
   const cleanExcerpt = item.excerpt.trim()
   const cleanContent = item.content.trim()
-  const directAnswer =
-    cleanExcerpt && cleanExcerpt.length >= 40 && cleanExcerpt !== cleanContent
-      ? cleanExcerpt
-      : cleanContent
+  const directAnswer = cleanContent.length >= 40 ? cleanContent : cleanExcerpt
+
+  const articleFaqs =
+    item.faqs && item.faqs.length > 0
+      ? item.faqs
+      : [
+          {
+            q: `What is the main takeaway from "${item.title}"?`,
+            a: directAnswer,
+          },
+          {
+            q: "How do I check Dubai escrow accounts, permits, or closed sales independently?",
+            a: "Verify project escrow accounts, Trakheesi permits, Mollak service charges, and closed transfers directly on dubailand.gov.ae or the official Dubai REST mobile app.",
+          },
+        ]
 
   return {
     slug: item.slug,
     title: item.title,
     category: item.category,
-    date: ARCHIVE_PUBLISHED,
-    updatedAt: ARCHIVE_PUBLISHED,
-    covers: coverageYear(item),
+    date: item.date,
+    updatedAt: item.updated || item.date,
+    covers: Number(item.date.slice(0, 4)) || 2026,
     readTime: item.readTime,
-    image: normalizedImage,
+    image: normalizeImage(item.image),
     excerpt: cleanExcerpt,
     directAnswer,
     content: cleanContent,
@@ -171,50 +180,17 @@ function hydrateArticle(item: RawBlogItem, idx: number): BlogArticle {
     sources:
       item.sources && item.sources.length > 0
         ? item.sources.filter((s) => /^https?:\/\//i.test(s.url))
-        : [
-            {
-              title: "Dubai Land Department (DLD) Official Portal",
-              url: "https://dubailand.gov.ae/en/",
-            },
-            {
-              title: "Dubai REST Smart Real Estate Services",
-              url: "https://dubailand.gov.ae/en/eservices/dubai-rest/",
-            },
-          ],
+        : [{ title: "Dubai Land Department (DLD)", url: "https://dubailand.gov.ae/en/" }],
     author,
-    reviewer: {
-      name: "SWK Regulatory & Market Review Desk",
-      role: "Compliance & DLD Verification Team",
-      credentials: "RERA ORN 51517 · 25th Floor, Al Saqr Building, Sheikh Zayed Road",
-    },
+    reviewer,
     keyTakeaways: (item.sections || [])
       .slice(0, 4)
       .map((s) => `${s.title}: ${firstSentence(s.text)}`),
-    faqs: [
-      {
-        q: `What is the key guidance from "${item.title}"?`,
-        a: directAnswer,
-      },
-      {
-        q: "How can I verify Dubai project escrow, Title Deed, or transaction comparables independently?",
-        a: "Every Dubai property transfer, project escrow account, Trakheesi permit, and Mollak service-charge budget can be checked directly via the official Dubai Land Department (DLD) portal or Dubai REST application.",
-      },
-      {
-        q: "Can SWK Properties prepare a written AED comparison sheet on this topic?",
-        a: "Yes. Speak with our Sheikh Zayed Road advisory desk (25th Floor, Al Saqr Building · RERA ORN 51517) for a tailored side-by-side floor-plate, payment-plan, and net-yield dossier.",
-      },
-    ],
+    faqs: articleFaqs,
   }
 }
 
-const ALL_RAW: RawBlogItem[] = [
-  ...(era20232026Json as RawBlogItem[]),
-  ...(era20192022Json as RawBlogItem[]),
-  ...(era20142018Json as RawBlogItem[]),
-  ...(era20082013Json as RawBlogItem[]),
-]
-
-export const blogArticles: BlogArticle[] = ALL_RAW.map(hydrateArticle)
+export const blogArticles: BlogArticle[] = (era20232026Json as RawBlogItem[]).map(hydrateArticle)
 
 const ARTICLE_MAP = new Map<string, BlogArticle>(blogArticles.map((a) => [a.slug, a]))
 

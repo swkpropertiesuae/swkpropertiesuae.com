@@ -2,9 +2,9 @@
   {
     "id": "client-south-asia",
     "region": "South Asia",
-    "flag": "SA",
-    "context": "Studio & One-Bedroom Portfolio · Dubai South & JVC",
-    "quote": "Every figure was laid out in plain AED before we committed—4% DLD, developer admin charges, realistic rental expectations, and escrow verification. Nothing was glossed over.",
+    "flag": "IN / BD",
+    "context": "Two-unit rental portfolio · Dubai South & JVC",
+    "quote": "Before we sent a dirham, Haseeb put the 4% DLD fee, developer admin charge, and realistic JVC service charges on one page. No inflated holiday-home projections, just annual rent math we could verify.",
     "image": "/img/clients/buyer-south-asia.webp",
     "rating": 5,
     "approved": true
@@ -12,9 +12,9 @@
   {
     "id": "client-uk-1",
     "region": "United Kingdom",
-    "flag": "GB",
-    "context": "Two-Bedroom Waterfront Apartment · Dubai Marina",
-    "quote": "Buying from London meant relying on candid feedback rather than glossy renders. SWK walked us through service charges, resale liquidity, and developer track records at our own pace.",
+    "flag": "UK",
+    "context": "Two-bedroom apartment · Dubai Marina",
+    "quote": "Buying from London meant I could not walk every building myself. Rex walked me through three Marina towers on live video, pointed out the older chiller plants to avoid, and got the transfer closed on my two-day visit.",
     "image": "/img/clients/buyer-uk-london.webp",
     "rating": 5,
     "approved": true
@@ -23,8 +23,8 @@
     "id": "client-mauritius",
     "region": "Mauritius",
     "flag": "MU",
-    "context": "Off-Plan Lagoon Residence · Dubailand & Dubai South",
-    "quote": "Coordinating an off-plan reservation from Mauritius felt effortless. We had direct developer escrow confirmation, clear construction milestones, and regular updates at every step.",
+    "context": "Off-plan lagoon apartment · Dubai South",
+    "quote": "What gave us confidence from Port Louis was seeing the DLD escrow account number verified directly on Dubai REST before booking. Every construction milestone invoice arrived with progress photos.",
     "image": "/img/clients/buyer-mauritius.webp",
     "rating": 5,
     "approved": true
@@ -33,8 +33,8 @@
     "id": "client-singapore",
     "region": "Singapore",
     "flag": "SG",
-    "context": "Yield-Focused Residential Acquisition · Business Bay",
-    "quote": "Coming from Singapore, I wanted disciplined numbers—net rental yield after community charges, actual DLD transfer comparables, and exit clarity. The shortlist stayed razor-sharp.",
+    "context": "One-bedroom investment unit · Business Bay",
+    "quote": "I asked for net yield after Mollak service charges and 5% management, plus six months of actual DLD resale transfers in the same stack. They sent the raw figures in a day instead of a sales brochure.",
     "image": "/img/clients/buyer-singapore.webp",
     "rating": 5,
     "approved": true
@@ -42,9 +42,9 @@
   {
     "id": "client-uk-2",
     "region": "United Kingdom",
-    "flag": "GB",
-    "context": "Family Townhouse & Residency Plan · Dubai Hills Estate",
-    "quote": "We asked for the honest drawbacks alongside the upside of each community, and got straight answers. Having a UK-experienced advisor on the Dubai desk made the transition seamless.",
+    "flag": "UK",
+    "context": "Four-bedroom family townhouse · Dubai Hills Estate",
+    "quote": "We needed a home near good schools before September term, not a hard sell. Fareed told us plainly which streets get school-run traffic and which layouts resell fastest when we eventually upgrade.",
     "image": "/img/clients/buyer-uk-manchester.webp",
     "rating": 5,
     "approved": true

@@ -2,7 +2,7 @@
 
 import React, { useId, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Building2, Landmark, ShieldCheck, TrendingUp } from "lucide-react";
 import { BracketLink } from "@/components/avenlo/bracket-button";
 import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
@@ -33,10 +33,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "Tier-1 Resale",
     serviceCharge: "AED 22–28 / sq ft",
     summary:
-      "Anchored by Burj Khalifa, Dubai Opera, and Dubai Mall, Downtown combines global trophy demand with year-round executive and short-stay occupancy.",
+      "Anchored by Burj Khalifa, Dubai Opera, and Dubai Mall, Downtown holds steady resale liquidity and year-round corporate and short-let demand.",
     trendPoints: [42, 54, 66, 77, 89, 96],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["Red Line Metro walkable", "Global resale liquidity", "Strong branded premium"],
+    highlights: ["Red Line Metro walkable", "Deep resale liquidity", "Strong branded demand"],
   },
   {
     slug: "palm-jumeirah",
@@ -48,10 +48,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "Scarcity Trophy",
     serviceCharge: "AED 18–34 / sq ft",
     summary:
-      "Fixed beachfront island supply drives enduring appreciation across frond villas, Shoreline apartments, and hospitality-serviced crescent residences.",
+      "Fixed beachfront island supply keeps frond villas, Shoreline apartments, and crescent residences among Dubai's tightest resale markets.",
     trendPoints: [48, 63, 76, 86, 94, 100],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["Zero new frond land", "Global UHNW demand", "High winter holiday yield"],
+    highlights: ["No new frond land", "Global cash buyer base", "High winter holiday yield"],
   },
   {
     slug: "dubai-creek-harbour",
@@ -63,10 +63,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "Rising Core",
     serviceCharge: "AED 18–22 / sq ft",
     summary:
-      "Emaar's flagship marina district overlooking Ras Al Khor sanctuary gains major structural momentum from the confirmed Dubai Metro Blue Line station.",
+      "Emaar's marina district beside Ras Al Khor wetland gains a major rail catalyst from the confirmed Dubai Metro Blue Line station.",
     trendPoints: [34, 46, 61, 74, 86, 95],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["Metro Blue Line catalyst", "Direct Downtown skyline", "Emaar masterplan depth"],
+    highlights: ["Metro Blue Line station", "Direct Downtown skyline", "Single-developer masterplan"],
   },
   {
     slug: "business-bay",
@@ -78,10 +78,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "High Velocity",
     serviceCharge: "AED 19–25 / sq ft",
     summary:
-      "Canal-front branded towers like Bugatti Residences and VELA sit beside Grade-A corporate offices minutes from DIFC and Downtown.",
+      "Canal-front branded towers like Bugatti Residences and Bayz 101 sit minutes from DIFC offices, drawing both corporate tenants and off-plan buyers.",
     trendPoints: [38, 49, 63, 75, 84, 92],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["Strong corporate tenant pool", "Marasi Bay luxury wave", "Residential + Grade-A offices"],
+    highlights: ["Deep corporate tenant pool", "Marasi Bay luxury strip", "Residential + Grade-A offices"],
   },
   {
     slug: "jvc",
@@ -93,10 +93,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "Volume Leader",
     serviceCharge: "AED 13–17 / sq ft",
     summary:
-      "Dubai's top transaction-volume district rewards selective investors choosing design-led Ellington, Binghatti, and Imtiaz buildings with healthy net cash flow.",
+      "Dubai's highest-volume apartment market rewards buyers who pick stronger buildings from Binghatti, Imtiaz, and Ellington with lower service charges.",
     trendPoints: [30, 42, 57, 71, 83, 91],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["Accessible AED entry", "Leading gross rental yield", "Circle Mall & park maturity"],
+    highlights: ["Lower AED entry point", "Strong gross rental yield", "Circle Mall & park maturity"],
   },
   {
     slug: "dubai-hills-estate",
@@ -108,10 +108,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "End-User Anchor",
     serviceCharge: "AED 5–19 / sq ft",
     summary:
-      "Built around an 18-hole golf course, Dubai Hills Mall, and flagship schools, end-user family occupancy anchors remarkable multi-cycle price resilience.",
+      "Built around an 18-hole golf course, Dubai Hills Mall, and established schools, owner-occupier families keep resale values steady across cycles.",
     trendPoints: [36, 51, 68, 81, 91, 98],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["High end-user ownership", "Low villa service charges", "Central Al Khail access"],
+    highlights: ["High owner-occupier share", "Low villa service charges", "Direct Al Khail Road access"],
   },
   {
     slug: "damac-lagoons",
@@ -123,10 +123,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "Handover Inflection",
     serviceCharge: "AED 5–7 / sq ft",
     summary:
-      "Swimmable crystal-lagoon townhouse clusters transitioning from off-plan development into live family rental absorption across Dubailand.",
+      "Swimmable crystal-lagoon townhouse clusters moving from off-plan build into active family leasing along Hessa Street and Dubailand.",
     trendPoints: [26, 40, 56, 70, 84, 93],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["Strong family sq ft value", "Low townhouse Mollak fees", "Resort lagoon lifestyle"],
+    highlights: ["Competitive price per sq ft", "Low townhouse Mollak fees", "Lagoon amenity clusters"],
   },
   {
     slug: "dubai-marina",
@@ -138,10 +138,10 @@ const DISTRICTS: DistrictIntel[] = [
     liquidity: "Deepest Leasing",
     serviceCharge: "AED 18–24 / sq ft",
     summary:
-      "Red Line Metro, Dubai Tram, JBR beach access, and yacht-front promenades sustain one of the deepest year-round tenant pools in the Middle East.",
+      "Red Line Metro, Dubai Tram, JBR beach access, and marina-front walks maintain one of the most liquid year-round rental markets in the UAE.",
     trendPoints: [44, 55, 67, 76, 85, 91],
     years: ["2021", "2022", "2023", "2024", "2025", "2026"],
-    highlights: ["Metro + Tram connectivity", "Year-round expat demand", "Upgraded waterfront stock"],
+    highlights: ["Metro + Tram connectivity", "Year-round expat leasing", "Renovated waterfront stock"],
   },
 ];
 
@@ -179,6 +179,7 @@ function buildSmoothPath(points: number[], w: number, h: number, padX = 24, padY
 
 export function MarketIntelligenceBento() {
   const uid = useId();
+  const prefersReducedMotion = useReducedMotion();
   const [selectedSlug, setSelectedSlug] = useState<string>("downtown-dubai");
   const [hoveredYearIdx, setHoveredYearIdx] = useState<number | null>(null);
   const areaGradId = `${uid}-intel-area`;
@@ -189,17 +190,17 @@ export function MarketIntelligenceBento() {
 
   return (
     <section
-      aria-label="Dubai Real Estate Market Intelligence"
-      className="relative border-y border-white/65 bg-white/24 py-24 backdrop-blur-[2px]"
+      aria-label="Dubai Real Estate Market Numbers"
+      className="relative border-y border-white/65 bg-white/30 py-20 sm:py-24 backdrop-blur-[2px]"
     >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         {/* Section Header */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionEyebrow>DUBAI MARKET INTELLIGENCE</SectionEyebrow>
+            <SectionEyebrow>DUBAI AREA BENCHMARKS</SectionEyebrow>
             <SplitHeading
-              primary="Data-led conviction,"
-              muted="district by district"
+              primary="Dubai district numbers,"
+              muted="yields & Mollak fees"
               className="mt-5"
             />
           </div>
@@ -213,7 +214,7 @@ export function MarketIntelligenceBento() {
           </div>
         </div>
 
-        {/* Interactive District Switcher Pills (Horizontal Swipe Rail on Mobile, Wrapped on Desktop) */}
+        {/* District Switcher Pills */}
         <div className="mt-8 sm:mt-10 flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {DISTRICTS.map((dist) => {
             const isSelected = dist.slug === active.slug;
@@ -221,20 +222,25 @@ export function MarketIntelligenceBento() {
               <button
                 key={dist.slug}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => {
                   setSelectedSlug(dist.slug);
                   setHoveredYearIdx(null);
                 }}
-                className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-medium transition-all duration-200 sm:hover:-translate-y-0.5 ${
+                className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-medium transition-all duration-200 ${
                   isSelected
                     ? "text-white"
-                    : "border border-white/85 bg-white/80 text-[#1e293b] shadow-xs backdrop-blur-xl hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
+                    : "border border-black/10 bg-white/88 text-[#1e293b] shadow-xs hover:border-[#0e1925] hover:bg-white hover:text-[#0e1925]"
                 }`}
               >
                 {isSelected && (
                   <motion.span
-                    layoutId="market-intel-active-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    layoutId={prefersReducedMotion ? undefined : "market-intel-active-pill"}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 32 }
+                    }
                     className="absolute inset-0 rounded-full bg-[#0e1925] shadow-[0_12px_28px_rgba(12,35,58,0.28)]"
                   />
                 )}
@@ -244,26 +250,26 @@ export function MarketIntelligenceBento() {
           })}
         </div>
 
-        {/* Luminous Frosted-Glass Bento Grid */}
+        {/* Bento Grid */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Main Stage: Active District Trajectory + 4 Live KPI Cards */}
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-[28px] border border-white/85 bg-white/84 p-6 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.11)] backdrop-blur-2xl">
+          {/* Left Main Stage */}
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-[28px] border border-white/85 bg-white/90 p-6 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.11)] backdrop-blur-2xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.slug}
-                initial={{ opacity: 0, y: 10 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#2a92ce]/25 bg-[#2a92ce]/[0.08] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2a92ce]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2a92ce]" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#1c75ab]/25 bg-[#1c75ab]/[0.08] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0f4f78]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#1c75ab]" />
                     {active.tier}
                   </span>
                   <Link
                     href={`/communities/${active.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#2a92ce]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0e1925] underline underline-offset-4 transition-colors hover:text-[#1c75ab]"
                   >
                     <span>Explore {active.name}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -275,7 +281,7 @@ export function MarketIntelligenceBento() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{active.summary}</p>
 
-                {/* 4 Crisp KPI Metric Tiles */}
+                {/* 4 KPI Metric Tiles */}
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {[
                     { label: "Indicative / sq ft", value: active.psfAed, icon: Building2 },
@@ -285,24 +291,24 @@ export function MarketIntelligenceBento() {
                   ].map((kpi) => (
                     <div
                       key={kpi.label}
-                      className="rounded-2xl border border-black/[0.06] bg-white/95 p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1c75ab]/35 hover:shadow-md"
+                      className="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1c75ab]/35 hover:shadow-md"
                     >
                       <kpi.icon className="h-4 w-4 text-[#1c75ab]" />
                       <p className="mt-2.5 text-lg sm:text-xl font-semibold tracking-[-0.03em] text-[#0e1925] tabular-nums">
                         {kpi.value}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#64748b]">{kpi.label}</p>
+                      <p className="mt-0.5 text-[11px] text-[#475569]">{kpi.label}</p>
                     </div>
                   ))}
                 </div>
 
-                {/* Interactive Luminous SVG Demand Curve (2021-2026) */}
+                {/* Demand Curve SVG */}
                 <div className="mt-6 rounded-2xl border border-black/[0.06] bg-gradient-to-b from-[#f8fbff] to-white p-4 sm:p-5">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px]">
-                    <span className="font-mono font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#1c75ab]">
+                    <span className="font-mono font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#0f4f78]">
                       2021–2026 ILLUSTRATIVE DEMAND INDEX · <span className="sm:hidden">TAP POINTS</span><span className="hidden sm:inline">HOVER OR FOCUS POINTS</span>
                     </span>
-                    <span className="font-mono font-semibold text-[#2a92ce]">
+                    <span className="font-mono font-semibold text-[#0f4f78]">
                       {hoveredYearIdx !== null
                         ? `${active.years[hoveredYearIdx]} · Index ${Math.round(active.trendPoints[hoveredYearIdx] * 1.9)}`
                         : `Liquidity: ${active.liquidity}`}
@@ -316,11 +322,11 @@ export function MarketIntelligenceBento() {
                   >
                     <defs>
                       <linearGradient id={areaGradId} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2a92ce" stopOpacity="0.24" />
+                        <stop offset="0%" stopColor="#1c75ab" stopOpacity="0.22" />
                         <stop offset="100%" stopColor="#1c75ab" stopOpacity="0.01" />
                       </linearGradient>
                       <linearGradient id={strokeGradId} x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#1c75ab" />
+                        <stop offset="0%" stopColor="#0f4f78" />
                         <stop offset="100%" stopColor="#2a92ce" />
                       </linearGradient>
                     </defs>
@@ -332,7 +338,7 @@ export function MarketIntelligenceBento() {
                         x2="520"
                         y1={y}
                         y2={y}
-                        stroke="rgba(12,35,58,0.07)"
+                        stroke="rgba(12,35,58,0.08)"
                         strokeDasharray="4 4"
                       />
                     ))}
@@ -340,9 +346,9 @@ export function MarketIntelligenceBento() {
                     <motion.path
                       d={area}
                       fill={`url(#${areaGradId})`}
-                      initial={{ opacity: 0 }}
+                      initial={prefersReducedMotion ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ duration: 0.45 }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
                     />
                     <motion.path
                       d={line}
@@ -350,9 +356,9 @@ export function MarketIntelligenceBento() {
                       stroke={`url(#${strokeGradId})`}
                       strokeWidth="3"
                       strokeLinecap="round"
-                      initial={{ pathLength: 0 }}
+                      initial={prefersReducedMotion ? false : { pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
                     />
 
                     {coords.map((pt, idx) => {
@@ -368,6 +374,12 @@ export function MarketIntelligenceBento() {
                           onFocus={() => setHoveredYearIdx(idx)}
                           onBlur={() => setHoveredYearIdx(null)}
                           onClick={() => setHoveredYearIdx(idx)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setHoveredYearIdx(idx);
+                            }
+                          }}
                           className="cursor-pointer focus:outline-none"
                         >
                           <circle cx={pt.x} cy={pt.y} r="14" fill="transparent" />
@@ -375,7 +387,7 @@ export function MarketIntelligenceBento() {
                             cx={pt.x}
                             cy={pt.y}
                             r={isHot ? 6.5 : 4.5}
-                            fill={isHot ? "#2a92ce" : "#ffffff"}
+                            fill={isHot ? "#1c75ab" : "#ffffff"}
                             stroke={isHot ? "#0e1925" : "#1c75ab"}
                             strokeWidth="2.5"
                           />
@@ -383,7 +395,7 @@ export function MarketIntelligenceBento() {
                             x={pt.x}
                             y="206"
                             textAnchor="middle"
-                            className="fill-[#64748b] font-mono text-[10.5px] font-medium"
+                            className="fill-[#475569] font-mono text-[10.5px] font-medium"
                           >
                             {active.years[idx]}
                           </text>
@@ -400,7 +412,7 @@ export function MarketIntelligenceBento() {
                       key={hl}
                       className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-xs font-medium text-[#334155]"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#2a92ce]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#1c75ab]" />
                       {hl}
                     </span>
                   ))}
@@ -409,17 +421,17 @@ export function MarketIntelligenceBento() {
             </AnimatePresence>
           </div>
 
-          {/* Right Column: Live Interactive Yield Comparison Bar Leaderboard */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-[28px] border border-white/85 bg-white/84 p-6 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.11)] backdrop-blur-2xl">
+          {/* Right Column: Yield Comparison Bar Leaderboard */}
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-[28px] border border-white/85 bg-white/90 p-6 sm:p-8 shadow-[0_24px_64px_rgba(12,56,96,0.11)] backdrop-blur-2xl">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c75ab]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0f4f78]">
                 INDICATIVE GROSS YIELD LEADERBOARD
               </p>
               <h3 className="mt-2 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
-                Click any corridor to compare
+                Compare gross yields by area
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#64748b]">
-                Benchmarking gross rental return alongside indicative AED/sq ft across Dubai&apos;s highest-demand residential corridors.
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                Gross rental return alongside indicative AED/sq ft across eight high-demand Dubai residential corridors.
               </p>
 
               <div className="mt-6 space-y-3">
@@ -430,20 +442,21 @@ export function MarketIntelligenceBento() {
                     <button
                       key={bar.slug}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => setSelectedSlug(bar.slug)}
                       className={`group w-full cursor-pointer rounded-2xl border p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 ${
                         isSelected
                           ? "border-[#0e1925] bg-[#0e1925] text-white shadow-md"
-                          : "border-black/[0.06] bg-white/90 text-[#0e1925] hover:border-[#1c75ab]/45 hover:bg-white hover:shadow-sm"
+                          : "border-black/[0.07] bg-white text-[#0e1925] hover:border-[#1c75ab]/45 hover:shadow-sm"
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs font-medium">
                         <span>{bar.name}</span>
                         <span className="font-mono tabular-nums">
-                          <strong className={isSelected ? "text-[#60c6f4]" : "text-[#2a92ce]"}>
+                          <strong className={isSelected ? "text-[#60c6f4]" : "text-[#0f4f78]"}>
                             {bar.yieldVal.toFixed(1)}%
                           </strong>
-                          <span className={`ml-2 text-[10.5px] ${isSelected ? "text-white/65" : "text-[#64748b]"}`}>
+                          <span className={`ml-2 text-[10.5px] ${isSelected ? "text-white/75" : "text-[#475569]"}`}>
                             AED {bar.psf}/sf
                           </span>
                         </span>
@@ -456,11 +469,14 @@ export function MarketIntelligenceBento() {
                         <motion.div
                           initial={false}
                           animate={{ width: `${pct}%` }}
-                          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.45,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
                           className={`h-full rounded-full ${
                             isSelected
-                              ? "bg-gradient-to-r from-[#60c6f4] to-[#60c6f4]"
-                              : "bg-gradient-to-r from-[#1c75ab] to-[#2a92ce]"
+                              ? "bg-gradient-to-r from-[#2a92ce] to-[#60c6f4]"
+                              : "bg-gradient-to-r from-[#0f4f78] to-[#2a92ce]"
                           }`}
                         />
                       </div>
@@ -470,8 +486,8 @@ export function MarketIntelligenceBento() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-[#1c75ab]/15 bg-[#f0f8fe]/80 p-4 text-[11.5px] leading-relaxed text-[#334155]">
-              <strong className="font-semibold text-[#0c233a]">RERA Benchmark Note:</strong> Indicative figures compiled for orientation only—not guaranteed yields or formal valuations. Request a building-specific DLD &amp; Mollak net-yield worksheet from our Sheikh Zayed Road desk.
+            <div className="mt-6 rounded-2xl border border-[#1c75ab]/18 bg-[#f0f8fe]/90 p-4 text-[11.5px] leading-relaxed text-[#334155]">
+              <strong className="font-semibold text-[#0c233a]">RERA Benchmark Note:</strong> Indicative figures compiled for orientation only — not guaranteed yields or formal valuations. Ask our Sheikh Zayed Road desk for a building-specific DLD &amp; Mollak net-yield sheet.
             </div>
           </div>
         </div>

@@ -3,64 +3,30 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Check, ChevronDown, ChevronUp, ShieldCheck } from "lucide-react";
-import { SITE } from "@/lib/swk";
+import { SITE, deskContact } from "@/lib/swk";
 import { usePrefs } from "@/lib/prefs";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { BrandLockup } from "@/components/site/brand-lockup";
-import { PORTAL_PROFILES, SOCIAL_PROFILES, SocialIconRow } from "@/components/site/social-links";
-import { deskContact } from "@/lib/swk";
-
-export function SectionHeading({
-  eyebrow,
-  title,
-  lead,
-  align = "left",
-}: {
-  eyebrow: string;
-  title: React.ReactNode;
-  lead?: string;
-  align?: "left" | "center";
-}) {
-  return (
-    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <div
-        className={`inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#0e1925]/75 ${
-          align === "center" ? "justify-center" : ""
-        }`}
-      >
-        <span className="inline-block h-[5px] w-[5px] bg-[#0e1925]" aria-hidden="true" />
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="mt-4 text-[30px] sm:text-[42px] md:text-[50px] font-medium leading-[1.06] tracking-[-0.04em] text-[#0e1925]">
-        {title}
-      </h2>
-      {lead ? (
-        <p className="mt-4 text-[15px] sm:text-[17px] leading-[1.6] text-[#4a5768]">{lead}</p>
-      ) : null}
-    </div>
-  );
-}
-
-const SOCIAL_LINKS: [string, string][] = SOCIAL_PROFILES.map((p) => [p.label, p.href]);
+import { PORTAL_PROFILES, SocialIconRow } from "@/components/site/social-links";
 
 const DESKS = [deskContact("sales"), deskContact("general")];
 
 const FOOTER_TC_CLAUSES = [
   {
     title: "1. Developer-Dependent Pricing & Availability",
-    text: "All properties, starting prices (including Hot Projects such as Azizi Venice Studio, Binghatti Studio, and Tarrad Residences), payment plans, unit sizes, incentives, and handover dates depend strictly on the respective developer, owner, and current prevailing market conditions and are subject to change or withdrawal without prior notice. Website content does not constitute a binding offer.",
+    text: "All residences, launch guides (across Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz, Azizi, and secondary listings), payment schedules, unit areas, incentives, and handover quarters depend on the respective developer, owner, and live market conditions and may change or be withdrawn without notice. Nothing on this site is a binding offer.",
   },
   {
-    title: "2. Off-Plan Fees, RERA Escrow & Developers Admin Fees",
-    text: "Primary off-plan purchases in Dubai carry no mortgage registration fees, no DLD Registration Trustee fees, and typically 0% buyer agency commission. Buyers pay applicable 4% DLD Oqood registration fees plus approximate Developers Admin fees of AED 4,000–5,500 (varying by developer) as governed solely by the official SPA and Dubai Law No. 8 of 2007 escrow rules.",
+    title: "2. Off-Plan Fees, RERA Escrow & Admin Charges",
+    text: "Primary off-plan purchases in Dubai carry 0% buyer agency commission, no DLD Trustee transfer fee, and no mortgage registration fee at booking. Buyers pay the 4% DLD Oqood fee plus developer admin charges (typically AED 4,000–5,500) as stated in the official SPA and paid into the project's Dubai Law No. 8 of 2007 RERA escrow account.",
   },
   {
     title: "3. Calculator, Currency & Advisory Disclaimer",
-    text: "All UAE mortgage repayments, DLD upfront cost outputs, rental yields, and foreign currency conversions are indicative mathematical estimates in UAE Dirhams (AED) for general information only—not financial, mortgage, investment, Golden Visa, or tax advice. Bank financing is subject to UAE Central Bank LTV/DBR guidelines and independent lender underwriting.",
+    text: "Mortgage instalments, DLD closing estimates, rental yields, and currency conversions are mathematical guides in UAE Dirhams (AED) for general reference — not financial, lending, immigration, or tax advice. Mortgages remain subject to UAE Central Bank LTV/DBR rules and bank underwriting.",
   },
   {
     title: "4. Trademarks, AML/PDPL Compliance & Governing Law",
-    text: "Developer names, logos, and architectural renders remain the intellectual property of their respective owners. SWK Properties LLC (RERA ORN 51517) operates under UAE AML/CTF Law (Federal Decree-Law No. 20 of 2018), UAE PDPL (Federal Decree-Law No. 45 of 2021), and UAE Cybercrime Law (Federal Decree-Law No. 34 of 2021). Governed exclusively by UAE federal law and the laws of the Emirate of Dubai (Dubai Courts).",
+    text: "Developer names, trademarks, and architectural renders belong to their respective owners. SWK Properties LLC (RERA ORN 51517) operates under UAE AML/CTF Law (Federal Decree-Law No. 20 of 2018), UAE PDPL (Federal Decree-Law No. 45 of 2021), and UAE Cybercrime Law (Federal Decree-Law No. 34 of 2021), governed by UAE federal law and the courts of Dubai.",
   },
 ];
 
@@ -104,7 +70,7 @@ export function SiteFooter() {
           marketingConsent: true,
           companyWebsite,
           formLoadedAt: formLoadedAtRef.current,
-          pageUrl: typeof window !== "undefined" ? window.location.href : SITE.url,
+          pageUrl: typeof window !== "undefined" ? window.location.pathname : "/",
           attribution,
         }),
       });
@@ -125,28 +91,29 @@ export function SiteFooter() {
   };
 
   const scrollToTop = () => {
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    if (typeof window === "undefined") return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   return (
     <footer className="relative w-full overflow-hidden bg-[#0e1925] text-white">
-      <div className="mx-auto max-w-[1260px] px-4 pt-20 pb-24 sm:px-8">
+      <div className="mx-auto max-w-[1260px] px-4 pt-20 pb-32 sm:px-8">
         {/* Top Brand Row */}
         <div className="mb-14 flex flex-wrap items-center justify-between gap-6 border-b border-white/[0.08] pb-10">
           <Link
             href="/"
-            className="group inline-flex items-center rounded-xl transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="group inline-flex items-center rounded-xl transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             aria-label="SWK Properties — Home"
           >
             <BrandLockup tone="dark" className="text-[15px] sm:text-[20px]" />
           </Link>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#162436] px-4 py-2 text-xs text-white/85">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#162436] px-4 py-2 text-xs text-white/90">
             <span className="h-1.5 w-1.5 rounded-full bg-[#60c6f4]" aria-hidden="true" />
             <span>
-              RERA ORN <strong>{SITE.reraOrn}</strong> · Sheikh Zayed Road, Dubai
+              RERA ORN <strong>{SITE.reraOrn}</strong>
+              {SITE.tradeLicense ? ` · Licence ${SITE.tradeLicense}` : ""} · Sheikh Zayed Road, Dubai
             </span>
           </div>
         </div>
@@ -156,8 +123,8 @@ export function SiteFooter() {
           {/* Col 1: Newsletter Card */}
           <div className="lg:col-span-4">
             <div className="rounded-2xl border border-white/[0.08] bg-[#162436] p-6 sm:p-7">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
-                NEWSLETTER
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9bb2c9]">
+                MONTHLY BRIEFING
               </p>
               <h3 className="mt-2.5 text-[20px] font-medium tracking-[-0.025em] text-white">
                 Dubai launch notes, once a month.
@@ -198,22 +165,22 @@ export function SiteFooter() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
                       autoComplete="email"
-                      className="w-full rounded-lg border border-[#253649] bg-[#0e1925] px-4 py-3 text-sm text-white placeholder:text-[#7a8797] focus:border-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#253649] bg-[#0e1925] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#8ea3b8] focus:border-white focus:outline-none"
                     />
                   </div>
-                  <label className="flex cursor-pointer items-start gap-2.5 text-[11px] leading-snug text-[#9ba7b4]">
+                  <label className="flex cursor-pointer items-start gap-2.5 text-[11px] leading-snug text-[#b5c4d4]">
                     <input
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#60c6f4]"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#60c6f4]"
                     />
                     <span>
-                      Send me monthly Dubai market &amp; developer launch updates (UAE PDPL opt-in; unsubscribe anytime).
+                      Send me monthly Dubai market &amp; developer launch notes (UAE PDPL opt-in; unsubscribe anytime).
                     </span>
                   </label>
                   {errorMsg ? (
-                    <p className="text-xs text-rose-400" role="alert">
+                    <p className="text-xs text-rose-300" role="alert">
                       {errorMsg}
                     </p>
                   ) : null}
@@ -231,14 +198,14 @@ export function SiteFooter() {
 
           {/* Col 2: MAIN PAGES */}
           <div className="lg:col-span-3">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9bb2c9]">
               MAIN PAGES
             </p>
             <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px] text-white/85">
               <Link href="/" className="hover:text-[#60c6f4] transition-colors">Home</Link>
               <Link href="/agents" className="hover:text-[#60c6f4] transition-colors">Our Team</Link>
               <Link href="/about" className="hover:text-[#60c6f4] transition-colors">About</Link>
-              <Link href="/insights" className="hover:text-[#60c6f4] transition-colors">Insights</Link>
+              <Link href="/insights" className="hover:text-[#60c6f4] transition-colors">Briefings</Link>
               <Link href="/properties" className="hover:text-[#60c6f4] transition-colors">Properties</Link>
               <Link href="/guides" className="hover:text-[#60c6f4] transition-colors">Guides</Link>
               <Link href="/off-plan" className="hover:text-[#60c6f4] transition-colors">Off-Plan</Link>
@@ -254,7 +221,7 @@ export function SiteFooter() {
 
           {/* Col 3: SERVICES */}
           <div className="lg:col-span-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9bb2c9]">
               SERVICES
             </p>
             <ul className="mt-4 space-y-2.5 text-[14px] text-white/85">
@@ -270,7 +237,7 @@ export function SiteFooter() {
 
           {/* Col 4: OFFICE & CONTACTS */}
           <div className="lg:col-span-3">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9bb2c9]">
               OFFICE &amp; DESKS
             </p>
             <div className="mt-4 space-y-2.5 text-[14px] text-white/85 leading-relaxed">
@@ -282,7 +249,7 @@ export function SiteFooter() {
               </p>
               {DESKS.map((d) => (
                 <div key={d.desk}>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9bb2c9]">
                     {d.label} <span className="normal-case tracking-normal">· {d.scope}</span>
                   </p>
                   <p className="flex flex-wrap items-center gap-2">
@@ -307,31 +274,37 @@ export function SiteFooter() {
                   </p>
                 </div>
               ))}
-              <p className="text-xs text-white/70">
+              <p className="text-xs text-white/75">
                 UK Advisory (Rex):{" "}
                 <a
                   href={`tel:${SITE.ukAdvisoryPhoneRaw}`}
-                  className="text-white/90 hover:text-[#60c6f4] transition-colors"
+                  onClick={() => trackEvent("phone_click", { location: "footer", desk: "uk_advisory" })}
+                  className="text-white/95 hover:text-[#60c6f4] transition-colors"
                 >
                   {SITE.ukAdvisoryPhone}
                 </a>
               </p>
-              <p className="text-xs text-[#7a8797]">{SITE.hours.full}</p>
+              <p className="text-xs text-[#9bb2c9]">{SITE.hours.full}</p>
             </div>
 
             <div className="mt-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">Follow SWK</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9bb2c9]">Follow SWK</p>
               <SocialIconRow
                 className="mt-2.5"
                 buttonClassName="border border-white/15 bg-[#162436] text-white/85 hover:border-[#60c6f4] hover:text-[#60c6f4]"
               />
               {PORTAL_PROFILES.length ? (
-                <p className="mt-3 text-xs text-white/70">
+                <p className="mt-3 text-xs text-white/75">
                   Our listings on{" "}
                   {PORTAL_PROFILES.map((p, i) => (
                     <span key={p.label}>
                       {i > 0 ? (i === PORTAL_PROFILES.length - 1 ? " & " : ", ") : null}
-                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-white/90 underline-offset-4 hover:text-[#60c6f4] hover:underline">
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white/95 underline-offset-4 hover:text-[#60c6f4] hover:underline"
+                      >
                         {p.label}
                       </a>
                     </span>
@@ -339,29 +312,13 @@ export function SiteFooter() {
                 </p>
               ) : null}
             </div>
-
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#162436] px-3.5 py-1.5 text-[11px] text-white/85">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#60c6f4]" aria-hidden="true" />
-              <span>
-                RERA ORN <strong>{SITE.reraOrn}</strong>
-                {SITE.tradeLicense ? ` · Licence ${SITE.tradeLicense}` : ""} ·{" "}
-                <a
-                  href="https://dubailand.gov.ae"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-[#60c6f4]"
-                >
-                  dubailand.gov.ae
-                </a>
-              </span>
-            </div>
           </div>
         </div>
 
-        {/* Prominently Visible Legal Terms & Conditions Box at Footer */}
+        {/* Mandatory Regulatory Disclosures Box */}
         <section
           aria-label="Terms and Conditions and Mandatory Regulatory Disclosures"
-          className="mt-14 rounded-2xl border border-white/[0.12] bg-[#191919] p-5 sm:p-7"
+          className="mt-14 rounded-2xl border border-white/[0.12] bg-[#162436] p-5 sm:p-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
             <div className="flex items-center gap-2.5">
@@ -375,67 +332,70 @@ export function SiteFooter() {
                 type="button"
                 onClick={() => setTcExpanded((v) => !v)}
                 aria-expanded={tcExpanded}
+                aria-controls="footer-legal-clauses"
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-medium text-white/90 hover:border-[#60c6f4] hover:text-[#60c6f4]"
               >
-                <span>{tcExpanded ? "Collapse Legal Clauses" : "View All Clauses"}</span>
+                <span>{tcExpanded ? "Hide Clauses" : "Read 4 Key Clauses"}</span>
                 {tcExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
               </button>
               <Link
                 href="/terms"
                 className="inline-flex items-center rounded-full bg-[#60c6f4] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0a1624] hover:bg-white transition-colors"
               >
-                Full Terms &amp; Conditions →
+                Full Terms →
               </Link>
             </div>
           </div>
 
-          <p className="mt-4 text-[12px] leading-relaxed text-white/80">
-            <strong className="text-white">Mandatory Pricing &amp; Availability Terms:</strong> All properties, starting prices, unit availability, floor plans, incentives, and payment schedules listed on{" "}
-            <strong className="text-white">{SITE.domain}</strong> depend strictly on the respective developer, property owner, and prevailing current market conditions, and are subject to change or withdrawal without prior notice. Nothing on this website constitutes a binding legal offer or financial/tax/mortgage advice. On primary Dubai off-plan purchases, there are{" "}
-            <strong className="text-[#60c6f4]">no mortgage registration fees</strong> and{" "}
-            <strong className="text-[#60c6f4]">no trustee fees</strong>; approximate{" "}
-            <strong className="text-white">Developers Admin fees (AED 4,000–5,500)</strong> and 4% DLD/Oqood fees apply as confirmed in the official SPA.
+          <p className="mt-4 text-[12px] leading-relaxed text-white/82">
+            <strong className="text-white">Pricing &amp; Availability Notice:</strong> All properties, starting prices, unit availability, floor plans, incentives, and payment schedules on{" "}
+            <strong className="text-white">{SITE.domain}</strong> depend on the respective developer, owner, and live market conditions, and may change or be withdrawn without notice. Nothing on this site is a binding legal offer or financial, tax, or lending advice. Primary Dubai off-plan bookings carry{" "}
+            <strong className="text-[#60c6f4]">0% buyer commission</strong>,{" "}
+            <strong className="text-[#60c6f4]">no mortgage registration fee at booking</strong>, and{" "}
+            <strong className="text-[#60c6f4]">no DLD Trustee fee</strong>; buyers pay 4% DLD Oqood plus developer admin fees (approx. AED 4,000–5,500) as stated in the official SPA.
           </p>
 
           <div
-            className={`mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 border-t border-white/[0.08] pt-4 text-[11.5px] leading-relaxed text-[#9ba7b4] ${
-              tcExpanded ? "grid" : "hidden sm:grid"
+            id="footer-legal-clauses"
+            className={`mt-4 grid-cols-1 gap-4 md:grid-cols-2 border-t border-white/[0.08] pt-4 text-[11.5px] leading-relaxed text-[#b5c4d4] ${
+              tcExpanded ? "grid" : "hidden"
             }`}
           >
             {FOOTER_TC_CLAUSES.map((clause) => (
               <div key={clause.title} className="space-y-1">
-                <p className="font-semibold text-white/90">{clause.title}</p>
+                <p className="font-semibold text-white/95">{clause.title}</p>
                 <p>{clause.text}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Bottom Utility Pill Row */}
+        {/* Bottom Utility Row */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-8 sm:flex-row">
-          {/* Pill 1: Socials */}
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-[#162436]/95 px-4 py-2 text-xs text-white/80 backdrop-blur-md">
-            {SOCIAL_LINKS.filter(([, href]) => href).map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer me"
-                className="hover:text-[#60c6f4] transition-colors"
-              >
-                {label}
-              </a>
-            ))}
+          {/* Pill 1: Language & DLD Registry */}
+          <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-[#162436] px-4 py-2 text-xs text-white/85">
+            <Link href="/ar" hrefLang="ar" lang="ar" className="hover:text-[#60c6f4] transition-colors">
+              العربية
+            </Link>
+            <span className="text-white/30">·</span>
+            <a
+              href="https://dubailand.gov.ae"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#60c6f4] transition-colors"
+            >
+              Verify on dubailand.gov.ae ↗
+            </a>
           </div>
 
-          {/* Pill 2: Copyright + Direct Legal Links */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-[#162436]/95 px-4 py-2 text-xs text-white/75 backdrop-blur-md">
+          {/* Pill 2: Copyright + Legal */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-[#162436] px-4 py-2 text-xs text-white/80">
             <span>
               © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {SITE.legalName}. RERA ORN {SITE.reraOrn}.
             </span>
             <span className="text-white/30">·</span>
             <Link href="/terms" className="text-[#60c6f4] hover:underline">
-              Terms &amp; Conditions
+              Terms
             </Link>
             <span className="text-white/30">·</span>
             <Link href="/privacy" className="hover:text-white">
@@ -447,7 +407,7 @@ export function SiteFooter() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#162436]/95 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#60c6f4] hover:bg-[#60c6f4] hover:text-[#0a1624] hover:shadow-[0_10px_24px_rgba(96,198,244,0.3)]"
+            className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#162436] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#60c6f4] hover:bg-[#60c6f4] hover:text-[#0a1624] hover:shadow-[0_10px_24px_rgba(96,198,244,0.3)]"
           >
             <span>Back to top</span>
             <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />

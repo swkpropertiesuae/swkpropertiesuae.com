@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, Mail, Phone } from "lucide-react";
+import { Check, Mail, Phone, ShieldCheck } from "lucide-react";
 import { SITE, team } from "@/lib/swk";
-import { getListingsByAgent, listings } from "@/lib/listings";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { getListingsByAgent } from "@/lib/listings";
+import { buildMetadata, breadcrumbSchema, personLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PropertyCard } from "@/components/site/property-card";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 
 const AGENT_COMMUNITIES: Record<string, string[]> = {
   "mohammad-haseeb": ["Downtown Dubai", "Dubai Hills Estate", "Dubai South", "Palm Jumeirah"],
@@ -24,6 +24,13 @@ const AGENT_COMMUNITIES: Record<string, string[]> = {
   "sanket-katariya": ["JVC", "DLRC", "Dubai Silicon Oasis", "Dubai South"],
   "mohd-shahid-khan": ["Sheikh Zayed Road", "Downtown Dubai", "Business Bay"],
 };
+
+const OPERATIONS_DESK_SCOPE = [
+  "RERA Form A, Form B, and Form F paperwork review prior to trustee appointment",
+  "Developer NOC, Oqood registration, and DLD escrow transfer coordination",
+  "Handover snagging checklists, DEWA activation, and Ejari tenancy filing",
+  "Direct client routing across Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz & Azizi",
+];
 
 export function generateStaticParams() {
   return team.map((m) => ({ slug: m.slug }));
@@ -45,8 +52,8 @@ export async function generateMetadata({
     });
   }
   return buildMetadata({
-    title: `${member.name} — ${member.role}`,
-    description: `${member.bio} Contact ${member.name} at SWK Properties Dubai (RERA ORN ${SITE.reraOrn}).`,
+    title: `${member.name} | Dubai Property Advisor`,
+    description: `Speak directly with ${member.name}, ${member.role} at SWK Properties Dubai (RERA ORN ${SITE.reraOrn}). Languages: ${member.allLanguages.join(", ")}.`,
     path: `/agents/${member.slug}`,
     ogImage: member.photo,
   });
@@ -62,36 +69,30 @@ export default async function AgentProfilePage({
   if (!member) notFound();
 
   const assigned = getListingsByAgent(member.slug);
-  const shownListings = assigned.length > 0 ? assigned : listings.slice(0, 3);
   const areas = AGENT_COMMUNITIES[member.slug] ?? ["Dubai", "Sheikh Zayed Road"];
 
   return (
     <div className="bg-transparent">
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "RealEstateAgent",
-          "@id": `${SITE.url}/agents/${member.slug}#agent`,
-          name: member.name,
-          jobTitle: member.role,
-          url: `${SITE.url}/agents/${member.slug}`,
-          image: `${SITE.url}${member.photo}`,
-          telephone: member.phoneDisplay,
-          knowsLanguage: member.allLanguages,
-          areaServed: areas,
-          parentOrganization: { "@id": `${SITE.url}/#organization` },
-          ...(member.brn
-            ? { identifier: { "@type": "PropertyValue", name: "RERA BRN", value: member.brn } }
-            : {}),
-          ...(member.bayutUrl ? { sameAs: [member.bayutUrl] } : {}),
-        }}
-      />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Advisors", path: "/agents" },
-          { name: member.name, path: `/agents/${member.slug}` },
-        ])}
+        data={[
+          personLd({
+            slug: member.slug,
+            name: member.name,
+            role: member.role,
+            description: member.bio,
+            image: member.photo,
+            languages: member.allLanguages,
+            telephone: member.phoneDisplay,
+            brn: member.brn,
+            sameAs: member.bayutUrl ? [member.bayutUrl] : undefined,
+            specialties: [...member.specialties, ...areas],
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Advisors", path: "/agents" },
+            { name: member.name, path: `/agents/${member.slug}` },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
@@ -131,7 +132,7 @@ export default async function AgentProfilePage({
         }
       />
 
-      {/* Avenlo 2-Column Studio Portrait + Editorial Dossier */}
+      {/* 2-Column Studio Portrait + Editorial Dossier */}
       <section className="mx-auto max-w-[1260px] px-4 py-14 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5">
@@ -147,18 +148,23 @@ export default async function AgentProfilePage({
           <div className="lg:col-span-7 space-y-8">
             <div>
               <SectionEyebrow>ABOUT</SectionEyebrow>
-              <p className="mt-4 text-[17px] leading-[1.7] text-[#253649]">{member.bio}</p>
+              <h2 className="mt-3 text-2xl font-medium tracking-[-0.025em] text-[#0e1925]">
+                Advisory Background &amp; Desk Focus
+              </h2>
+              <p data-speakable className="mt-3 text-[17px] leading-[1.7] text-[#253649]">
+                {member.bio}
+              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 border-y border-black/[0.08] py-7">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#526071]">
                   CORE SPECIALTIES
-                </p>
+                </h3>
                 <ul className="mt-3.5 space-y-2.5 text-sm text-[#0e1925]">
                   {member.specialties.map((s) => (
                     <li key={s} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#156ea1]" aria-hidden="true" />
                       <span>{s}</span>
                     </li>
                   ))}
@@ -166,9 +172,9 @@ export default async function AgentProfilePage({
               </div>
 
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#526071]">
                   FOCUS DEVELOPERS &amp; AREAS
-                </p>
+                </h3>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {member.topDevelopers.map((dev) => (
                     <span
@@ -179,7 +185,7 @@ export default async function AgentProfilePage({
                     </span>
                   ))}
                 </div>
-                <p className="mt-4 text-xs text-[#687586]">
+                <p className="mt-4 text-xs text-[#475569]">
                   Corridors: <strong className="font-medium text-[#0e1925]">{areas.join(" · ")}</strong>
                 </p>
               </div>
@@ -187,7 +193,7 @@ export default async function AgentProfilePage({
 
             {/* Language Skills */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#7a8797] mr-1">
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#526071] mr-1">
                 Languages:
               </span>
               {member.languages.map((lang) => (
@@ -201,7 +207,7 @@ export default async function AgentProfilePage({
               {member.addonLanguages.map((lang) => (
                 <span
                   key={lang}
-                  className="rounded-full border border-[#2a92ce]/30 bg-[#2a92ce]/10 px-3 py-1 font-medium text-[#1c75ab]"
+                  className="rounded-full border border-[#156ea1]/30 bg-[#2a92ce]/10 px-3 py-1 font-medium text-[#156ea1]"
                 >
                   + {lang} (Add-on)
                 </span>
@@ -215,9 +221,9 @@ export default async function AgentProfilePage({
               </BracketLink>
               <a
                 href={`tel:${member.phoneRaw}`}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#0e1925] hover:text-[#2a92ce]"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#0e1925] hover:text-[#156ea1]"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>{member.phoneDisplay}</span>
               </a>
               <a
@@ -226,16 +232,16 @@ export default async function AgentProfilePage({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#2a92ce]/30 bg-[#2a92ce]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#1c75ab] transition-colors hover:bg-[#2a92ce] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#156ea1]/30 bg-[#2a92ce]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#156ea1] transition-colors hover:bg-[#156ea1] hover:text-white"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="inline-flex items-center gap-2 text-sm text-[#4a5768] hover:text-[#0e1925]"
+                className="inline-flex items-center gap-2 text-sm text-[#44515f] hover:text-[#0e1925]"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>{SITE.email}</span>
               </a>
             </div>
@@ -243,32 +249,66 @@ export default async function AgentProfilePage({
         </div>
       </section>
 
-      {/* Currently on Our Books */}
+      {/* Assigned Listings OR Operations & Conveyancing Desk Summary */}
       <section className="border-y border-white/60 bg-white/24 backdrop-blur-[2px] py-16">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <SectionEyebrow>CURRENTLY ON OUR BOOKS</SectionEyebrow>
-              <SplitHeading
-                primary={`Selected residences`}
-                muted={`advised by ${member.name.split(" ")[0]}`}
-                size="md"
-                inline
-                className="mt-4"
-              />
+          {assigned.length > 0 ? (
+            <>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <SectionEyebrow>CURRENTLY ON OUR BOOKS</SectionEyebrow>
+                  <SplitHeading
+                    primary="Active listings"
+                    muted={`advised by ${member.name.split(" ")[0]}`}
+                    size="md"
+                    inline
+                    className="mt-4"
+                  />
+                </div>
+                <Link
+                  href="/properties"
+                  className="text-xs font-medium uppercase tracking-[0.14em] text-[#0e1925] underline underline-offset-4 hover:text-[#156ea1]"
+                >
+                  All Properties →
+                </Link>
+              </div>
+              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {assigned.slice(0, 3).map((item) => (
+                  <PropertyCard key={item.slug} listing={item} />
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="rounded-3xl border border-white/80 bg-white/88 p-8 sm:p-10 shadow-[0_16px_44px_rgba(12,56,96,0.08)]">
+              <div className="flex flex-wrap items-start justify-between gap-6">
+                <div className="max-w-2xl">
+                  <SectionEyebrow>OPERATIONS &amp; CONVEYANCING DESK</SectionEyebrow>
+                  <h2 className="mt-3 text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
+                    Transaction coordination across every SWK mandate
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#44515f]">
+                    Rather than holding individual residential listings, {member.name} oversees brokerage compliance, transfer documentation, and developer coordination across our Sheikh Zayed Road office.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <BracketLink href="/properties" variant="light" size="sm">
+                    Browse Ready Homes
+                  </BracketLink>
+                  <BracketLink href="/off-plan" variant="light" size="sm">
+                    Explore Off-Plan
+                  </BracketLink>
+                </div>
+              </div>
+              <ul className="mt-7 grid grid-cols-1 gap-3.5 border-t border-black/[0.08] pt-6 sm:grid-cols-2 text-sm text-[#0e1925]">
+                {OPERATIONS_DESK_SCOPE.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#156ea1]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <Link
-              href="/properties"
-              className="text-xs font-medium uppercase tracking-[0.14em] text-[#0e1925] underline underline-offset-4"
-            >
-              All Properties →
-            </Link>
-          </div>
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {shownListings.slice(0, 3).map((item) => (
-              <PropertyCard key={item.slug} listing={item} />
-            ))}
-          </div>
+          )}
         </div>
       </section>
 
@@ -281,8 +321,6 @@ export default async function AgentProfilePage({
           subheading="Your brief is routed directly to this advisor at our Sheikh Zayed Road desk."
         />
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

@@ -3,13 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { GUIDES, getGuide } from "@/lib/guides";
-import { buildMetadata, articleSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, articleLd, faqLd, breadcrumbLd, howToLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { Faq } from "@/components/site/faq";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { CtaBanner } from "@/components/avenlo/motion";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -31,9 +30,13 @@ export async function generateMetadata({
     });
   }
   return buildMetadata({
-    title: guide.title,
-    description: guide.directAnswer,
+    title: guide.metaTitle || guide.title,
+    description: guide.metaDescription || guide.directAnswer,
     path: `/guides/${guide.slug}`,
+    image: guide.heroImage,
+    type: "article",
+    publishedTime: guide.lastUpdated,
+    modifiedTime: guide.updatedAt,
     keywords: [guide.title, guide.eyebrow, "Dubai real estate guide", "RERA ORN 51517"],
   });
 }
@@ -47,28 +50,50 @@ export default async function GuideDetailPage({
   const guide = getGuide(slug);
   if (!guide) notFound();
 
+  const wordCount = [
+    guide.directAnswer,
+    ...guide.sections.map((s) => `${s.heading} ${s.summary} ${s.bullets.join(" ")}`),
+  ]
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
   return (
     <div className="bg-transparent">
       <JsonLd
-        id="ld-guide-article"
-        data={articleSchema({
-          title: guide.title,
-          description: guide.directAnswer,
-          path: `/guides/${guide.slug}`,
-          datePublished: "2026-09-01",
-          dateModified: guide.updatedAt,
-          image: "/img/hero/banner-communities.webp",
-          authorName: guide.reviewedBy,
-        })}
-      />
-      {guide.faqs.length > 0 ? <JsonLd id="ld-guide-faq" data={faqSchema(guide.faqs)} /> : null}
-      <JsonLd
-        id="ld-guide-breadcrumb"
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Guides", path: "/guides" },
-          { name: guide.title, path: `/guides/${guide.slug}` },
-        ])}
+        id="ld-guide"
+        data={[
+          articleLd({
+            schemaType: "Article",
+            title: guide.title,
+            description: guide.metaDescription || guide.directAnswer,
+            path: `/guides/${guide.slug}`,
+            datePublished: guide.lastUpdated,
+            dateModified: guide.updatedAt,
+            image: guide.heroImage,
+            category: guide.eyebrow,
+            authorName: guide.reviewerName,
+            authorRole: guide.reviewerRole,
+            authorSlug: guide.reviewerSlug,
+            wordCount,
+          }),
+          howToLd({
+            name: guide.title,
+            description: guide.subtitle,
+            path: `/guides/${guide.slug}`,
+            steps: guide.sections.map((sec) => ({
+              name: sec.heading,
+              text: `${sec.summary} ${sec.bullets.join(" ")}`,
+            })),
+          }),
+          ...(guide.faqs.length > 0 ? [faqLd(guide.faqs)] : []),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Guides", path: "/guides" },
+            { name: guide.title, path: `/guides/${guide.slug}` },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
@@ -79,7 +104,7 @@ export default async function GuideDetailPage({
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Guides", href: "/guides" },
-          { label: guide.eyebrow },
+          { label: guide.title },
         ]}
         meta={
           <>
@@ -87,7 +112,12 @@ export default async function GuideDetailPage({
             <span className="text-[#c8d3de]">·</span>
             <span>Updated {guide.lastUpdated}</span>
             <span className="text-[#c8d3de]">·</span>
-            <span>Reviewed by {guide.reviewedBy}</span>
+            <Link
+              href={`/agents/${guide.reviewerSlug}`}
+              className="underline underline-offset-4 hover:text-[#156ea1]"
+            >
+              Reviewed by {guide.reviewedBy}
+            </Link>
           </>
         }
         actions={
@@ -97,14 +127,16 @@ export default async function GuideDetailPage({
         }
       />
 
-      {/* Uncluttered Single-Column Frosted Glass Reading Layout */}
-      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-12">
+      {/* Single-Column Frosted Glass Reading Layout */}
+      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/90 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-12">
         {/* Direct Executive Summary */}
-        <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+        <div className="rounded-2xl border border-[#0e1925]/10 bg-[#f4f8fb] p-6 sm:p-8">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#156ea1]">
             DIRECT ANSWER
           </p>
-          <p data-speakable className="mt-3 text-[16px] leading-[1.7] text-[#0e1925]">{guide.directAnswer}</p>
+          <p data-speakable className="mt-3 text-[16px] leading-[1.7] text-[#0e1925]">
+            {guide.directAnswer}
+          </p>
         </div>
 
         {/* Guide Sections */}
@@ -113,11 +145,11 @@ export default async function GuideDetailPage({
             <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
               {sec.heading}
             </h2>
-            <p className="text-[16px] leading-[1.7] text-[#44515f]">{sec.summary}</p>
-            <ul className="space-y-3 pt-2 text-sm leading-relaxed text-[#44515f]">
+            <p className="text-[16px] leading-[1.7] text-[#3a4756]">{sec.summary}</p>
+            <ul className="space-y-3 pt-2 text-sm leading-relaxed text-[#3a4756]">
               {sec.bullets.map((b) => (
                 <li key={b} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#156ea1]" aria-hidden="true" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -130,7 +162,7 @@ export default async function GuideDetailPage({
           </section>
         ))}
 
-        {/* Crisp Architectural Comparison Table */}
+        {/* Comparison Table */}
         <section className="space-y-4">
           <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             {guide.comparisonTable.caption}
@@ -146,7 +178,7 @@ export default async function GuideDetailPage({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.06] text-[#44515f]">
+              <tbody className="divide-y divide-black/[0.06] bg-white text-[#3a4756]">
                 {guide.comparisonTable.rows.map((row, idx) => (
                   <tr key={idx}>
                     {row.map((cell, ci) => (
@@ -193,11 +225,9 @@ export default async function GuideDetailPage({
           context="advisory"
           subject={guide.title}
           heading="Ask an advisor about your situation"
-          subheading="Receive a tailored Dubai cost sheet and timeline from our Sheikh Zayed Road desk."
+          subheading="Request an itemized Dubai AED cost sheet and realistic closing timeline from our Sheikh Zayed Road desk."
         />
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

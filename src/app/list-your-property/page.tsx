@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { SITE } from "@/lib/swk";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, serviceLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { OwnerValuation } from "@/components/investor/owner-valuation";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+
+const PAGE_DESCRIPTION =
+  "Sell or lease your Dubai apartment, villa, or office with SWK Properties (ORN 51517). DLD comparable valuation, RERA Form A, and Trakheesi marketing.";
 
 export const metadata: Metadata = buildMetadata({
-  title: "List Your Property in Dubai — Sell or Lease With SWK",
-  description:
-    "Instruct SWK Properties (RERA ORN 51517) to sell or lease your Dubai apartment, villa, or commercial asset. DLD comparable valuation, RERA Form A, and Trakheesi permit marketing.",
+  title: "List Your Property in Dubai — Sell or Lease",
+  description: PAGE_DESCRIPTION,
   path: "/list-your-property",
   keywords: [
     "sell property in Dubai",
@@ -25,7 +27,7 @@ const SELLER_STEPS = [
   {
     num: "01",
     title: "DLD Evidence Valuation",
-    desc: "We benchmark recent achieved DLD transfers and Ejari leases in your building—separating wishful portal prices from closing reality.",
+    desc: "We benchmark recent achieved DLD transfers and Ejari leases in your building — separating wishful portal prices from real closing figures.",
     offset: "lg:mt-0",
   },
   {
@@ -36,8 +38,8 @@ const SELLER_STEPS = [
   },
   {
     num: "03",
-    title: "Architectural Presentation",
-    desc: "Clean architectural photography, qualified buyer/tenant screening, and coordinated viewings without wasting your calendar.",
+    title: "Listing Photography & Screening",
+    desc: "Honest wide-angle photography, pre-qualified buyer and tenant screening, and coordinated viewings without wasting your calendar.",
     offset: "lg:mt-4",
   },
   {
@@ -71,17 +73,24 @@ export default function ListYourPropertyPage() {
   return (
     <div className="bg-transparent">
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "List Your Property", path: "/list-your-property" },
-        ])}
+        data={[
+          serviceLd({
+            name: "Sell or Lease Property in Dubai (RERA Form A Mandate)",
+            description: PAGE_DESCRIPTION,
+            path: "/list-your-property",
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "List Your Property", path: "/list-your-property" },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
         eyebrow={`OWNER MANDATE DESK · RERA ORN ${SITE.reraOrn}`}
         title="Price on evidence,"
         italic="close cleanly"
-        lead="Sell or lease your Dubai apartment, villa, or penthouse with a brokerage that prices from real DLD transfer records and qualifies every viewer."
+        lead="Sell or lease your Dubai apartment, villa, or office with a brokerage that prices from real DLD transfer records and qualifies every viewer."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "List Your Property" },
@@ -97,7 +106,7 @@ export default function ListYourPropertyPage() {
             <SectionEyebrow align="center">HOW WE REPRESENT OWNERS</SectionEyebrow>
             <SplitHeading
               align="center"
-              primary="Four disciplined stages"
+              primary="Four clear stages"
               muted="from valuation to handover"
               size="md"
               className="mt-4"
@@ -108,15 +117,15 @@ export default function ListYourPropertyPage() {
             {SELLER_STEPS.map((s) => (
               <div
                 key={s.num}
-                className={`rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7 ${s.offset}`}
+                className={`rounded-2xl border border-white/85 bg-white/90 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7 ${s.offset}`}
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[#c8d3de] font-mono text-xs font-medium text-[#0e1925]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[#9fb2c5] font-mono text-xs font-medium text-[#0e1925]">
                   {s.num}
                 </span>
-                <h2 className="mt-8 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
+                <h3 className="mt-8 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
                   {s.title}
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#687586]">{s.desc}</p>
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -133,20 +142,20 @@ export default function ListYourPropertyPage() {
               muted="for Form A & Trakheesi"
               size="md"
             />
-            <p className="text-sm leading-relaxed text-[#4a5768]">
+            <p className="text-sm leading-relaxed text-[#3a4756]">
               Do not upload IDs or Title Deeds via this web form. Once our advisor contacts you, we verify documents directly through official RERA / Dubai REST channels.
             </p>
             <div className="space-y-3">
               {REQUIRED_DOCS.map((doc) => (
                 <div
                   key={doc.title}
-                  className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5"
+                  className="rounded-2xl border border-white/85 bg-white/90 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5"
                 >
                   <div className="flex items-center gap-2 text-sm font-medium text-[#0e1925]">
-                    <Check className="h-4 w-4 text-[#2a92ce]" />
+                    <Check className="h-4 w-4 text-[#156ea1]" aria-hidden="true" />
                     <span>{doc.title}</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#687586]">{doc.detail}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{doc.detail}</p>
                 </div>
               ))}
             </div>
@@ -161,8 +170,6 @@ export default function ListYourPropertyPage() {
           </div>
         </div>
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

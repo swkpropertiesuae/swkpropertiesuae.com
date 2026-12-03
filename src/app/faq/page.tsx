@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 import { faqs } from "@/lib/swk";
 import { GUIDES } from "@/lib/guides";
-import { buildMetadata, faqSchema, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, faqSchema, breadcrumbSchema, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Faq } from "@/components/site/faq";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { CtaBanner } from "@/components/avenlo/motion";
+
+const PAGE_DESCRIPTION =
+  "Direct answers on buying ready or off-plan property in Dubai, DLD 4% fees, RERA escrow and Oqood, UAE Golden Visa AED 2M rules, and Ejari leasing.";
 
 export const metadata: Metadata = buildMetadata({
   title: "Dubai Real Estate FAQ — DLD Fees, Off-Plan & Ejari",
-  description:
-    "Direct answers to common questions about buying ready or off-plan property in Dubai, DLD 4% fees, escrow and Oqood registration, UAE Golden Visa, and Ejari leasing.",
+  description: PAGE_DESCRIPTION,
   path: "/faq",
   keywords: [
     "Dubai real estate FAQ",
     "DLD 4% fee FAQ",
     "Oqood escrow Dubai FAQ",
+    "UAE Golden Visa property FAQ",
     "SWK Properties RERA ORN 51517 FAQ",
   ],
 });
@@ -27,13 +29,21 @@ export default function FaqPage() {
 
   return (
     <div className="bg-transparent">
-      <JsonLd id="ld-faq-page" data={faqSchema(combinedFaqs)} />
       <JsonLd
-        id="ld-faq-breadcrumb"
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Frequently Asked Questions", path: "/faq" },
-        ])}
+        id="ld-faq"
+        data={[
+          webPageLd({
+            name: "Dubai Real Estate FAQ — DLD Fees, Off-Plan & Ejari",
+            description: PAGE_DESCRIPTION,
+            path: "/faq",
+            type: "FAQPage",
+          }),
+          faqSchema(combinedFaqs),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Frequently Asked Questions", path: "/faq" },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
@@ -66,8 +76,6 @@ export default function FaqPage() {
           subheading="Write to our Sheikh Zayed Road desk and we will confirm the exact RERA or DLD rule for your case."
         />
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

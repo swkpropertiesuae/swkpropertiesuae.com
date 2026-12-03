@@ -4,11 +4,19 @@ import { LISTINGS, getListingBySlug, isPermitVerified, permitLabel } from "@/lib
 import { communityHref } from "@/lib/communities";
 import { PropertyDetailClient } from "@/components/site/property-detail-client";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbLd, buildMeta } from "@/lib/seo";
+import { breadcrumbLd, buildMeta, realEstateListingLd } from "@/lib/seo";
 import { SITE } from "@/lib/swk";
 
 export function generateStaticParams() {
   return LISTINGS.map((item) => ({ slug: item.slug }));
+}
+
+function inferListingEmirate(community: string): string {
+  if (/abu dhabi|saadiyat|yas island|reem/i.test(community)) return "Abu Dhabi";
+  if (/sharjah|aljada/i.test(community)) return "Sharjah";
+  if (/marjan|ras al khaimah/i.test(community)) return "Ras Al Khaimah";
+  if (/siniya|umm al quwain/i.test(community)) return "Umm Al Quwain";
+  return "Dubai";
 }
 
 export async function generateMetadata({
@@ -21,16 +29,22 @@ export async function generateMetadata({
   if (!listing) {
     return buildMeta({
       title: "Property Not Found",
-      description: "Browse verified Dubai real estate listings with SWK Properties.",
+      description: "Browse Dubai real estate listings with SWK Properties.",
       path: "/properties",
       noIndex: true,
     });
   }
 
+  const priceCompact =
+    listing.priceAed >= 1_000_000
+      ? `AED ${(listing.priceAed / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M`
+      : `AED ${Math.round(listing.priceAed / 1000)}K`;
+  const permitNote = permitLabel(listing) ? ` · ${permitLabel(listing)}` : "";
+
   return buildMeta({
-    title: `${listing.title} (${listing.community}) | AED ${listing.priceAed.toLocaleString("en-US")}`,
-    description: `${listing.subtitle}. Ref ${listing.reference}${permitLabel(listing) ? `, ${permitLabel(listing)}` : ""}. Contact SWK Properties (RERA ORN ${SITE.reraOrn}).`,
-    // Listings may only be indexed once their Trakheesi permit is verified.
+    title: `${listing.title} — ${listing.community}`,
+    description: `${listing.subtitle}. Guide ${priceCompact}${listing.purpose === "rent" ? "/yr" : ""} · Ref ${listing.reference}${permitNote} · RERA ORN ${SITE.reraOrn}.`,
+    // Listings remain noindex until official Trakheesi permits are verified & published.
     noindex: !isPermitVerified(listing),
     path: `/properties/${listing.slug}`,
     image: listing.images?.[0] || "/og-default.jpg",
@@ -56,60 +70,30 @@ export default async function PropertyDetailPage({
   const similarListings = LISTINGS.filter(
     (item) =>
       item.slug !== listing.slug &&
-      (item.communitySlug === listing.communitySlug || item.purpose === listing.purpose)
+      (item.communitySlug === listing.communitySlug || item.purpose === listing.purpose),
   ).slice(0, 3);
 
-  const emirateRegion = /abu dhabi|saadiyat|yas island|reem/i.test(listing.community)
-    ? "Abu Dhabi"
-    : /sharjah|aljada/i.test(listing.community)
-      ? "Sharjah"
-      : /marjan|ras al khaimah/i.test(listing.community)
-        ? "Ras Al Khaimah"
-        : /siniya|umm al quwain/i.test(listing.community)
-          ? "Umm Al Quwain"
-          : "Dubai";
+  const emirateRegion = inferListingEmirate(listing.community);
 
-  const realEstateListingLd = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateListing",
+  const listingLd = realEstateListingLd({
     name: listing.title,
     description: listing.subtitle,
-    url: `${SITE.url}/properties/${listing.slug}`,
-    image: (listing.images || []).map((img) => (img.startsWith("http") ? img : `${SITE.url}${img}`)),
+    path: `/properties/${listing.slug}`,
+    images: listing.images || [],
+    priceAed: listing.priceAed,
+    purpose: listing.purpose,
+    propertyType: listing.propertyType,
+    community: listing.community,
+    emirate: emirateRegion,
+    bedrooms: listing.propertyType === "Office" ? undefined : listing.bedrooms,
+    bathrooms: listing.bathrooms,
+    areaSqFt: listing.areaSqFt,
+    lat: listing.lat,
+    lng: listing.lng,
+    amenities: listing.amenities,
+    petFriendly: listing.petPolicy === "Pet-friendly",
     datePosted: listing.listedAt,
-    identifier: listing.reference,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "AED",
-      price: listing.priceAed,
-      ...(listing.purpose === "rent"
-        ? {
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              price: listing.priceAed,
-              priceCurrency: "AED",
-              unitCode: listing.rentalPeriod === "monthly" ? "MON" : "ANN",
-            },
-          }
-        : {}),
-      availability:
-        listing.status === "available"
-          ? "https://schema.org/InStock"
-          : "https://schema.org/SoldOut",
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: listing.building,
-      addressLocality: listing.community,
-      addressRegion: emirateRegion,
-      addressCountry: "AE",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: listing.lat,
-      longitude: listing.lng,
-    },
-  };
+  });
 
   return (
     <>
@@ -121,7 +105,7 @@ export default async function PropertyDetailPage({
             { name: listing.community, path: communityHref(listing.communitySlug) },
             { name: listing.title, path: `/properties/${listing.slug}` },
           ]),
-          realEstateListingLd,
+          listingLd,
         ]}
       />
       <PropertyDetailClient listing={listing} similarListings={similarListings} />

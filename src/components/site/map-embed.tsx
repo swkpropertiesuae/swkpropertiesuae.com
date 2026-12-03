@@ -34,7 +34,7 @@ export function MapEmbed({ query, lat, lng, zoom = 15, title, className = "" }: 
         src={src}
         title={title}
         loading="lazy"
-        sandbox="allow-scripts allow-same-origin allow-popups"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         referrerPolicy="no-referrer"
         className="block h-72 w-full border-0 md:h-96"
         allowFullScreen

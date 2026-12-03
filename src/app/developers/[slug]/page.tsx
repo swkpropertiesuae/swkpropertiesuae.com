@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
-import { developers, getDeveloper } from "@/lib/developers";
+import { ArrowUpRight, Play } from "lucide-react";
+import { developers, formatProjectHeading, getDeveloper } from "@/lib/developers";
 import { getListingsByDeveloper } from "@/lib/listings";
 import { PropertyCard } from "@/components/site/property-card";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbLd, buildMeta } from "@/lib/seo";
+import { breadcrumbLd, buildMeta, developerOrgLd, itemListLd } from "@/lib/seo";
 import { SITE } from "@/lib/swk";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 import { ListingDisclaimer } from "@/components/site/listing-disclaimer";
 
 export function generateStaticParams() {
@@ -35,14 +35,15 @@ export async function generateMetadata({
   }
 
   return buildMeta({
-    title: `${dev.name} Projects & Payment Plans | Dubai & UAE`,
-    description: `${dev.tagline}. Explore off-plan and ready developments by ${dev.name} and DLD escrow guidance with SWK Properties (ORN ${SITE.reraOrn}).`,
+    title: `${dev.name} Projects & Payment Plans`,
+    description: `Compare off-plan launches, payment plans, and escrow details for ${dev.name} across ${dev.emirate} with RERA-licensed SWK Properties (ORN ${SITE.reraOrn}).`,
     path: `/developers/${dev.slug}`,
     image: dev.projects[0]?.images?.[0] || "/img/hero/banner-developers.webp",
     keywords: [
       dev.name,
       `${dev.name} Dubai projects`,
       `${dev.name} off-plan`,
+      `${dev.name} payment plan`,
       ...(dev.flagshipAreas || []),
     ],
   });
@@ -62,11 +63,32 @@ export default async function DeveloperDetailPage({
   return (
     <div className="bg-transparent">
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Developers", path: "/developers" },
-          { name: dev.name, path: `/developers/${dev.slug}` },
-        ])}
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Developers", path: "/developers" },
+            { name: dev.name, path: `/developers/${dev.slug}` },
+          ]),
+          developerOrgLd({
+            name: dev.name,
+            description: dev.about,
+            path: `/developers/${dev.slug}`,
+            logo: dev.logo || undefined,
+            sameAs: dev.site || undefined,
+            emirate: dev.emirate,
+          }),
+          ...(dev.projects.length > 0
+            ? [
+                itemListLd(
+                  `${dev.name} Projects`,
+                  dev.projects.map((p) => ({
+                    name: formatProjectHeading(p.name, dev.name),
+                    path: `/off-plan/${p.slug}`,
+                  }))
+                ),
+              ]
+            : []),
+        ]}
       />
 
       <AvenloPageHeader
@@ -80,7 +102,7 @@ export default async function DeveloperDetailPage({
         ]}
         meta={
           <>
-            <span>Direct Allocation Desk</span>
+            <span>Direct Allocation Desk · 0% Primary Fee</span>
             <span className="text-[#c8d3de]">·</span>
             <span>HQ: {dev.headquarters}</span>
             {dev.founded ? (
@@ -108,7 +130,7 @@ export default async function DeveloperDetailPage({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
           <div className="lg:col-span-7 space-y-5">
             {dev.logo ? (
-              <div className="inline-flex h-16 items-center rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] px-6">
+              <div className="inline-flex h-16 items-center rounded-2xl border border-white/80 bg-white/86 shadow-[0_14px_40px_rgba(12,56,96,0.08)] px-6">
                 <img
                   src={dev.logo}
                   alt={dev.name}
@@ -119,16 +141,18 @@ export default async function DeveloperDetailPage({
             <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#0e1925]">
               About {dev.name}
             </h2>
-            <p className="text-[16px] leading-[1.7] text-[#44515f]">{dev.about}</p>
-            <p className="text-sm leading-relaxed text-[#687586]">
+            <p data-speakable className="text-[16px] leading-[1.7] text-[#3a4756]">
+              {dev.about}
+            </p>
+            <p className="text-sm leading-relaxed text-[#475569]">
               <strong className="font-medium text-[#0e1925]">Known for:</strong> {dev.knownFor}
             </p>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+          <div className="lg:col-span-5 rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#526071]">
               PROFILE SNAPSHOT
-            </p>
+            </h2>
             <dl className="mt-4 divide-y divide-black/[0.08] text-sm">
               {[
                 ["Primary Emirate", dev.emirate],
@@ -137,7 +161,7 @@ export default async function DeveloperDetailPage({
                 ["Flagship Corridors", dev.flagshipAreas.join(", ") || "Dubai & UAE"],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-4 py-3.5">
-                  <dt className="shrink-0 text-[#687586]">{k}</dt>
+                  <dt className="shrink-0 text-[#526071]">{k}</dt>
                   <dd className="text-right font-medium text-[#0e1925]">{v}</dd>
                 </div>
               ))}
@@ -158,44 +182,70 @@ export default async function DeveloperDetailPage({
             className="mt-4"
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {dev.projects.map((proj) => (
-              <Link
-                key={proj.slug}
-                href={`/off-plan/${proj.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
-                  <img
-                    src={proj.image}
-                    alt={`${proj.name} by ${dev.name}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-[#0e1925]">
-                    Architectural Visual
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]">
-                      {proj.community} · {proj.collection}
-                    </p>
-                    <h3 className="mt-2 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
-                      {proj.name}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5d6a7a]">
-                      {proj.summary}
-                    </p>
-                  </div>
-                  <div className="mt-5 flex items-center justify-end border-t border-black/[0.06] pt-4 text-xs font-medium text-[#0e1925] group-hover:text-[#2a92ce]">
-                    <span>Inspect Project</span>
-                    <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {dev.projects.length > 0 ? (
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {dev.projects.map((proj) => {
+                const heading = formatProjectHeading(proj.name, dev.name);
+                return (
+                  <Link
+                    key={proj.slug}
+                    href={`/off-plan/${proj.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
+                      <img
+                        src={proj.image}
+                        alt={heading}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-0.5 text-[10px] font-medium text-[#0e1925]">
+                        {proj.video ? (
+                          <>
+                            <Play className="h-2.5 w-2.5 fill-current text-[#156ea1]" aria-hidden="true" />
+                            <span>3D Film + Visual</span>
+                          </>
+                        ) : (
+                          <span>3D Project Visual</span>
+                        )}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#526071]">
+                          {proj.community} · {proj.collection}
+                        </p>
+                        <h3 className="mt-2 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
+                          {proj.name}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#475569]">
+                          {proj.summary}
+                        </p>
+                      </div>
+                      <div className="mt-5 flex items-center justify-end border-t border-black/[0.06] pt-4 text-xs font-medium text-[#0e1925] group-hover:text-[#156ea1]">
+                        <span>Inspect Project</span>
+                        <ArrowUpRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mt-10 rounded-2xl border border-white/80 bg-white/88 p-8 text-center">
+              <p className="text-base font-medium text-[#0e1925]">
+                Current {dev.name} releases are issued on direct broker allocation.
+              </p>
+              <p className="mt-2 text-sm text-[#475569]">
+                Request the latest unit availability sheet, floor plans, and payment schedule below.
+              </p>
+              <div className="mt-5">
+                <BracketLink href="#enquire" variant="light" size="sm">
+                  Request Live Availability
+                </BracketLink>
+              </div>
+            </div>
+          )}
           <div className="mt-10">
             <ListingDisclaimer variant="off-plan" />
           </div>
@@ -227,11 +277,9 @@ export default async function DeveloperDetailPage({
           context="investment"
           developer={dev.name}
           heading={`Request ${dev.name} price list & availability`}
-          subheading="Receive direct developer floor plans, milestone payment schedules, and escrow details."
+          subheading="Receive direct developer floor plans, milestone payment schedules, and DLD escrow details."
         />
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
 import { SITE, stats, team, teamLanguagesSentence } from "@/lib/swk";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
 import {
-  CtaBanner,
   ScrollRevealStatement,
   SectionEyebrow,
   SplitHeading,
@@ -17,20 +16,23 @@ import {
   type GalleryItem,
 } from "@/components/ui/interactive-image-gallery";
 import {
-  CalendlyCarousel,
+  AdvisoryCarousel,
   type CarouselItem,
 } from "@/components/ui/connected-carousel";
 
+const PAGE_DESCRIPTION =
+  "Backed by 18+ years of Dubai property advisory, SWK Properties LLC (RERA ORN 51517) operates from 25th Floor, Al Saqr Building, Sheikh Zayed Road.";
+
 export const metadata: Metadata = buildMetadata({
   title: "About SWK Properties — Sheikh Zayed Road, Dubai",
-  description:
-    "Backed by 18+ years of UAE real estate advisory across premier master developers, SWK Properties (RERA ORN 51517) operates from 25th Floor, Al Saqr Building, Sheikh Zayed Road.",
+  description: PAGE_DESCRIPTION,
   path: "/about",
   keywords: [
     "About SWK Properties Dubai",
     "Al Saqr Building real estate brokerage",
     "Sheikh Zayed Road property consultants",
     "SWK Properties team",
+    "RERA ORN 51517",
   ],
 });
 
@@ -62,8 +64,8 @@ const ABOUT_GALLERY_ITEMS: GalleryItem[] = [
     type: "image",
     src: "/img/about/architectural-atrium.webp",
     alt: "Dubai contemporary architectural atrium",
-    label: "Architectural Precision",
-    sublabel: "FLOOR-PLATE AUDITS",
+    label: "Unit-Level Checks",
+    sublabel: "LAYOUT & EXPOSURE",
   },
   {
     id: "about-note-2",
@@ -112,18 +114,26 @@ export default function AboutPage() {
   return (
     <div className="bg-transparent">
       <JsonLd
-        id="ld-about-breadcrumb"
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "About SWK Properties", path: "/about" },
-        ])}
+        id="ld-about"
+        data={[
+          webPageLd({
+            name: "About SWK Properties — Sheikh Zayed Road, Dubai",
+            description: PAGE_DESCRIPTION,
+            path: "/about",
+            type: "AboutPage",
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About SWK Properties", path: "/about" },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
         eyebrow={`ABOUT SWK PROPERTIES · RERA ORN ${SITE.reraOrn}`}
         title="Advising Dubai buyers"
         italic="since 2008"
-        lead="We built SWK Properties around a straightforward standard: real estate decisions should be led by developer delivery history, floor-plate comparisons, and written DLD cost sheets before any deposit."
+        lead="We built SWK Properties around a straightforward standard: real estate decisions should be led by developer delivery history, real floor plans, and written DLD cost sheets before any deposit."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "About" },
@@ -140,14 +150,14 @@ export default function AboutPage() {
         }
       />
 
-      {/* 21st.dev Interactive Focus Image Gallery — Al Saqr HQ & Dubai Heritage */}
+      {/* Interactive Focus Image Gallery — Al Saqr HQ & Dubai Heritage */}
       <section className="mx-auto max-w-[1260px] px-4 py-12 sm:px-8">
         <InteractiveImageGallery items={ABOUT_GALLERY_ITEMS} />
       </section>
 
       {/* Scroll-Reveal Firm Philosophy */}
       <section className="mx-auto max-w-[1060px] px-4 py-16 sm:px-8">
-        <div className="rounded-3xl border border-white/80 bg-white/76 p-7 sm:p-11 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl">
+        <div className="rounded-3xl border border-white/80 bg-white/84 p-7 sm:p-11 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl">
           <ScrollRevealStatement text="Eighteen years in Dubai have taught us that the right address is rarely the loudest launch — it is the building whose floor plans, developer escrow, and rental demand still hold up five years later." />
         </div>
 
@@ -159,7 +169,7 @@ export default function AboutPage() {
             },
             {
               title: "Direct Developer Access",
-              body: "Active agency agreements across Nakheel, Binghatti, Emaar, DAMAC, Azizi, Sobha Realty, Omniyat, Aldar, Ellington, and leading UAE master developers.",
+              body: "Active agency agreements across Nakheel, Sobha Realty, Emaar, Binghatti, DAMAC, Danube, Imtiaz, Azizi, Omniyat, Aldar, and Ellington.",
             },
             {
               title: "RERA & DLD Governance",
@@ -168,12 +178,12 @@ export default function AboutPage() {
           ].map((pillar) => (
             <div
               key={pillar.title}
-              className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6"
+              className="rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6"
             >
               <h2 className="text-lg font-medium tracking-[-0.02em] text-[#0e1925]">
                 {pillar.title}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#5d6a7a]">{pillar.body}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{pillar.body}</p>
             </div>
           ))}
         </div>
@@ -192,14 +202,14 @@ export default function AboutPage() {
                   {st.value}
                   {st.suffix}
                 </p>
-                <p className="mt-3 text-xs font-medium text-[#687586]">{st.label}</p>
+                <p className="mt-3 text-xs font-medium text-[#475569]">{st.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Advisory Team — 21st.dev Connected Multi-Card Profile Carousel */}
+      {/* Advisory Team — Connected Multi-Card Profile Carousel */}
       <section className="mx-auto max-w-[1260px] px-4 py-20 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -217,7 +227,7 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-10">
-          <CalendlyCarousel
+          <AdvisoryCarousel
             items={ADVISORY_CAROUSEL_ITEMS}
             autoPlayInterval={8500}
             startOnView
@@ -239,12 +249,12 @@ export default function AboutPage() {
                 muted="Sheikh Zayed Road"
                 size="md"
               />
-              <p className="text-sm leading-relaxed text-[#4a5768]">
+              <p className="text-sm leading-relaxed text-[#44515f]">
                 Visit our 25th-floor consultation suite at Al Saqr Building for private floor-plan walkthroughs, developer portfolio briefings, or Form A / Form F documentation.
               </p>
-              <div className="rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-6 text-xs text-[#4a5768] space-y-2.5">
+              <div className="rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-6 text-xs text-[#44515f] space-y-2.5">
                 <div className="flex items-center gap-2 font-medium text-[#0e1925]">
-                  <ShieldCheck className="h-4 w-4 text-[#2a92ce]" />
+                  <ShieldCheck className="h-4 w-4 text-[#156ea1]" aria-hidden="true" />
                   <span>{SITE.legalName} · RERA ORN {SITE.reraOrn}</span>
                 </div>
                 <p>{SITE.address.full}</p>
@@ -262,8 +272,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

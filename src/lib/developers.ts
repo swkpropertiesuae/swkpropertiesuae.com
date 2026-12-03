@@ -45,6 +45,7 @@ export type Project = {
   summary: string
   tags: string[]
   url: string | null
+  video: string | null
   image: string
   thumb: string
   images: string[]
@@ -58,42 +59,52 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
 
+/** Avoids duplicate "by <Developer>" when project.name already includes the developer name (e.g. KORE by Imtiaz). */
+export function formatProjectHeading(name: string, developer: string): string {
+  const n = name.toLowerCase()
+  const devRoot = developer.toLowerCase().split(/\s+/)[0]
+  if (n.includes(" by ") || (devRoot.length >= 4 && n.includes(devRoot))) {
+    return name
+  }
+  return `${name} by ${developer}`
+}
+
 // Official developer brandmarks in authentic original colors.
 const LOGOS: Record<string, string> = {
   nakheel: "nakheel.svg",
-  binghatti: "binghatti.png",
-  emaar: "emaar.svg",
-  damac: "damac.png",
-  azizi: "azizi.png",
   sobha: "sobha.png",
+  emaar: "emaar.svg",
+  binghatti: "binghatti.png",
+  damac: "damac.png",
+  danube: "danube.png",
+  imtiaz: "imtiaz.svg",
+  azizi: "azizi.png",
   omniyat: "omniyat.svg",
   aldar: "aldar.png",
   arada: "arada.png",
-  imtiaz: "imtiaz.svg",
-  danube: "danube.png",
   samana: "samana.png",
   "dubai-properties": "dubai-properties.png",
   "hh-development": "hh-development.svg",
   "empire-developments": "empire-developments.png",
 }
 
-// Strategic luxury brand ordering: Nakheel, Binghatti, Emaar, DAMAC, Azizi, Tarrad, Sobha, Omniyat, Ellington, Aldar first
+// Flagship 8 developers first: Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz, Azizi.
 const DEVELOPER_PRIORITY_ORDER: string[] = [
   "nakheel",
-  "binghatti",
-  "emaar",
-  "damac",
-  "azizi",
-  "tarrad",
   "sobha",
+  "emaar",
+  "binghatti",
+  "damac",
+  "danube",
+  "imtiaz",
+  "azizi",
   "omniyat",
   "ellington",
   "aldar",
   "arada",
   "meraas",
   "select-group",
-  "imtiaz",
-  "danube",
+  "tarrad",
   "samana",
   "dubai-properties",
   "hh-development",
@@ -117,10 +128,7 @@ const EMIRATE: Record<string, Developer["emirate"]> = {
   "al-hamra": "Ras Al Khaimah",
 }
 
-/**
- * Dedicated 1-to-1 unique image mapping for every extra & newly introduced project.
- * Zero shared images across projects, listings, communities, services, or blog articles.
- */
+/** Dedicated image mapping for extra & newly introduced projects. */
 const EXTRA_PROJECT_IMAGES: Record<string, string> = {
   "nakheel/Palm Springs Beachfront Villas": "/img/projects/nakheel/palm-springs-beachfront-villas.webp",
   "binghatti/Binghatti Studio Residences": "/img/projects/binghatti/binghatti-jvc-boutique-residences.webp",
@@ -160,15 +168,14 @@ const EXTRA_PROJECT_IMAGES: Record<string, string> = {
   "beyond/Sensia Dubai Maritime City": "/img/projects/beyond/sensia-dubai-maritime-city.webp",
 }
 
-/** Priority launches injected into core JSON developers so flagship user-requested corridors lead every catalog */
 const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
   nakheel: [
     {
       name: "Palm Springs Beachfront Villas",
       community: "Palm Jumeirah & Palm Jebel Ali",
-      collection: "Ultra-Prime Beachfront Villas",
-      blurb: "Limited-edition waterfront beachfront villas by Nakheel featuring private coral-sand frontage, sculptural white marble louvers, panoramic Gulf views, and bespoke resort pools.",
-      tags: ["Palm Beachfront", "Private Sand", "Nakheel Flagship"],
+      collection: "Beachfront Villas",
+      blurb: "Limited-release Nakheel frond villas with direct sandy beach access, private pools, shaded stone facades, and open Arabian Gulf views.",
+      tags: ["Palm Beachfront", "Private Sand", "80/20 Plan"],
       url: null,
       video: null,
     },
@@ -177,18 +184,18 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
     {
       name: "Binghatti Studio Residences",
       community: "Jumeirah Village Circle",
-      collection: "Hot Project · High-Yield Studios",
-      blurb: "Architectural entry-level studios by Binghatti starting from AED 550,000* (subject to developer & current market conditions), offering signature hyper-geometric balconies, smart interiors, 0% buyer agency fee, and strong JVC tenant demand.",
-      tags: ["Hot Project", "Studio From AED 550K*", "High Rental Yield"],
+      collection: "High-Yield Studios",
+      blurb: "Entry-level Binghatti studios in JVC starting from AED 550,000* (subject to availability), with smart-home controls, 0% buyer agency fee, and steady annual rental demand.",
+      tags: ["Studio From AED 550K*", "High Rental Yield", "70/30 Plan"],
       url: null,
       video: null,
     },
     {
       name: "Binghatti JVC Boutique Residences",
       community: "Jumeirah Village Circle",
-      collection: "JVC Signature Architecture",
-      blurb: "Architectural landmark residences in Jumeirah Village Circle (JVC) by Binghatti combining warm travertine facades, sculpted terraces, rooftop infinity pools, and strong rental yields.",
-      tags: ["JVC Flagship", "High Rental Yield", "Signature Architecture"],
+      collection: "JVC Residential Towers",
+      blurb: "Mid-rise residential buildings in Jumeirah Village Circle pairing wide shaded terraces, rooftop pools, and practical layouts aimed at young professionals.",
+      tags: ["JVC", "High Rental Yield", "Fast Delivery"],
       url: null,
       video: null,
     },
@@ -197,9 +204,9 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
     {
       name: "Emaar The Oasis",
       community: "The Oasis, Dubailand",
-      collection: "Waterfront & Lagoon Mansions",
-      blurb: "Emaar's flagship 100-million-sq-ft waterfront villa and mansion sanctuary built around swimmable crystal canals, parks, and private lagoons.",
-      tags: ["Lagoon Mansions", "Waterfront Villas", "Emaar Flagship"],
+      collection: "Waterfront & Lagoon Villas",
+      blurb: "Emaar's 100-million-sq-ft villa and mansion masterplan built around swimmable crystal canals, parks, and private lagoons along the Dubailand corridor.",
+      tags: ["Lagoon Mansions", "80/20 Plan", "Emaar"],
       url: null,
       video: null,
     },
@@ -207,8 +214,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Dubai Hills Estate Residences",
       community: "Dubai Hills Estate",
       collection: "Golf & Park Masterplan",
-      blurb: "Championship golf-front villas, park-facing townhouses, and boulevard apartments in Dubai's green heart between Downtown and Dubai Marina.",
-      tags: ["18-Hole Golf Course", "Dubai Hills Park", "King's College Hospital"],
+      blurb: "Golf-front villas, park-facing townhouses, and boulevard apartments around an 18-hole course, Dubai Hills Mall, schools, and King's College Hospital.",
+      tags: ["18-Hole Golf Course", "Dubai Hills Park", "Family Community"],
       url: null,
       video: null,
     },
@@ -216,7 +223,7 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Address Residences Al Marjan Island",
       community: "Al Marjan Island, Ras Al Khaimah",
       collection: "Branded Beachfront",
-      blurb: "Five-star Address beachfront apartments, townhouses, and sea-facing penthouses on Al Marjan Island with direct Arabian Gulf beach frontage.",
+      blurb: "Address-branded beachfront apartments, townhouses, and sea-facing penthouses on Al Marjan Island with direct Arabian Gulf frontage.",
       tags: ["Al Marjan Island", "Address Branded", "Private Beach"],
       url: null,
       video: null,
@@ -226,8 +233,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
     {
       name: "Sobha Century",
       community: "Sheikh Zayed Road / Sobha Central",
-      collection: "Skyline & Urban Towers",
-      blurb: "Landmark Sheikh Zayed Road residential complex by Sobha Realty featuring panoramic coastline views, elevated sky parks, and backward-integrated craftsmanship.",
+      collection: "Skyline Towers",
+      blurb: "High-rise Sheikh Zayed Road complex by Sobha Realty with elevated podium gardens, coastal skyline views, and Sobha's in-house engineering and joinery.",
       tags: ["Sheikh Zayed Road", "Sea & Skyline Views", "60/40 Plan"],
       url: null,
       video: null,
@@ -236,7 +243,7 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Sobha River Core",
       community: "Sobha Hartland II Waterfront",
       collection: "Waterfront Lagoon",
-      blurb: "Lagoon-front residences positioned along the central river boardwalk of Sobha Hartland II, minutes from Downtown Dubai and Ras Al Khor Sanctuary.",
+      blurb: "Lagoon-front residences along the boardwalk of Sobha Hartland II, ten minutes from Downtown Dubai and Ras Al Khor Wildlife Sanctuary.",
       tags: ["Lagoon Boardwalk", "Hartland II", "In-House Quality"],
       url: null,
       video: null,
@@ -244,8 +251,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
     {
       name: "Sobha Siniya Island",
       community: "Siniya Island, Umm Al Quwain",
-      collection: "Natural Island Sanctuary",
-      blurb: "Natural mangrove island masterplan in Umm Al Quwain offering private beachfront villas, yacht club residences, and an 18-hole island golf course.",
+      collection: "Natural Coastal Island",
+      blurb: "Natural mangrove island in Umm Al Quwain with beachfront villas, yacht-club apartments, and an 18-hole coastal golf course.",
       tags: ["Natural Island", "Beachfront Villas", "Marina & Golf"],
       url: null,
       video: null,
@@ -254,8 +261,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Downtown Umm Al Quwain",
       community: "Umm Al Quwain Waterfront",
       collection: "Coastal Masterplan",
-      blurb: "A 25-million-sq-ft coastal master community by Sobha Realty featuring 11 km of coastline, beaches, marinas, and waterfront residential districts.",
-      tags: ["11 km Coastline", "Master Community", "High Capital Growth"],
+      blurb: "A 25-million-sq-ft coastal district by Sobha Realty spanning 11 km of natural shoreline, marinas, and waterfront residential clusters.",
+      tags: ["11 km Coastline", "Master Community", "60/40 Plan"],
       url: null,
       video: null,
     },
@@ -265,8 +272,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Azizi Leily",
       community: "Al Jaddaf / Dubai Healthcare City",
       collection: "Central Urban Residences",
-      blurb: "Contemporary residences in Al Jaddaf near Dubai Creek and Metro connectivity, tailored for strong rental yield and central city access.",
-      tags: ["Al Jaddaf", "Metro Connectivity", "High Rental Yield"],
+      blurb: "Modern apartments in Al Jaddaf near Dubai Creek and Green Line Metro stations, built for practical city commutes and solid annual yields.",
+      tags: ["Al Jaddaf", "Near Metro", "50/50 Plan"],
       url: null,
       video: null,
     },
@@ -276,8 +283,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Danube Greenz",
       community: "Dubailand / Academic Corridor",
       collection: "1% Monthly Plan Residences",
-      blurb: "Resort-style residences surrounded by landscaped courtyards and abundant lifestyle amenities, backed by Danube's signature post-handover payment structure.",
-      tags: ["1% Monthly Plan", "Resort Amenities", "High Yield"],
+      blurb: "Furnished mid-rise residences around landscaped courtyards backed by Danube's 1% monthly post-handover payment structure.",
+      tags: ["1% Monthly Plan", "Furnished", "High Yield"],
       url: null,
       video: null,
     },
@@ -287,8 +294,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Samana Downtown One",
       community: "Downtown / Business Bay Corridor",
       collection: "Private Pool Residences",
-      blurb: "Resort-inspired city residences featuring private balcony plunge pools, valet concierge, and flexible investor payment plans near Downtown Dubai.",
-      tags: ["Private Balcony Pool", "Central Corridor", "Flexible Plan"],
+      blurb: "City apartments near Downtown Dubai with private balcony plunge pools and multi-year post-handover payment schedules.",
+      tags: ["Private Balcony Pool", "Central Dubai", "Post-Handover"],
       url: null,
       video: null,
     },
@@ -298,8 +305,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Alif Sharjah",
       community: "Aljada, Sharjah",
       collection: "Boulevard & Cultural District",
-      blurb: "Prime boulevard apartments in Arada's Aljada masterplan in Sharjah, steps from the Zaha Hadid-designed Madar family complex and retail avenue.",
-      tags: ["Aljada Masterplan", "Sharjah Growth Hub", "Walkable Boulevard"],
+      blurb: "Boulevard apartments in Arada's Aljada masterplan in Sharjah, walking distance from the Madar family plaza, cafes, and University City.",
+      tags: ["Aljada Masterplan", "Sharjah", "Walkable Boulevard"],
       url: null,
       video: null,
     },
@@ -309,8 +316,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Manchester City Yas Residences",
       community: "Yas Island, Abu Dhabi",
       collection: "Branded Waterfront",
-      blurb: "Canal-front residences on Yas Island developed in partnership with Manchester City Football Club, combining elite sports clubs, marina walks, and resort living.",
-      tags: ["Yas Canal Front", "Branded Sports Living", "Abu Dhabi"],
+      blurb: "Canal-front residences on Yas Island developed in partnership with Manchester City Football Club, with sports facilities and marina promenades.",
+      tags: ["Yas Canal Front", "Branded Living", "Abu Dhabi"],
       url: null,
       video: null,
     },
@@ -318,8 +325,8 @@ const EXTRA_PROJECTS_BY_DEV: Record<string, RawProject[]> = {
       name: "Yas Island Waterfront",
       community: "Yas Island, Abu Dhabi",
       collection: "Island & Marina Living",
-      blurb: "Waterfront apartments, townhouses, and golf-facing villas on Yas Island beside Yas Marina Circuit, Yas Mall, and upcoming global theme resorts.",
-      tags: ["Yas Marina", "Theme Park District", "Golden Visa Eligible"],
+      blurb: "Waterfront apartments, townhouses, and golf villas on Yas Island beside Yas Marina Circuit, Yas Mall, and Yas Bay.",
+      tags: ["Yas Marina", "Abu Dhabi", "Golden Visa Eligible"],
       url: null,
       video: null,
     },
@@ -343,17 +350,17 @@ const EXTRAS: Extra[] = [
     name: "Tarrad Development",
     emirate: "Dubai",
     site: "",
-    tagline: "Contemporary Dubailand & DLRC residences engineered for high-yield value.",
+    tagline: "Mid-market Dubailand & DLRC apartments priced for rental yield.",
     about:
-      "Tarrad Development delivers contemporary boutique residential buildings across Dubailand and the Dubai Land Residence Complex (DLRC), pairing accessible studio entry pricing with modern amenities, curved glass architecture, and investor-oriented payment schedules.",
-    knownFor: "High-yield Dubailand studios & boutique towers",
+      "Tarrad Development builds mid-rise residential apartments in Dubailand and Dubai Land Residence Complex (DLRC), combining accessible studio pricing with practical layouts and structured developer schedules.",
+    knownFor: "Dubailand studios & mid-rise buildings",
     projects: [
       {
         name: "Tarrad Residences Dubailand",
         community: "Dubailand (DLRC)",
-        collection: "Hot Project · Boutique Studios",
-        blurb: "Contemporary boutique residences by Tarrad Development in Dubailand / DLRC with studios starting from AED 620,000* (subject to developer & current market conditions), landscaped pool podium, and 0% primary buyer commission.",
-        tags: ["Hot Project", "From AED 620K*", "Dubailand / DLRC"],
+        collection: "Mid-Rise Studios",
+        blurb: "Studios and one-bedroom apartments by Tarrad Development in DLRC starting from AED 620,000* (subject to availability), with rooftop amenities and 0% primary buyer commission.",
+        tags: ["From AED 620K*", "Dubailand / DLRC", "0% Buyer Fee"],
       },
     ],
   },
@@ -361,37 +368,37 @@ const EXTRAS: Extra[] = [
     slug: "ellington",
     name: "Ellington Properties",
     site: "https://www.ellingtonproperties.ae",
-    tagline: "Design-led boutique residences & beachfront collections.",
+    tagline: "Design-focused mid-rise buildings and coastal residences.",
     about:
-      "Ellington focuses on architecture and interior design-led residential buildings with gallery-grade finishes across Dubai Islands, Dubai Hills Estate, MBR City, Business Bay, and JVC.",
-    knownFor: "Design-led boutique buildings",
+      "Ellington focuses on lower-density residential buildings with thoughtful interior detailing across Dubai Islands, Dubai Hills Estate, MBR City, Business Bay, and JVC.",
+    knownFor: "Design-focused residential buildings",
     projects: [
       {
         name: "Ellington Berkeley Tower",
         community: "Mohammed Bin Rashid City / Dubai Hills",
         collection: "Design-Led Urban Towers",
-        blurb: "Hotel-inspired architectural residences by Ellington with bespoke joinery, club lounges, and lap pools minutes from Downtown Dubai.",
-        tags: ["Design-Led", "Club Lounge", "High End-User Demand"],
+        blurb: "Apartments by Ellington featuring warm wood millwork, quiet club lounges, and lap pools ten minutes from Downtown Dubai.",
+        tags: ["Design-Led", "Club Lounge", "End-User Appeal"],
       },
       {
         name: "The Meriva Dubai Islands",
         community: "Dubai Islands",
         collection: "Beachfront & Island Living",
-        blurb: "Ellington's signature coastal release on Dubai Islands featuring panoramic Arabian Gulf views, resort pools, and direct beach access.",
-        tags: ["Dubai Islands", "Beachfront", "Boutique Luxury"],
+        blurb: "Coastal release by Ellington on Dubai Islands with open Arabian Gulf views, resort decks, and direct beach access.",
+        tags: ["Dubai Islands", "Beachfront", "Low-Rise"],
       },
       {
         name: "Wilton Park Residences",
         community: "Mohammed Bin Rashid City",
         collection: "Master communities",
-        blurb: "A low-rise residential project in Mohammed Bin Rashid City built around landscaped parkland.",
+        blurb: "Low-rise residential buildings in Mohammed Bin Rashid City framed by parkland and green walkways.",
         tags: ["Park setting", "Design-led", "MBR City"],
       },
       {
         name: "Ellington Beach House",
         community: "Palm Jumeirah",
         collection: "Branded residences",
-        blurb: "A beachfront residential project on Palm Jumeirah with sea-facing homes.",
+        blurb: "Beachfront apartments on Palm Jumeirah's East Crescent with private beach access and sea views.",
         tags: ["Beachfront", "Palm Jumeirah", "Sea views"],
       },
     ],
@@ -400,17 +407,17 @@ const EXTRAS: Extra[] = [
     slug: "dugasta",
     name: "Dugasta Properties",
     site: "https://www.dugasta.com",
-    tagline: "Value-driven residential developments with structured net-return programs.",
+    tagline: "Value residential buildings with structured return schedules.",
     about:
-      "Dugasta Properties develops residential apartments across Warsan, Dubailand, and Dubai Industrial corridors, known for investor-focused rental assurance and post-handover plans.",
-    knownFor: "Structured investor yield programs",
+      "Dugasta Properties builds entry-level apartments in Warsan, Dubailand, and Dubai Industrial corridors, offering structured investor return plans and post-handover terms.",
+    knownFor: "Value apartments & return schedules",
     projects: [
       {
         name: "Dugasta Platinum Residence",
         community: "Warsan / International City Phase 2",
         collection: "Investor Yield Collection",
-        blurb: "Modern residential apartments by Dugasta tailored for income-focused investors seeking structured net rental returns and accessible entry prices.",
-        tags: ["Net Return Option", "Accessible Entry", "Ready & Off-Plan"],
+        blurb: "Entry-level apartments by Dugasta in Warsan geared toward budget-conscious yield buyers seeking accessible ticket sizes.",
+        tags: ["Accessible Entry", "Yield Focused", "Ready & Off-Plan"],
       },
     ],
   },
@@ -418,17 +425,17 @@ const EXTRAS: Extra[] = [
     slug: "lunaya",
     name: "Lunaya Developments",
     site: "",
-    tagline: "Boutique biophilic villas and low-density sanctuary homes.",
+    tagline: "Low-density family garden villas in Dubailand.",
     about:
-      "Lunaya curates low-density residential enclaves and private courtyard villas designed around natural light, greenery, and family privacy.",
-    knownFor: "Boutique garden villas",
+      "Lunaya builds low-density residential clusters and private courtyard villas centred on daylight, green plots, and family privacy.",
+    knownFor: "Garden courtyard villas",
     projects: [
       {
         name: "Lunaya The Bloom Villa",
         community: "Dubailand Green Corridor",
         collection: "Private Garden Villas",
-        blurb: "Architectural garden villas featuring double-height living spaces, private plunge pools, and shaded courtyard landscaping for family living.",
-        tags: ["Private Pool Villas", "Biophilic Design", "Family Enclave"],
+        blurb: "Courtyard villas with double-height living rooms, private plunge pools, and shaded gardens for families.",
+        tags: ["Private Pool Villas", "Family Enclave", "Dubailand"],
       },
     ],
   },
@@ -439,14 +446,14 @@ const EXTRAS: Extra[] = [
     site: "https://www.marjan.com",
     tagline: "Master developer of Al Marjan Island in Ras Al Khaimah.",
     about:
-      "Marjan is the master developer of freehold waterfront and island destinations in Ras Al Khaimah, anchored by the four-coral-island archipelago of Al Marjan Island.",
+      "Marjan is the master developer of freehold waterfront destinations in Ras Al Khaimah, anchored by the four-island archipelago of Al Marjan Island.",
     knownFor: "Al Marjan Island masterplan",
     projects: [
       {
         name: "Al Marjan Island Masterplan",
         community: "Al Marjan Island, Ras Al Khaimah",
         collection: "Freehold Coral Islands",
-        blurb: "Ras Al Khaimah's premier freehold island destination spanning 7.8 km of sandy beaches, five-star integrated resorts, and branded seafront residences.",
+        blurb: "Ras Al Khaimah's flagship freehold island destination with 7.8 km of sandy beaches, integrated resorts, and branded beachfront residences.",
         tags: ["7.8 km Beaches", "Integrated Resort Hub", "Freehold Island"],
       },
     ],
@@ -456,17 +463,17 @@ const EXTRAS: Extra[] = [
     name: "RAK Properties",
     emirate: "Ras Al Khaimah",
     site: "https://www.rakproperties.ae",
-    tagline: "Waterfront living at Mina Al Arab & Hayat Island.",
+    tagline: "Waterfront communities at Mina Al Arab & Hayat Island.",
     about:
-      "Listed on the Abu Dhabi Securities Exchange, RAK Properties is behind the coastal master community of Mina Al Arab and Hayat Island in Ras Al Khaimah.",
+      "Listed on the Abu Dhabi Securities Exchange, RAK Properties develops the coastal master community of Mina Al Arab and Hayat Island in Ras Al Khaimah.",
     knownFor: "Mina Al Arab & Hayat Island",
     projects: [
       {
         name: "Quattro Del Mar",
         community: "Hayat Island, Mina Al Arab (RAK)",
         collection: "Lagoon & Oceanfront",
-        blurb: "Four interlinked residential towers on Hayat Island offering sky bridges, podium lagoon pools, and direct access to Nikki Beach Resort & Spa.",
-        tags: ["Hayat Island", "Ocean & Lagoon Views", "Resort Podium"],
+        blurb: "Four linked residential towers on Hayat Island with sky bridges, lagoon pools, and direct access to Nikki Beach Resort.",
+        tags: ["Hayat Island", "Ocean & Lagoon Views", "RAK"],
       },
     ],
   },
@@ -475,17 +482,17 @@ const EXTRAS: Extra[] = [
     name: "Al Hamra",
     emirate: "Ras Al Khaimah",
     site: "https://www.alhamra.ae",
-    tagline: "Integrated marina, championship golf, and beachfront living in RAK.",
+    tagline: "Marina, golf, and beachfront living in Ras Al Khaimah.",
     about:
-      "Al Hamra is Ras Al Khaimah's premier lifestyle developer, managing Al Hamra Village, the 18-hole championship golf course, and the 220-berth Al Hamra Marina & Yacht Club.",
+      "Al Hamra manages Al Hamra Village, an 18-hole championship golf course, and the 220-berth Al Hamra Marina & Yacht Club in Ras Al Khaimah.",
     knownFor: "Golf & marina master community",
     projects: [
       {
         name: "Al Hamra Waterfront",
         community: "Al Hamra Village, Ras Al Khaimah",
         collection: "Marina & Seafront",
-        blurb: "Promenade towers and waterfront townhouses overlooking the Royal Yacht Club of Ras Al Khaimah, championship fairways, and the Arabian Gulf.",
-        tags: ["Yacht Marina", "Championship Golf", "View of Wynn Island"],
+        blurb: "Promenade apartments and townhouses overlooking Al Hamra Marina, championship fairways, and views toward Al Marjan Island.",
+        tags: ["Yacht Marina", "Championship Golf", "RAK"],
       },
     ],
   },
@@ -493,24 +500,24 @@ const EXTRAS: Extra[] = [
     slug: "meraas",
     name: "Meraas",
     site: "https://www.meraas.com",
-    tagline: "Waterfront and lifestyle districts across Dubai.",
+    tagline: "Waterfront and walkable lifestyle districts across Dubai.",
     about:
-      "Meraas, part of Dubai Holding, is known for destination districts that combine homes with retail, dining and leisure across Bluewaters, City Walk, and La Mer.",
-    knownFor: "Lifestyle destinations",
+      "Part of Dubai Holding, Meraas develops walkable residential and dining neighbourhoods including Bluewaters Island, City Walk, and Port de la Mer.",
+    knownFor: "Walkable coastal & urban districts",
     projects: [
       {
         name: "Bluewaters Bay",
         community: "Bluewaters Island",
         collection: "Waterfront",
-        blurb: "Residences on Bluewaters Island, steps from the island's promenade, dining and beach.",
+        blurb: "Seafront apartments on Bluewaters Island, steps from the coastal boardwalk, dining, and JBR footbridge.",
         tags: ["Island living", "Waterfront", "Walkable"],
       },
       {
         name: "Port de la Mer",
         community: "La Mer",
         collection: "Waterfront",
-        blurb: "A marina-side district in the La Mer area with apartments and townhouses beside the water.",
-        tags: ["Marina views", "Beach access", "Mixed use"],
+        blurb: "Low-rise marina-side district in Jumeirah with Mediterranean-style apartments, townhouses, and private beach access.",
+        tags: ["Marina views", "Beach access", "Low-rise"],
       },
     ],
   },
@@ -520,28 +527,28 @@ const EXTRAS: Extra[] = [
     site: "https://www.select-group.ae",
     tagline: "Waterfront towers in Marina, Palm Jumeirah, and Business Bay.",
     about:
-      "Select Group is a Dubai developer known for prime waterfront towers in Dubai Marina, Business Bay, and Palm Jumeirah, including Six Senses Residences.",
-    knownFor: "Waterfront towers",
+      "Select Group is a private Dubai developer with a strong completion track record across Dubai Marina (Marina Gate), Business Bay (Peninsula), and Palm Jumeirah (Six Senses).",
+    knownFor: "Waterfront towers & Peninsula",
     projects: [
       {
         name: "Marina Gate",
         community: "Dubai Marina",
         collection: "Waterfront",
-        blurb: "Marina-front towers in Dubai Marina with a landscaped podium and direct promenade access.",
+        blurb: "Three completed waterfront towers at the gateway of Dubai Marina with a large retail podium and direct Marina Walk access.",
         tags: ["Marina views", "Promenade", "High-rise"],
       },
       {
         name: "Peninsula",
         community: "Business Bay",
         collection: "Urban towers",
-        blurb: "A Business Bay canal peninsula masterplan aimed at city-centre professionals and investors.",
-        tags: ["Canal-side", "City centre", "Mixed use"],
+        blurb: "Canal-ringed master community inside Business Bay offering waterfront parks, retail, and studios to 4BR apartments.",
+        tags: ["Canal-side", "City centre", "Masterplan"],
       },
       {
         name: "Six Senses Residences",
         community: "Palm Jumeirah",
         collection: "Branded residences",
-        blurb: "A wellness-focused branded residence on Palm Jumeirah with private beach and sea views.",
+        blurb: "Wellness-branded beachfront apartments and villas on Palm Jumeirah's West Crescent with private beach access.",
         tags: ["Branded residence", "Wellness", "Palm Jumeirah"],
       },
     ],
@@ -550,23 +557,23 @@ const EXTRAS: Extra[] = [
     slug: "deyaar",
     name: "Deyaar",
     site: "https://www.deyaar.ae",
-    tagline: "Established listed developer across Business Bay & Al Furjan.",
+    tagline: "DFM-listed developer across Business Bay & Al Furjan.",
     about:
-      "Deyaar is one of Dubai's longest-established publicly listed developers with completed communities across Business Bay, Dubai Production City, and Al Furjan.",
-    knownFor: "Established delivery record",
+      "Deyaar is one of Dubai's long-standing publicly listed developers with delivered towers and communities in Business Bay, Dubai Production City, and Al Furjan.",
+    knownFor: "Listed developer & steady delivery",
     projects: [
       {
         name: "Midtown",
         community: "Dubai Production City",
         collection: "Master communities",
-        blurb: "A mid-rise community in Dubai Production City with shared parks and retail for families and investors.",
+        blurb: "Established mid-rise residential community in Dubai Production City with landscaped courtyards, pools, and ground-floor retail.",
         tags: ["Community living", "Mid-rise", "Value-focused"],
       },
       {
         name: "Regalia",
         community: "Business Bay",
         collection: "Urban towers",
-        blurb: "A 70-storey smart-home residential tower in Business Bay near Downtown Dubai.",
+        blurb: "A 70-storey residential tower in Business Bay near Downtown Dubai with smart-home fittings and a large leisure deck.",
         tags: ["Business Bay", "City living", "Tower"],
       },
     ],
@@ -575,16 +582,16 @@ const EXTRAS: Extra[] = [
     slug: "mag",
     name: "MAG Property Development",
     site: "https://www.mag.ae",
-    tagline: "Bio-living sanctuaries and master-planned communities.",
+    tagline: "Wellness-oriented townhouses and MBR City communities.",
     about:
-      "MAG is the developer behind Keturah Reserve and MAG Eye in Mohammed Bin Rashid City, combining wellness architecture with central Dubai connectivity.",
-    knownFor: "Bio-living & MBR City communities",
+      "MAG develops Keturah Reserve and MAG Eye in Mohammed Bin Rashid City, combining wellness design features with quick road links to Downtown Dubai.",
+    knownFor: "MBR City residential communities",
     projects: [
       {
         name: "Keturah Reserve",
         community: "Mohammed Bin Rashid City",
         collection: "Master communities",
-        blurb: "A bio-living residential sanctuary in Mohammed Bin Rashid City set around ancient olive trees and wellness spaces.",
+        blurb: "Low-rise wellness townhouses and apartments in Mohammed Bin Rashid City centred on shaded parks and natural-material interiors.",
         tags: ["Bio-living", "MBR City", "Low-rise"],
       },
     ],
@@ -593,16 +600,16 @@ const EXTRAS: Extra[] = [
     slug: "taraf",
     name: "Taraf",
     site: "https://www.tarafholding.com",
-    tagline: "Design-curated residences by Yas Holding.",
+    tagline: "Design-focused villas and residences by Yas Holding.",
     about:
-      "Taraf, the real estate division of UAE investment group Yas Holding, crafts boutique branded villas and design-led residences across MBR City and Palm Jumeirah.",
-    knownFor: "Bespoke branded villas",
+      "Taraf, the property arm of Abu Dhabi's Yas Holding, develops low-volume branded villas and residential projects across MBR City and Palm Jumeirah.",
+    knownFor: "Branded villas & low-volume launches",
     projects: [
       {
         name: "Karl Lagerfeld Villas",
         community: "Mohammed Bin Rashid City",
         collection: "Branded Lagoon Villas",
-        blurb: "Ultra-prime crystal lagoon villas in MBR City designed in collaboration with Maison Karl Lagerfeld.",
+        blurb: "Limited-edition crystal lagoon villas in MBR City designed in collaboration with Maison Karl Lagerfeld.",
         tags: ["Branded Villas", "Crystal Lagoon", "MBR City"],
       },
     ],
@@ -611,17 +618,17 @@ const EXTRAS: Extra[] = [
     slug: "beyond",
     name: "Beyond by Omniyat",
     site: "https://www.beyonddevelopments.ae",
-    tagline: "Next-generation seafront towers in Dubai Maritime City.",
+    tagline: "Seafront towers in Dubai Maritime City.",
     about:
-      "Beyond, part of the Omniyat Group, specialises in architectural seafront living along the private peninsulas and coves of Dubai Maritime City.",
-    knownFor: "Seafront architectural towers",
+      "Beyond, part of the Omniyat Group, develops waterfront residential towers along the peninsulas and coves of Dubai Maritime City.",
+    knownFor: "Dubai Maritime City seafront towers",
     projects: [
       {
         name: "Sensia Dubai Maritime City",
         community: "Dubai Maritime City",
         collection: "Seafront Cove",
-        blurb: "Sculptural seafront residences with 360-degree views of the Arabian Gulf and the Downtown Dubai skyline.",
-        tags: ["Seafront Peninsula", "Omniyat Group", "Panoramas"],
+        blurb: "Waterfront high-rise in Dubai Maritime City with wide wrap-around terraces facing both the Arabian Gulf and Downtown skyline.",
+        tags: ["Seafront Peninsula", "Omniyat Group", "Gulf Views"],
       },
     ],
   },
@@ -647,36 +654,83 @@ function projectImage(devSlug: string, name: string) {
 }
 
 const PRIORITY_NAMES = new Set([
-  "Binghatti Studio Residences",
-  "Tarrad Residences Dubailand",
-  "Azizi Venice",
-  "Palm Springs Beachfront Villas",
   "Palm Jebel Ali",
+  "Dubai Islands",
   "Como Residences",
-  "Mercedes-Benz Places",
-  "Bugatti Residences by Binghatti",
-  "Binghatti JVC Boutique Residences",
+  "Palm Springs Beachfront Villas",
+  "Sobha Sanctuary",
+  "Sobha SeaHaven",
+  "Sobha Siniya Island",
+  "Sobha Century",
   "Creek Haven",
   "Emaar The Oasis",
-  "DAMAC Lagoons",
-  "DAMAC Islands",
-  "Riviera",
-  "Sobha SeaHaven",
-  "Sobha Century",
-  "KORE by Imtiaz",
-  "Azizi Florence",
-  "ORLA, Dorchester Collection, Dubai",
-  "Dubai Hills Estate Residences",
-  "Ellington Berkeley Tower",
-  "The Meriva Dubai Islands",
-  "Dubai Islands",
-  "Burj Binghatti Jacob & Co Residences",
   "Rashid Yachts & Marina",
+  "Dubai Hills Estate Residences",
+  "Mercedes-Benz Places",
+  "Bugatti Residences by Binghatti",
+  "Binghatti Studio Residences",
+  "Binghatti JVC Boutique Residences",
+  "Burj Binghatti Jacob & Co Residences",
+  "DAMAC Islands",
+  "DAMAC Lagoons",
+  "Chelsea Residences",
+  "Bayz101",
+  "Diamondz",
+  "Oceanz",
+  "Danube Greenz",
+  "Sea Cliff by Imtiaz",
+  "KORE by Imtiaz",
+  "The Archive by Imtiaz",
+  "Wynwood Horizon",
+  "Azizi Venice",
+  "Azizi Milan",
+  "Riviera",
+  "Azizi Florence",
+  "Tarrad Residences Dubailand",
+  "ORLA, Dorchester Collection, Dubai",
+  "The Meriva Dubai Islands",
   "Masaar",
   "Manchester City Yas Residences",
   "Saadiyat Lagoons",
-  "Sobha Siniya Island",
 ])
+
+const DUBAI_COMMUNITY_HINTS = [
+  "dubai",
+  "palm jumeirah",
+  "palm jebel ali",
+  "dubailand",
+  "dubai land",
+  "downtown",
+  "business bay",
+  "marina",
+  "jumeirah",
+  "jvc",
+  "jlt",
+  "difc",
+  "meydan",
+  "mbr",
+  "mohammed bin rashid",
+  "creek",
+  "al furjan",
+  "al jaddaf",
+  "bluewaters",
+  "tilal al ghaf",
+  "arabian ranches",
+  "sheikh zayed",
+  "al sufouh",
+  "maritime city",
+  "sobha hartland",
+  "damac",
+  "la mer",
+  "warsan",
+  "mudon",
+  "villanova",
+  "remraam",
+  "za'abeel",
+  "zabeel",
+  "city of arabia",
+  "dlrc",
+]
 
 function inferProjectEmirate(community: string, fallback: Developer["emirate"]): Developer["emirate"] {
   const c = community.toLowerCase()
@@ -684,6 +738,7 @@ function inferProjectEmirate(community: string, fallback: Developer["emirate"]):
   if (c.includes("ras al khaimah") || c.includes("marjan") || c.includes("mina al arab") || c.includes("al hamra") || c.includes("(rak)")) return "Ras Al Khaimah"
   if (c.includes("sharjah") || c.includes("aljada") || c.includes("masaar")) return "Sharjah"
   if (c.includes("abu dhabi") || c.includes("yas island") || c.includes("saadiyat") || c.includes("reem") || c.includes("fahid") || c.includes("ramhan") || c.includes("al jubail")) return "Abu Dhabi"
+  if (DUBAI_COMMUNITY_HINTS.some((hint) => c.includes(hint))) return "Dubai"
   return fallback
 }
 
@@ -732,6 +787,7 @@ const fromJson: Developer[] = (
       summary: p.blurb,
       tags: p.tags,
       url: p.url,
+      video: p.video ?? null,
       image: imgs.image,
       thumb: imgs.thumb,
       images: [imgs.image],
@@ -770,6 +826,7 @@ const fromExtras: Developer[] = EXTRAS.map((e) => {
       summary: p.blurb,
       tags: p.tags,
       url: null,
+      video: null,
       image: imgs.image,
       thumb: imgs.thumb,
       images: [imgs.image],
@@ -814,5 +871,3 @@ export const projects: Project[] = [
 
 export const getDeveloper = (slug: string) => developers.find((d) => d.slug === slug)
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)
-export const collections = [...new Set(projects.map((p) => p.collection))]
-export const projectCommunities = [...new Set(projects.map((p) => p.community))].sort()

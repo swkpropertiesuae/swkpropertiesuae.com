@@ -1,14 +1,17 @@
 import type { MetadataRoute } from "next"
 import { SITE } from "@/lib/swk"
 
-// Search and AI-answer crawlers are welcomed explicitly so the brokerage can be cited by
-// Google AI Overviews, Bing Copilot, ChatGPT search, Perplexity, Claude, Gemini and Apple Intelligence.
+// Welcome search engines and AI answer engines explicitly for citations across
+// Google AI Overviews, Bing Copilot, ChatGPT Search, Perplexity, Claude, Gemini, Meta AI, and Apple Intelligence.
 const AI_AND_SEARCH_AGENTS = [
   "Googlebot",
   "Googlebot-Image",
+  "GoogleOther",
   "Google-Extended",
   "Bingbot",
   "DuckDuckBot",
+  "DuckAssistBot",
+  "BraveBot",
   "YandexBot",
   "Baiduspider",
   "Applebot",
@@ -23,6 +26,7 @@ const AI_AND_SEARCH_AGENTS = [
   "PerplexityBot",
   "Perplexity-User",
   "Meta-ExternalAgent",
+  "Meta-ExternalFetcher",
   "FacebookBot",
   "facebookexternalhit",
   "Twitterbot",
@@ -33,15 +37,20 @@ const AI_AND_SEARCH_AGENTS = [
   "Amazonbot",
   "MistralAI-User",
   "cohere-ai",
+  "AI2Bot",
+  "Timpibot",
+  "Kagibot",
+  "DeepSeekBot",
+  "xAI-Bot",
   "CCBot",
   "YouBot",
   "PhindBot",
 ]
 
-// Bulk scrapers that send no visitors and are known to ignore crawl-rate limits.
 const BLOCKED_SCRAPERS = ["Bytespider", "Diffbot", "Scrapy", "PetalBot", "DataForSeoBot", "MJ12bot"]
 
-const PRIVATE = ["/api/", "/thank-you"]
+// Keep /api/ private; leave /thank-you crawlable so bots can honour its noindex meta directive.
+const PRIVATE = ["/api/"]
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -51,5 +60,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/", disallow: PRIVATE },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,
+    host: SITE.url,
   }
 }

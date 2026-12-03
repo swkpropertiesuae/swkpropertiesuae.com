@@ -1,36 +1,35 @@
 /**
- * Natural-language property search, parsed fully in the browser (no LLM call, no data leaves the page).
- * "2-bed waterfront apartment under AED 3.2M with post-handover plan" →
- * { beds: "2", zone: "coastal", type: "Apartment", maxPrice: "3200000", plan: "post-handover" }
+ * Natural-language property search parsed locally in the browser (no external call).
  */
 import communitiesJson from "@/data/communities.json";
 
-export interface SmartSearchResult {
+interface SmartSearchResult {
   params: Record<string, string>;
   chips: string[];
 }
 
 const COMMUNITY_ALIASES: Record<string, string[]> = {
-  "downtown-dubai": ["downtown", "burj khalifa", "dubai mall"],
-  "dubai-marina": ["marina", "jbr"],
+  "downtown-dubai": ["downtown dubai", "downtown", "burj khalifa", "dubai mall"],
+  "dubai-marina": ["dubai marina", "jbr", "jumeirah beach residence"],
   "palm-jumeirah": ["palm jumeirah", "the palm"],
   "business-bay": ["business bay"],
-  "dubai-hills-estate": ["dubai hills", "hills estate"],
+  "dubai-hills-estate": ["dubai hills estate", "dubai hills", "hills estate"],
   jvc: ["jvc", "jumeirah village circle"],
-  "dubai-creek-harbour": ["creek harbour", "creek harbor", "creek"],
-  "sheikh-zayed-road": ["sheikh zayed", "szr"],
+  "dubai-creek-harbour": ["dubai creek harbour", "creek harbour", "creek harbor"],
+  "sheikh-zayed-road": ["sheikh zayed road", "sheikh zayed", "szr"],
   "palm-jebel-ali": ["palm jebel ali", "jebel ali"],
-  "damac-lagoons": ["lagoons"],
-  "emaar-beachfront": ["beachfront", "emaar beachfront"],
+  "damac-lagoons": ["damac lagoons", "lagoons"],
+  "emaar-beachfront": ["emaar beachfront"],
   difc: ["difc"],
-  "mbr-city": ["mbr", "meydan", "sobha hartland"],
+  "mbr-city": ["mbr city", "mbr", "meydan", "sobha hartland"],
   "tilal-al-ghaf": ["tilal al ghaf", "tilal"],
-  "arabian-ranches": ["ranches", "arabian ranches"],
+  "arabian-ranches": ["arabian ranches", "ranches"],
   "dubai-south": ["dubai south", "expo city", "dwc"],
-  "al-furjan": ["furjan"],
-  jlt: ["jlt", "jumeirah lake", "lake towers"],
-  "bluewaters-island": ["bluewaters"],
+  "al-furjan": ["al furjan", "furjan"],
+  jlt: ["jlt", "jumeirah lake towers", "jumeirah lake"],
+  "bluewaters-island": ["bluewaters island", "bluewaters"],
   "dubai-islands": ["dubai islands", "deira islands"],
+  dubailand: ["dubailand", "dubai land", "dlrc", "the oasis", "damac islands"],
 };
 
 const TYPES: [RegExp, string][] = [
@@ -42,6 +41,10 @@ const TYPES: [RegExp, string][] = [
   [/\b(apartments?|flats?|condos?)\b/, "Apartment"],
 ];
 
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function parseAmount(num: string, unit: string | undefined): number {
   const n = Number(num.replace(/,/g, ""));
   if (!Number.isFinite(n)) return NaN;
@@ -49,7 +52,10 @@ function parseAmount(num: string, unit: string | undefined): number {
   if (u.startsWith("m")) return n * 1_000_000;
   if (u === "k" || u.startsWith("th")) return n * 1_000;
   if (u.startsWith("b")) return n * 1_000_000_000;
-  return n < 1000 ? n * 1_000_000 : n; // "under 3.2" in a property context means millions
+  // "under 3.2" means AED 3.2M; "under 600" means AED 600K; "under 850000" is literal AED.
+  if (n <= 50) return n * 1_000_000;
+  if (n < 1000) return n * 1_000;
+  return n;
 }
 
 export function parseSmartQuery(raw: string): SmartSearchResult {
@@ -57,11 +63,10 @@ export function parseSmartQuery(raw: string): SmartSearchResult {
   const params: Record<string, string> = {};
   const chips: string[] = [];
 
-  // Purpose & completion
-  if (/\b(rent|rental|lease|leasing|to let)\b/.test(text) && !/\byield|airbnb|rental income\b/.test(text)) {
+  if (/\b(rent|rental|lease|leasing|to let)\b/.test(text) && !/\b(?:yield|airbnb|rental income)\b/.test(text)) {
     params.purpose = "rent";
     chips.push("For rent");
-  } else if (/\b(off[-\s]?plan|new launch|under construction|payment plan|post[-\s]?handover)\b/.test(text)) {
+  } else if (/\b(off[-\s]?plan|new launch|under construction|payment plan|post[-\s]?handover|1% monthly)\b/.test(text)) {
     params.purpose = "off-plan";
     chips.push("Off-plan");
   } else if (/\b(ready|move[-\s]?in|vacant|secondary|resale)\b/.test(text)) {
@@ -82,38 +87,47 @@ export function parseSmartQuery(raw: string): SmartSearchResult {
     }
   }
 
-  // Bedrooms
   if (/\bstudios?\b/.test(text)) {
     params.beds = "0";
     chips.push("Studio");
   } else {
-    const words: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
-    const m = text.match(/\b(\d|one|two|three|four|five|six)\s*[-\s]?(?:\+\s*)?(?:bed(?:room)?s?|br|bhk|b\/r)\b/);
+    const words: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+    const m = text.match(/\b(\d{1,2}|zero|one|two|three|four|five|six)\s*[-\s]?(?:\+\s*)?(?:bed(?:room)?s?|br|bhk|b\/r)\b/);
     if (m) {
       const n = words[m[1]] ?? Number(m[1]);
-      params.beds = String(Math.min(4, n));
-      chips.push(n >= 4 ? "4+ bedrooms" : `${n} bedroom${n === 1 ? "" : "s"}`);
+      if (n === 0) {
+        params.beds = "0";
+        chips.push("Studio");
+      } else {
+        params.beds = String(Math.min(4, n));
+        chips.push(n >= 4 ? "4+ bedrooms" : `${n} bedroom${n === 1 ? "" : "s"}`);
+      }
     }
   }
 
-  // Budget
+  // Budget — supports both word prefixes ("under 2M") and symbols ("< 2M", "<= 1.5M").
   const budget = text.match(
-    /\b(?:under|below|less than|up to|upto|max(?:imum)?|budget(?: of)?|within|<)\s*(?:aed|dhs?|dirhams?)?\s*([\d.,]+)\s*(m(?:illion|n)?|k|thousand|b(?:n|illion)?)?\b/
+    /(?:\b(?:under|below|less than|up to|upto|max(?:imum)?|budget(?: of)?|within)\b|<=?)\s*(?:aed|dhs?|dirhams?)?\s*([\d.,]+)\s*(m(?:illion|n)?|k|thousand|b(?:n|illion)?)?\b/
   );
   if (budget) {
     const amount = parseAmount(budget[1], budget[2]);
     if (Number.isFinite(amount) && amount > 0 && amount <= 1_000_000_000) {
       params.maxPrice = String(Math.round(amount));
-      chips.push(`Under AED ${amount >= 1_000_000 ? `${+(amount / 1_000_000).toFixed(2)}M` : `${Math.round(amount / 1000)}K`}`);
+      chips.push(
+        `Under AED ${amount >= 1_000_000 ? `${+(amount / 1_000_000).toFixed(2)}M` : `${Math.round(amount / 1000)}K`}`
+      );
     }
   }
 
-  // Community (longest alias wins)
+  // Community (longest full word-bounded alias wins)
   let best: { slug: string; len: number } | null = null;
   for (const c of communitiesJson) {
     const names = [c.name.toLowerCase(), ...(COMMUNITY_ALIASES[c.id] || [])];
     for (const n of names) {
-      if (text.includes(` ${n}`) && (!best || n.length > best.len)) best = { slug: c.id, len: n.length };
+      const re = new RegExp(`(?<![a-z0-9])${escapeRe(n)}(?![a-z0-9])`);
+      if (re.test(text) && (!best || n.length > best.len)) {
+        best = { slug: c.id, len: n.length };
+      }
     }
   }
   if (best) {
@@ -121,9 +135,8 @@ export function parseSmartQuery(raw: string): SmartSearchResult {
     chips.push(communitiesJson.find((c) => c.id === best!.slug)?.name || best.slug);
   }
 
-  // Lifestyle zone
   if (!params.community) {
-    if (/\b(waterfront|sea|beach|beachfront|marina view|canal|water view|seafront)\b/.test(text)) {
+    if (/\b(waterfront|sea|beach|beachfront|marina view|canal|water view|seafront|lagoon)\b/.test(text)) {
       params.zone = "coastal";
       chips.push("Waterfront / coastal");
     } else if (/\b(family|garden|green|suburban|golf|park)\b/.test(text)) {

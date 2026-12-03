@@ -437,13 +437,19 @@ export function ShaderBackground({ className }: { className?: string }) {
     let bounds = canvas.getBoundingClientRect()
     let raf = 0
     let lastNow: number | null = null
+    let lastDrawNow = 0
     let visible = document.visibilityState === "visible"
     let inView = true
     let disposed = false
     let contextLost = false
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
+    const motionMql = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    let reducedMotion = motionMql?.matches ?? false
     const start = performance.now()
-    const timeAnimated = !reducedMotion && Math.abs(UNIFORMS.timeScale) > 0.0001
+    const isTimeAnimated = () => !reducedMotion && Math.abs(UNIFORMS.timeScale) > 0.0001
+    // Ambient fluid gradients look identical upscaled from ~0.38x (max ~190k px) while cutting GPU fill cost >85%
+    const MAX_SHADER_PIXELS = 190_400
+    const AMBIENT_SCALE = 0.38
+    const TARGET_FRAME_MS = 42 // ~24 fps steady ambient motion
 
     const onContextLost = (e: Event) => {
       e.preventDefault()
@@ -455,21 +461,21 @@ export function ShaderBackground({ className }: { className?: string }) {
     }
     const onContextRestored = () => {
       contextLost = false
+      resizeCanvas()
       requestRender()
     }
     canvas.addEventListener("webglcontextlost", onContextLost)
     canvas.addEventListener("webglcontextrestored", onContextRestored)
 
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const rawWidth = Math.max(1, Math.round(bounds.width * dpr))
-      const rawHeight = Math.max(1, Math.round(bounds.height * dpr))
+      const scaledWidth = Math.max(1, Math.round(bounds.width * AMBIENT_SCALE))
+      const scaledHeight = Math.max(1, Math.round(bounds.height * AMBIENT_SCALE))
       const pixelScale = Math.min(
         1,
-        Math.sqrt(2_000_000 / Math.max(1, rawWidth * rawHeight)),
+        Math.sqrt(MAX_SHADER_PIXELS / Math.max(1, scaledWidth * scaledHeight)),
       )
-      const width = Math.max(1, Math.round(rawWidth * pixelScale))
-      const height = Math.max(1, Math.round(rawHeight * pixelScale))
+      const width = Math.max(1, Math.round(scaledWidth * pixelScale))
+      const height = Math.max(1, Math.round(scaledHeight * pixelScale))
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width
         canvas.height = height
@@ -483,8 +489,16 @@ export function ShaderBackground({ className }: { className?: string }) {
       }
     }
 
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches
+      if (!reducedMotion) {
+        requestRender()
+      }
+    }
+    motionMql?.addEventListener?.("change", onMotionChange)
+
     const updatePointerTarget = () => {
-      if (!pointerKnown) return
+      if (!pointerKnown || reducedMotion) return
       if (bounds.width === 0 || bounds.height === 0) return
       const inside =
         pointerClientX >= bounds.left &&
@@ -508,10 +522,10 @@ export function ShaderBackground({ className }: { className?: string }) {
       requestRender()
     }
     const onPointerMove = (event: PointerEvent) => {
+      if (reducedMotion) return
       pointerKnown = true
       pointerClientX = event.clientX
       pointerClientY = event.clientY
-      bounds = canvas.getBoundingClientRect()
       updatePointerTarget()
     }
     const onPointerLeave = () => {
@@ -525,11 +539,10 @@ export function ShaderBackground({ className }: { className?: string }) {
       updatePointerTarget()
       requestRender()
     }
-    window.addEventListener("resize", updateLayout)
+    window.addEventListener("resize", updateLayout, { passive: true })
     if (UNIFORMS.cursorEnabled) {
       window.addEventListener("pointermove", onPointerMove, { passive: true })
       window.addEventListener("pointercancel", onPointerLeave)
-      window.addEventListener("scroll", updateLayout, true)
       window.addEventListener("blur", onPointerLeave)
       document.documentElement.addEventListener("pointerleave", onPointerLeave)
     }
@@ -557,23 +570,37 @@ export function ShaderBackground({ className }: { className?: string }) {
     }
     document.addEventListener("visibilitychange", onVisibilityChange)
 
+    resizeCanvas()
+
     function render(now: number) {
       raf = 0
       if (disposed || contextLost || !visible || !inView || !canvas || !gl) return
+      const pointerSettling =
+        !reducedMotion &&
+        (Math.abs(targetX - mouseX) > 0.002 ||
+          Math.abs(targetY - mouseY) > 0.002 ||
+          Math.abs(targetPresence - cursorPresence) > 0.002)
+
+      // Throttle steady ambient animation to ~24fps while keeping first frame immediate
+      if (lastDrawNow > 0 && !pointerSettling && now - lastDrawNow < TARGET_FRAME_MS) {
+        if (isTimeAnimated()) requestRender()
+        return
+      }
+      lastDrawNow = now
+
       const dt = lastNow === null ? 0 : Math.min((now - lastNow) / 1000, 0.1)
       lastNow = now
-      const follow = 1 - Math.exp(-12 * dt)
+      const follow = 1 - Math.exp(-10 * dt)
       mouseX += (targetX - mouseX) * follow
       mouseY += (targetY - mouseY) * follow
       cursorPresence += (targetPresence - cursorPresence) * follow
-      resizeCanvas()
       const width = canvas.width
       const height = canvas.height
       gl.uniform4f(
         uni.scene,
         width,
         height,
-        ((now - start) / 1000) * UNIFORMS.timeScale,
+        reducedMotion ? 0 : ((now - start) / 1000) * UNIFORMS.timeScale,
         UNIFORMS.colorCount,
       )
       gl.uniform4f(
@@ -585,17 +612,19 @@ export function ShaderBackground({ className }: { className?: string }) {
       )
       gl.uniform4f(
         uni.cursor,
-        UNIFORMS.cursorEnabled ? cursorPresence : 0,
+        UNIFORMS.cursorEnabled && !reducedMotion ? cursorPresence : 0,
         UNIFORMS.cursorEffect,
         UNIFORMS.cursorStrength,
         UNIFORMS.cursorRadius,
       )
       gl.drawArrays(gl.TRIANGLES, 0, 3)
-      const pointerSettling =
-        Math.abs(targetX - mouseX) > 0.001 ||
-        Math.abs(targetY - mouseY) > 0.001 ||
-        Math.abs(targetPresence - cursorPresence) > 0.001
-      if (timeAnimated || pointerSettling) requestRender()
+
+      const stillSettling =
+        !reducedMotion &&
+        (Math.abs(targetX - mouseX) > 0.002 ||
+          Math.abs(targetY - mouseY) > 0.002 ||
+          Math.abs(targetPresence - cursorPresence) > 0.002)
+      if (isTimeAnimated() || stillSettling) requestRender()
       else lastNow = null
     }
     requestRender()
@@ -604,6 +633,7 @@ export function ShaderBackground({ className }: { className?: string }) {
       cancelAnimationFrame(raf)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
+      motionMql?.removeEventListener?.("change", onMotionChange)
       canvas.removeEventListener("webglcontextlost", onContextLost)
       canvas.removeEventListener("webglcontextrestored", onContextRestored)
       document.removeEventListener("visibilitychange", onVisibilityChange)
@@ -611,7 +641,6 @@ export function ShaderBackground({ className }: { className?: string }) {
       if (UNIFORMS.cursorEnabled) {
         window.removeEventListener("pointermove", onPointerMove)
         window.removeEventListener("pointercancel", onPointerLeave)
-        window.removeEventListener("scroll", updateLayout, true)
         window.removeEventListener("blur", onPointerLeave)
         document.documentElement.removeEventListener(
           "pointerleave",

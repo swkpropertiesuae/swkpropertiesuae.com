@@ -1,22 +1,17 @@
 /**
  * Investor maths shared by the listing toolkit, shortlist drawer, smart search and owner valuation.
  *
- * Every figure here is either a published UAE rule (DLD 4%, CBUAE LTV caps, Golden Visa threshold)
- * or an explicit, user-editable assumption. Nothing here pretends to be a live market feed:
- * benchmarks are computed from SWK's own listing inventory and are labelled as such in the UI.
+ * Every figure is either a published UAE rule (DLD 4%, CBUAE LTV caps, Golden Visa AED 2M threshold)
+ * or an explicit, user-editable assumption. Benchmarks are computed from SWK's listing inventory.
  */
 import { LISTINGS, type PropertyListing } from "@/lib/listings";
 
-/* ------------------------------------------------------------------ */
-/* Published rules & fee schedule (review when DLD / CBUAE update them) */
-/* ------------------------------------------------------------------ */
-
 export const GOLDEN_VISA_THRESHOLD_AED = 2_000_000;
-export const VAT = 0.05;
+const VAT = 0.05;
 
-export const FEES = {
+const FEES = {
   dldTransferPct: 0.04,
-  dldAdminAed: 580, // title deed issuance (ready) — Oqood admin is charged by the developer instead
+  dldAdminAed: 580,
   mortgageRegPct: 0.0025,
   mortgageRegAdminAed: 290,
   trusteeAedHigh: 4000, // price >= AED 500K, + VAT
@@ -25,17 +20,13 @@ export const FEES = {
   bankArrangementPct: 0.01, // max per CBUAE, + VAT
   valuationAed: 3000, // typical bank valuation, + VAT
   developerAdminAed: 4750, // off-plan Oqood / developer admin (typical AED 4,000–5,500)
-  developerNocAed: 2500, // secondary NOC (developer-specific, typical AED 500–5,000)
+  developerNocAed: 2500, // seller-paid NOC on exit (developer-specific, typical AED 500–5,000)
+  mortgageReleaseAed: 1560, // DLD mortgage release on exit
 } as const;
 
-/** Bank margin over 3M EIBOR that we pre-fill. The EIBOR figure itself is always user-editable. */
 export const DEFAULT_BANK_MARGIN_PCT = 1.5;
-/**
- * Starting value for the EIBOR slider: 3M EIBOR fixed at ~4.29–4.39% through November 2026.
- * Update when it moves materially; the UI tells visitors to confirm today's fixing with the CBUAE.
- */
 export const ILLUSTRATIVE_EIBOR_3M_PCT = 4.3;
-export const EIBOR_REFERENCE_LABEL = "≈4.3% in November 2026";
+export const EIBOR_REFERENCE_LABEL = "≈4.3% (3M EIBOR reference — confirm current CBUAE fixing)";
 
 export type BuyerProfile = "resident-first" | "resident-second" | "national-first" | "non-resident";
 
@@ -46,10 +37,6 @@ export const BUYER_PROFILES: { id: BuyerProfile; label: string }[] = [
   { id: "non-resident", label: "Non-resident investor" },
 ];
 
-/**
- * Maximum loan-to-value under CBUAE mortgage regulations (bank policy may be stricter).
- * Off-plan purchases are capped at 50% LTV regardless of profile.
- */
 export function maxLtvPct(profile: BuyerProfile, priceAed: number, offPlan: boolean): number {
   if (offPlan) return 50;
   switch (profile) {
@@ -60,11 +47,11 @@ export function maxLtvPct(profile: BuyerProfile, priceAed: number, offPlan: bool
     case "resident-second":
       return 60;
     case "non-resident":
-      return 60; // banks typically lend 50–60% to non-residents
+      return 60;
   }
 }
 
-export function monthlyPayment(loanAed: number, annualRatePct: number, years: number): number {
+function monthlyPayment(loanAed: number, annualRatePct: number, years: number): number {
   if (loanAed <= 0 || years <= 0) return 0;
   const r = annualRatePct / 100 / 12;
   const n = years * 12;
@@ -74,7 +61,7 @@ export function monthlyPayment(loanAed: number, annualRatePct: number, years: nu
 
 /* ---------------------------- Golden Visa ---------------------------- */
 
-export interface GoldenVisaStatus {
+interface GoldenVisaStatus {
   totalAed: number;
   eligible: boolean;
   gapAed: number;
@@ -91,7 +78,6 @@ export function goldenVisaStatus(totalAed: number): GoldenVisaStatus {
   };
 }
 
-/** Cheapest available for-sale listings that would close the gap on their own. */
 export function goldenVisaTopUps(gapAed: number, excludeSlugs: string[], limit = 3): PropertyListing[] {
   if (gapAed <= 0) return [];
   return LISTINGS.filter(
@@ -107,7 +93,7 @@ export function goldenVisaTopUps(gapAed: number, excludeSlugs: string[], limit =
 
 /* ------------------------ True acquisition cost ------------------------ */
 
-export interface AcquisitionInputs {
+interface AcquisitionInputs {
   priceAed: number;
   offPlan: boolean;
   financed: boolean;
@@ -116,17 +102,16 @@ export interface AcquisitionInputs {
   eiborPct: number;
   marginPct: number;
   years: number;
-  /** Off-plan only: the booking instalment due at signing (% of price). */
   bookingPct?: number;
 }
 
-export interface CostLine {
+interface CostLine {
   label: string;
   aed: number;
   note?: string;
 }
 
-export interface AcquisitionResult {
+interface AcquisitionResult {
   ltvCapPct: number;
   ltvPct: number;
   loanAed: number;
@@ -142,7 +127,6 @@ export interface AcquisitionResult {
 export function acquisitionCost(i: AcquisitionInputs): AcquisitionResult {
   const price = Math.max(0, i.priceAed);
   const ltvCapPct = maxLtvPct(i.profile, price, i.offPlan);
-  // Off-plan payment plans are usually developer-funded; bank finance only applies at handover.
   const financed = i.financed && !i.offPlan;
   const ltvPct = financed ? Math.min(ltvCapPct, Math.max(0, i.ltvPct)) : 0;
   const loanAed = Math.round((price * ltvPct) / 100);
@@ -159,33 +143,29 @@ export function acquisitionCost(i: AcquisitionInputs): AcquisitionResult {
     lines.push({
       label: "Developer admin / Oqood issuance",
       aed: FEES.developerAdminAed,
-      note: "Typical AED 4,000–5,500",
+      note: "Typical AED 4,000–5,500 · 0% buyer agency fee",
     });
   } else {
     lines.push({ label: "DLD title deed & admin", aed: FEES.dldAdminAed });
     const trustee = price >= 500_000 ? FEES.trusteeAedHigh : FEES.trusteeAedLow;
-    lines.push({ label: "Registration trustee office (+VAT)", aed: Math.round(trustee * (1 + VAT)) });
+    lines.push({ label: "Registration trustee office (+5% VAT)", aed: Math.round(trustee * (1 + VAT)) });
     lines.push({
-      label: "Agency commission (2% + VAT)",
+      label: "Agency commission (2% + 5% VAT)",
       aed: Math.round(price * FEES.agencyPct * (1 + VAT)),
-    });
-    lines.push({
-      label: "Developer NOC",
-      aed: FEES.developerNocAed,
-      note: "Developer-specific, typical AED 500–5,000",
+      note: "Developer NOC is normally paid by the seller",
     });
   }
 
   if (financed && loanAed > 0) {
     lines.push({
-      label: "Mortgage registration (0.25% of loan)",
+      label: "Mortgage registration (0.25% of loan + AED 290)",
       aed: Math.round(loanAed * FEES.mortgageRegPct + FEES.mortgageRegAdminAed),
     });
     lines.push({
-      label: "Bank arrangement fee (up to 1% + VAT)",
+      label: "Bank arrangement fee (up to 1% + 5% VAT)",
       aed: Math.round(loanAed * FEES.bankArrangementPct * (1 + VAT)),
     });
-    lines.push({ label: "Bank valuation (+VAT)", aed: Math.round(FEES.valuationAed * (1 + VAT)) });
+    lines.push({ label: "Bank valuation (+5% VAT)", aed: Math.round(FEES.valuationAed * (1 + VAT)) });
   }
 
   const feesAed = lines.reduce((sum, l) => sum + l.aed, 0);
@@ -209,70 +189,101 @@ export function acquisitionCost(i: AcquisitionInputs): AcquisitionResult {
 
 /* ------------------------- Payment plan parsing ------------------------- */
 
-export interface PaymentPlanSplit {
+interface PaymentPlanSplit {
   bookingPct: number;
   constructionPct: number;
   handoverPct: number;
   postHandoverPct: number;
 }
 
-/**
- * Best-effort parse of strings like "70/30 (20% Booking · 50% Construction · 30% Handover)"
- * or "60/40 post-handover". Falls back to a 20/50/30 developer standard.
- */
 export function parsePaymentPlan(plan?: string, downPaymentPct?: number): PaymentPlanSplit {
   const text = (plan || "").toLowerCase();
   const pick = (re: RegExp) => {
     const m = text.match(re);
     return m ? Number(m[1]) : NaN;
   };
-  let booking = pick(/(\d{1,2})%\s*(?:booking|down|on booking|deposit)/);
-  let construction = pick(/(\d{1,2})%\s*(?:during\s*)?construction/);
-  let handover = pick(/(\d{1,2})%\s*(?:on\s*)?(?:handover|completion)/);
-  let post = pick(/(\d{1,2})%\s*post[-\s]?handover/);
+
+  if (/\b100%\s*(?:cash|upfront|on\s*transfer|at\s*transfer)\b/.test(text)) {
+    return { bookingPct: 100, constructionPct: 0, handoverPct: 0, postHandoverPct: 0 };
+  }
+
+  // Danube-style 1% monthly post-handover (typically 10% booking + 54–60% build + 30–36% post-handover)
+  if (/1%\s*monthly/.test(text) && !/\d{1,3}\s*\/\s*\d{1,3}/.test(text)) {
+    const bk = downPaymentPct ?? 10;
+    return { bookingPct: bk, constructionPct: 65 - bk, handoverPct: 0, postHandoverPct: 35 };
+  }
+
+  let booking = pick(/(\d{1,3})%\s*(?:booking|down|on booking|deposit)/);
+  let construction = pick(/(\d{1,3})%\s*(?:during\s*)?construction/);
+  let handover = pick(/(\d{1,3})%\s*(?:on\s*)?(?:handover|completion)/);
+  let post = pick(/(\d{1,3})%\s*post[-\s]?handover/);
 
   if (!Number.isFinite(booking)) booking = downPaymentPct ?? 20;
-  const ratio = text.match(/(\d{2})\s*\/\s*(\d{2})/);
-  if (ratio) {
-    const pre = Number(ratio[1]);
-    const after = Number(ratio[2]);
-    if (!Number.isFinite(construction)) construction = Math.max(0, pre - booking);
-    if (/post/.test(text) && !Number.isFinite(post)) post = after;
-    if (!Number.isFinite(handover)) handover = Number.isFinite(post) ? 0 : after;
+
+  // Support 3-part splits like 15/45/40 or 10/70/20
+  const triple = text.match(/\b(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{1,2})\b/);
+  if (triple) {
+    booking = Number(triple[1]);
+    construction = Number(triple[2]);
+    if (/post[-\s]?handover/.test(text)) {
+      post = Number(triple[3]);
+      handover = 0;
+    } else {
+      handover = Number(triple[3]);
+      post = 0;
+    }
+  } else {
+    const ratio = text.match(/\b(\d{1,3})\s*\/\s*(\d{1,2})\b/);
+    if (ratio) {
+      const pre = Number(ratio[1]);
+      const after = Number(ratio[2]);
+      if (!Number.isFinite(construction)) construction = Math.max(0, pre - booking);
+      if (/post/.test(text) && !Number.isFinite(post)) post = after;
+      if (!Number.isFinite(handover)) handover = Number.isFinite(post) ? 0 : after;
+    }
   }
-  if (!Number.isFinite(construction)) construction = 50;
+
+  if (!Number.isFinite(construction)) construction = Math.max(0, 70 - booking);
   if (!Number.isFinite(post)) post = 0;
   if (!Number.isFinite(handover)) handover = Math.max(0, 100 - booking - construction - post);
 
   const total = booking + construction + handover + post;
   if (total <= 0) return { bookingPct: 20, constructionPct: 50, handoverPct: 30, postHandoverPct: 0 };
+
   const k = 100 / total;
-  return {
-    bookingPct: Math.round(booking * k),
-    constructionPct: Math.round(construction * k),
-    handoverPct: Math.round(handover * k),
-    postHandoverPct: Math.max(0, 100 - Math.round(booking * k) - Math.round(construction * k) - Math.round(handover * k)),
-  };
+  const bookingPct = Math.round(booking * k);
+  const constructionPct = Math.round(construction * k);
+  let handoverPct = Math.round(handover * k);
+  let postHandoverPct = post > 0 ? Math.round(post * k) : 0;
+
+  // Put rounding residual into the active final tranche — never invent post-handover when post === 0.
+  const diff = 100 - (bookingPct + constructionPct + handoverPct + postHandoverPct);
+  if (post > 0) {
+    postHandoverPct = Math.max(0, postHandoverPct + diff);
+  } else {
+    handoverPct = Math.max(0, handoverPct + diff);
+  }
+
+  return { bookingPct, constructionPct, handoverPct, postHandoverPct };
 }
 
 /* ---------------------- Off-plan vs ready simulator ---------------------- */
 
-export interface ExitInputs {
+interface ExitInputs {
   priceAed: number;
   areaSqFt: number;
   serviceChargePerSqFt: number;
   plan: PaymentPlanSplit;
   constructionMonths: number;
-  /** Exit point for the flip scenario, 0–100 % construction complete. */
   exitAtPct: number;
-  appreciationPct: number; // per year
+  appreciationPct: number;
   grossYieldPct: number;
   holdYears: number;
   mortgageRatePct: number;
   readyLtvPct: number;
 }
 
-export interface ScenarioResult {
+interface ScenarioResult {
   id: "flip" | "hold" | "ready";
   title: string;
   cashInAed: number;
@@ -296,7 +307,7 @@ export function simulateExits(i: ExitInputs): ScenarioResult[] {
   const g = i.appreciationPct / 100;
   const sellingCostPct = FEES.agencyPct * (1 + VAT);
 
-  // 1) Flip during construction (assignment / resale of the SPA).
+  // 1) Flip during construction (SPA assignment)
   const flipYears = Math.max(0.25, (i.constructionMonths * (i.exitAtPct / 100)) / 12);
   const paidPct = Math.min(
     100 - i.plan.handoverPct - i.plan.postHandoverPct,
@@ -307,26 +318,33 @@ export function simulateExits(i: ExitInputs): ScenarioResult[] {
   const flipProfit = flipValue - price - flipValue * sellingCostPct - FEES.developerNocAed - dld;
   const flipRoi = flipCash > 0 ? (flipProfit / flipCash) * 100 : 0;
   const flipNotes = [`${Math.round(paidPct)}% of price paid to developer at exit`];
-  if (paidPct < 30) flipNotes.push("Most developers only permit resale after 30–40% is paid");
+  if (paidPct < 30) flipNotes.push("Most developers require 30–40% paid before granting resale NOC");
 
-  // 2) Off-plan, then hold & lease after handover (cash buyer).
+  // 2) Off-plan, then hold & lease after handover
   const buildYears = i.constructionMonths / 12;
   const holdTotalYears = buildYears + i.holdYears;
   const holdValue = price * Math.pow(1 + g, holdTotalYears);
   const serviceCharge = i.areaSqFt * i.serviceChargePerSqFt;
-  const netRentPerYear = (price * i.grossYieldPct) / 100 * 0.95 - serviceCharge; // 5% management
+  const netRentPerYear = (price * i.grossYieldPct) / 100 * 0.95 - serviceCharge;
   const holdCash = price + dld;
-  const holdProfit = holdValue - price + netRentPerYear * i.holdYears - holdValue * sellingCostPct - dld;
+  const holdProfit =
+    holdValue - price + netRentPerYear * i.holdYears - holdValue * sellingCostPct - FEES.developerNocAed - dld;
   const holdRoi = holdCash > 0 ? (holdProfit / holdCash) * 100 : 0;
 
-  // 3) Equivalent ready unit today, mortgaged, held for the same lease period.
+  // 3) Equivalent ready unit today, mortgaged, held for the same lease period
   const loan = (price * i.readyLtvPct) / 100;
+  const trusteeFee = (price >= 500_000 ? FEES.trusteeAedHigh : FEES.trusteeAedLow) * (1 + VAT);
   const readyFees =
     price * FEES.dldTransferPct +
     FEES.dldAdminAed +
-    FEES.trusteeAedHigh * (1 + VAT) +
+    trusteeFee +
     price * FEES.agencyPct * (1 + VAT) +
-    (loan > 0 ? loan * FEES.mortgageRegPct + FEES.mortgageRegAdminAed + loan * FEES.bankArrangementPct * (1 + VAT) : 0);
+    (loan > 0
+      ? loan * FEES.mortgageRegPct +
+        FEES.mortgageRegAdminAed +
+        loan * FEES.bankArrangementPct * (1 + VAT) +
+        FEES.valuationAed * (1 + VAT)
+      : 0);
   const readyCash = price - loan + readyFees;
   const pmt = monthlyPayment(loan, i.mortgageRatePct, 25);
   let balance = loan;
@@ -337,9 +355,17 @@ export function simulateExits(i: ExitInputs): ScenarioResult[] {
     interestPaid += interest;
     balance = Math.max(0, balance - (pmt - interest));
   }
+  const earlySettlementFee = balance > 0 ? Math.min(10_000, balance * 0.01) + FEES.mortgageReleaseAed : 0;
   const readyValue = price * Math.pow(1 + g, i.holdYears);
   const readyProfit =
-    readyValue - price + netRentPerYear * i.holdYears - interestPaid - readyValue * sellingCostPct - readyFees;
+    readyValue -
+    price +
+    netRentPerYear * i.holdYears -
+    interestPaid -
+    readyValue * sellingCostPct -
+    FEES.developerNocAed -
+    earlySettlementFee -
+    readyFees;
   const readyRoi = readyCash > 0 ? (readyProfit / readyCash) * 100 : 0;
 
   return [
@@ -363,7 +389,7 @@ export function simulateExits(i: ExitInputs): ScenarioResult[] {
       years: holdTotalYears,
       notes: [
         `Net rent ≈ AED ${Math.round(netRentPerYear).toLocaleString("en-US")}/yr after service charge & 5% management`,
-        "Capital is deployed in stages, so the true annualised return is higher than shown",
+        "Includes 4% Oqood entry, 2% + VAT resale fee and seller NOC on exit",
       ],
     },
     {
@@ -376,7 +402,7 @@ export function simulateExits(i: ExitInputs): ScenarioResult[] {
       years: i.holdYears,
       notes: [
         `Interest paid ≈ AED ${Math.round(interestPaid).toLocaleString("en-US")} at ${i.mortgageRatePct.toFixed(2)}%`,
-        "Rent starts immediately; no construction risk",
+        "Includes bank valuation, early-settlement cap (1% max AED 10K), mortgage release & seller NOC",
       ],
     },
   ];
@@ -391,27 +417,29 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 };
 
-export interface ServiceChargeBenchmark {
+interface ServiceChargeBenchmark {
   value: number;
   communityAvg: number;
   communityCount: number;
   cityAvg: number;
   cityMin: number;
   cityMax: number;
-  /** 0–100 position of `value` on the city min→max scale. */
   positionPct: number;
   verdict: "below" | "in-line" | "above";
 }
 
 export function serviceChargeBenchmark(listing: PropertyListing): ServiceChargeBenchmark {
-  const valid = LISTINGS.filter((l) => l.purpose !== "rent" && l.serviceChargePerSqFt > 0 && l.propertyType !== "Office");
+  const isOffice = listing.propertyType === "Office";
+  const valid = LISTINGS.filter(
+    (l) => l.purpose !== "rent" && l.serviceChargePerSqFt > 0 && (isOffice ? l.propertyType === "Office" : l.propertyType !== "Office")
+  );
   const city = valid.map((l) => l.serviceChargePerSqFt);
   const community = valid.filter((l) => l.communitySlug === listing.communitySlug).map((l) => l.serviceChargePerSqFt);
-  const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN);
+  const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : listing.serviceChargePerSqFt || 15);
   const cityAvg = avg(city);
   const communityAvg = community.length >= 2 ? avg(community) : cityAvg;
-  const cityMin = Math.min(...city);
-  const cityMax = Math.max(...city);
+  const cityMin = city.length ? Math.min(...city) : 10;
+  const cityMax = city.length ? Math.max(...city) : 30;
   const value = listing.serviceChargePerSqFt;
   const ref = communityAvg;
   const verdict = value < ref * 0.9 ? "below" : value > ref * 1.1 ? "above" : "in-line";
@@ -429,7 +457,7 @@ export function serviceChargeBenchmark(listing: PropertyListing): ServiceChargeB
 
 const annualRent = (l: PropertyListing) => (l.rentalPeriod === "monthly" ? l.priceAed * 12 : l.priceAed);
 
-export interface CommunityPricing {
+interface CommunityPricing {
   saleMedianPsf: number;
   saleCount: number;
   rentMedianPsf: number;
@@ -437,7 +465,6 @@ export interface CommunityPricing {
   grossYieldPct: number;
 }
 
-/** Median asking price and asking rent per sq ft across SWK's current inventory in a community. */
 export function communityPricing(communitySlug: string, propertyType?: string): CommunityPricing {
   const residential = (l: PropertyListing) => (propertyType ? l.propertyType === propertyType : l.propertyType !== "Office");
   const inCommunity = LISTINGS.filter((l) => l.communitySlug === communitySlug && l.areaSqFt > 0);
@@ -474,7 +501,7 @@ export interface ValuationInputs {
   condition: "original" | "upgraded";
 }
 
-export interface ValuationResult {
+interface ValuationResult {
   ok: boolean;
   basePsf: number;
   sampleSize: number;
@@ -507,7 +534,6 @@ export function ownerValuation(i: ValuationInputs): ValuationResult {
   if (i.condition === "upgraded") adjustments.push({ label: "Upgraded / renovated", pct: 5 });
   const factor = adjustments.reduce((f, a) => f * (1 + a.pct / 100), 1);
   const mid = basePsf * factor * area;
-  // Wider band when the sample is thin or borrowed from the wider city.
   const spread = usedCityFallback ? 0.15 : sample.length < 4 ? 0.1 : 0.07;
   const round = (n: number) => Math.round(n / 5000) * 5000;
   return {

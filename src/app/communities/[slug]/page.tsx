@@ -13,7 +13,7 @@ import { SITE } from "@/lib/swk";
 import { MapEmbed } from "@/components/site/map-embed";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 
 export function generateStaticParams() {
   return communityGuides.map((c) => ({ slug: c.slug }));
@@ -36,8 +36,10 @@ export async function generateMetadata({
   }
 
   return buildMeta({
-    title: `${comm.name} Guide | Properties, Schools & Pros/Cons`,
-    description: comm.metaDescription || `${comm.blurb} Explore properties, transport links, schools, and balanced pros & drawbacks in ${comm.name} with SWK Properties (ORN ${SITE.reraOrn}).`,
+    title: `${comm.name} Guide | Homes & Pros/Cons`,
+    description:
+      comm.metaDescription ||
+      `${comm.blurb} Transport, schools, yields & trade-offs in ${comm.name} — SWK Properties (ORN ${SITE.reraOrn}).`,
     path: `/communities/${comm.slug}`,
     image: comm.image,
     keywords: [
@@ -50,15 +52,19 @@ export async function generateMetadata({
 }
 
 function matchesCommunityProject(projectCommunity: string, commName: string, commSlug: string): boolean {
-  const pc = projectCommunity.toLowerCase();
-  const cn = commName.toLowerCase();
-  if (pc.includes(cn) || cn.includes(pc)) return true;
+  const pc = projectCommunity.toLowerCase().trim();
+  const cn = commName.toLowerCase().trim();
+  // Never match generic city-only placeholders ("Dubai" / "UAE") against specific districts
+  if (!pc || pc === "dubai" || pc === "uae" || pc === "united arab emirates") return false;
+  if (pc.includes(cn)) return true;
   const slugWords = commSlug.replace(/-/g, " ");
-  if (slugWords.length >= 3 && pc.includes(slugWords)) return true;
-  if (commSlug === "jvc" && (pc.includes("jvc") || pc.includes("jumeirah village circle"))) return true;
-  if (commSlug === "jlt" && (pc.includes("jlt") || pc.includes("jumeirah lakes towers"))) return true;
-  if (commSlug === "mbr-city" && (pc.includes("mbr") || pc.includes("meydan") || pc.includes("mohammed bin rashid"))) return true;
-  if (commSlug === "sheikh-zayed-road" && (pc.includes("sheikh zayed") || pc.includes("szr"))) return true;
+  if (slugWords.length >= 4 && pc.includes(slugWords)) return true;
+  if (commSlug === "jvc" && /\bjvc\b|jumeirah village circle/i.test(pc)) return true;
+  if (commSlug === "jlt" && /\bjlt\b|jumeirah lakes? towers/i.test(pc)) return true;
+  if (commSlug === "mbr-city" && /\bmbr\b|meydan|mohammed bin rashid|hartland/i.test(pc)) return true;
+  if (commSlug === "sheikh-zayed-road" && /sheikh zayed|\bszr\b/i.test(pc)) return true;
+  if (commSlug === "dubailand" && /dubailand|\bdlrc\b|city of arabia|athlon|the oasis/i.test(pc)) return true;
+  if (commSlug === "dubai-south" && /dubai south|emaar south|expo/i.test(pc)) return true;
   return false;
 }
 
@@ -117,7 +123,6 @@ export default async function CommunityDetailPage({
         }
       />
 
-      {/* Full-Width Community Image */}
       <section className="mx-auto max-w-[1260px] px-4 py-12 sm:px-8">
         <div className="overflow-hidden rounded-2xl bg-[#eef4f9]">
           <img
@@ -134,21 +139,21 @@ export default async function CommunityDetailPage({
             <h2 className="text-3xl font-medium tracking-[-0.035em] text-[#0e1925]">
               Living &amp; investing in {comm.name}
             </h2>
-            <p className="text-[16px] leading-[1.7] text-[#44515f]">{comm.overview}</p>
-            <p className="text-sm leading-relaxed text-[#687586]">
+            <p className="text-[16px] leading-[1.7] text-[#334155]">{comm.overview}</p>
+            <p className="text-sm leading-relaxed text-[#4a5768]">
               <strong className="font-medium text-[#0e1925]">Lifestyle:</strong> {comm.lifestyle}
             </p>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
+          <div className="lg:col-span-5 rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+              <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#546272]">
                 PROPERTY TYPES
-              </p>
+              </h3>
               <ul className="mt-3 space-y-2 text-sm text-[#0e1925]">
                 {comm.propertyTypes.map((pt) => (
                   <li key={pt} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0e1925]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0e1925]" aria-hidden="true" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -156,9 +161,9 @@ export default async function CommunityDetailPage({
             </div>
 
             <div className="border-t border-black/[0.08] pt-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+              <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#546272]">
                 BEST SUITED FOR
-              </p>
+              </h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {comm.bestFor.map((bf) => (
                   <span
@@ -173,30 +178,30 @@ export default async function CommunityDetailPage({
           </div>
         </div>
 
-        {/* Balanced Pros & Practical Considerations */}
+        {/* Balanced Pros & Practical Trade-offs */}
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#2a92ce]">
+          <div className="rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7">
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#0f4f78]">
               KEY ADVANTAGES
-            </p>
+            </h2>
             <ul className="mt-5 space-y-3 text-sm text-[#0e1925]">
               {comm.pros.map((p) => (
                 <li key={p} className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1c75ab]" aria-hidden="true" />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+          <div className="rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-7">
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#546272]">
               PRACTICAL CONSIDERATIONS
-            </p>
+            </h2>
             <ul className="mt-5 space-y-3 text-sm text-[#4a5768]">
               {comm.drawbacks.map((d) => (
                 <li key={d} className="flex items-start gap-2.5">
-                  <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#7a8797]" />
+                  <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#546272]" aria-hidden="true" />
                   <span>{d}</span>
                 </li>
               ))}
@@ -213,12 +218,15 @@ export default async function CommunityDetailPage({
           ].map((box) => (
             <div
               key={box.title}
-              className="rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-6"
+              className="rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] p-6"
             >
               <h3 className="text-base font-medium text-[#0e1925]">{box.title}</h3>
               <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#4a5768]">
                 {box.list.map((item) => (
-                  <li key={item}>• {item}</li>
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1c75ab]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -230,7 +238,6 @@ export default async function CommunityDetailPage({
         </div>
       </section>
 
-      {/* Listings in Community */}
       {commListings.length > 0 ? (
         <section className="border-t border-white/60 bg-white/24 backdrop-blur-[2px] py-16">
           <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
@@ -251,12 +258,11 @@ export default async function CommunityDetailPage({
         </section>
       ) : null}
 
-      {/* Tracked Off-Plan Launches Nearby */}
       {commProjects.length > 0 ? (
         <section className="mx-auto max-w-[1260px] px-4 py-16 sm:px-8">
           <SectionEyebrow>OFF-PLAN LAUNCHES</SectionEyebrow>
           <SplitHeading
-            primary={`New launches in & around`}
+            primary="New launches in & around"
             muted={comm.name}
             size="md"
             inline
@@ -267,7 +273,7 @@ export default async function CommunityDetailPage({
               <Link
                 key={p.slug}
                 href={`/off-plan/${p.slug}`}
-                className="group overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] hover:border-black/20"
+                className="group overflow-hidden rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] hover:border-black/20"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
                   <img
@@ -279,12 +285,12 @@ export default async function CommunityDetailPage({
                 </div>
                 <div className="p-5 flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#7a8797]">
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#546272]">
                       {p.developer}
                     </p>
                     <h3 className="mt-1 text-lg font-medium text-[#0e1925]">{p.name}</h3>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#7a8797] group-hover:text-[#0e1925]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#546272] group-hover:text-[#0e1925]" />
                 </div>
               </Link>
             ))}
@@ -292,16 +298,14 @@ export default async function CommunityDetailPage({
         </section>
       ) : null}
 
-      <section id="enquire" className="mx-auto max-w-4xl px-4 py-16 sm:px-8">
+      <section id="enquire" className="scroll-mt-28 mx-auto max-w-4xl px-4 py-16 sm:px-8">
         <EnquiryForm
           context="advisory"
           community={comm.name}
           heading={`Speak to our ${comm.name} specialist`}
-          subheading="Get building-by-building comparable prices, service charges, and upcoming launch allocations."
+          subheading="Get building-by-building comparable prices, Mollak service charges, and upcoming launch allocations."
         />
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

@@ -4,15 +4,15 @@ import { ArrowUpRight } from "lucide-react";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { communityGuides } from "@/lib/communities";
-import { breadcrumbLd, buildMeta, itemListLd, KEYWORDS } from "@/lib/seo";
+import { breadcrumbLd, buildMeta, itemListLd, webPageLd, KEYWORDS } from "@/lib/seo";
 import { SITE } from "@/lib/swk";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 
 export const metadata: Metadata = buildMeta({
   title: "Dubai Community Guides | Downtown, Palm, Marina & Hills",
   description:
-    "Balanced neighbourhood guides for Dubai's core freehold communities: Downtown Dubai, Dubai Marina, Palm Jumeirah, Business Bay, Dubai Hills Estate, JVC, Creek Harbour & SZR.",
+    "Street-level guides for 21 Dubai freehold areas: Downtown, Marina, Palm Jumeirah, Creek Harbour, Dubai Hills, JVC, Dubailand & more.",
   path: "/communities",
   image: "/img/hero/banner-communities.webp",
   keywords: KEYWORDS.communities,
@@ -27,12 +27,19 @@ export default function CommunitiesPage() {
             { name: "Home", path: "/" },
             { name: "Dubai Communities", path: "/communities" },
           ]),
+          webPageLd({
+            name: "Dubai Community Guides",
+            description:
+              "Neighbourhood guides covering transport, schools, property types, yields, and practical trade-offs across Dubai's core freehold districts.",
+            path: "/communities",
+            type: "CollectionPage",
+          }),
           itemListLd(
             "Dubai Core Real Estate Communities",
             communityGuides.map((c) => ({
               name: c.name,
               url: `${SITE.url}/communities/${c.slug}`,
-            }))
+            })),
           ),
         ]}
       />
@@ -41,7 +48,7 @@ export default function CommunitiesPage() {
         eyebrow="NEIGHBOURHOOD GUIDES · DUBAI"
         title="Compare Dubai's core"
         italic="freehold districts"
-        lead={`Honest street-level briefs covering transport links, schools, typical property types, strengths, and practical trade-offs across ${communityGuides.length} major Dubai corridors.`}
+        lead={`Honest street-level briefs covering transport links, schools, typical property types, strengths, and practical trade-offs across ${communityGuides.length} Dubai districts.`}
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Communities" },
@@ -54,7 +61,7 @@ export default function CommunitiesPage() {
             <Link
               key={comm.slug}
               href={`/communities/${comm.slug}`}
-              className="group overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all duration-300 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
+              className="group overflow-hidden rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all duration-300 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#eef4f9]">
                 <img
@@ -69,14 +76,14 @@ export default function CommunitiesPage() {
                   <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
                     {comm.name}
                   </h2>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#7a8797] group-hover:text-[#0e1925]" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#546272] group-hover:text-[#0e1925]" />
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[#4a5768]">{comm.blurb}</p>
                 <div className="mt-5 flex flex-wrap gap-1.5 border-t border-black/[0.06] pt-4">
                   {comm.bestFor.slice(0, 2).map((b) => (
                     <span
                       key={b}
-                      className="rounded-full bg-[#eef4f9] px-3 py-1 text-[11px] font-medium text-[#4a5768]"
+                      className="rounded-full bg-[#eef4f9] px-3 py-1 text-[11px] font-medium text-[#334155]"
                     >
                       {b}
                     </span>
@@ -106,14 +113,12 @@ export default function CommunitiesPage() {
               <EnquiryForm
                 context="advisory"
                 heading="Request a community comparison"
-                subheading="Receive real comparable prices, service-charge ranges, and rental yield notes."
+                subheading="Receive real comparable prices, Mollak service-charge ranges, and rental yield notes."
               />
             </div>
           </div>
         </div>
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

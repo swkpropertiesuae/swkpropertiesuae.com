@@ -18,11 +18,17 @@ export interface RealEstateGuide {
   badge: string;
   eyebrow: string;
   title: string;
+  metaTitle: string;
+  metaDescription: string;
   subtitle: string;
   directAnswer: string;
+  heroImage: string;
   lastUpdated: string;
   updatedAt: string;
   reviewedBy: string;
+  reviewerName: string;
+  reviewerRole: string;
+  reviewerSlug: string;
   readTime: string;
   keyTakeaways: string[];
   sections: GuideSection[];
@@ -38,132 +44,146 @@ const RAW_GUIDES: Record<RealEstateGuide["slug"], RawGuide> = {
   buying: {
     slug: "buying",
     badge: "SWK Buyer's Handbook · Dubai & UAE",
-    title: "Complete Guide to Buying Property in Dubai (Ready & Off-Plan)",
-    subtitle: "Step-by-step RERA & Dubai Land Department (DLD) process, upfront acquisition costs, Form F / SPA rules, and mortgage vs cash timelines.",
+    title: "Complete Guide to Buying Property in Dubai",
+    metaTitle: "How to Buy Property in Dubai (Ready & Off-Plan)",
+    metaDescription:
+      "Step-by-step Dubai buying guide: 4% DLD transfer vs Oqood costs, Form F, developer NOC, RERA escrow checks, and mortgage vs cash timelines.",
+    subtitle: "How RERA & DLD transfers work from budget and bank pre-approval to Form F, SPA, NOC, and Title Deed.",
     directAnswer:
-      "Both UAE residents and non-resident foreign nationals can purchase 100% freehold property in designated Dubai zones. Buyers budget the 4% Dubai Land Department (DLD) transfer/Oqood fee plus approximate Developers Admin fees (AED 4,000–5,500). In primary off-plan launches, there are no mortgage registration fees, no trustee fees, and 0% buyer agency commission; secondary resales carry 2% brokerage commission (+5% VAT) and applicable transfer fees.",
-    lastUpdated: "2026-11-25",
+      "Both UAE residents and non-resident foreign nationals can buy 100% freehold property in designated Dubai zones. On primary off-plan launches, budget 4% DLD Oqood plus roughly AED 4,000–5,500 in developer admin fees, with 0% buyer agency commission and no trustee fee. On ready resales, budget 4% DLD transfer, AED 580 Title Deed, trustee fee (AED 4,000 + VAT at/above AED 500K), and 2% brokerage (+ 5% VAT).",
+    heroImage: "/img/hero/banner-buy.webp",
+    lastUpdated: "2026-12-02",
     reviewedBy: "Mohammad Haseeb · Sales & Operations Manager (RERA ORN 51517)",
+    reviewerName: "Mohammad Haseeb",
+    reviewerRole: "Sales & Operations Manager",
+    reviewerSlug: "mohammad-haseeb",
     readTime: "7 min read",
     sections: [
       {
         id: "mandate-and-budget",
-        heading: "1. Define Objective, Freehold Zone & Total Cost Envelope",
+        heading: "1. Set Your Goal, Freehold Zone & Full Cash Budget",
         summary:
-          "Decide whether you are acquiring for personal occupation, long-term rental yield, or milestone capital appreciation, and confirm whether you are purchasing in cash or with UAE mortgage finance.",
+          "Decide upfront whether you are buying to live in, generate annual rent, or hold through construction — and confirm whether you are paying cash or using a UAE mortgage.",
         bullets: [
-          "Non-residents can purchase freehold properties in designated zones including Downtown Dubai, Dubai Marina, Palm Jumeirah, Business Bay, Dubai Hills Estate, JVC, and Dubai Creek Harbour.",
-          "Mortgage buyers must obtain bank pre-approval before signing RERA Form F (MOU) to avoid forfeiting the 10% security deposit cheque.",
-          "Factor annual RERA Mollak service charges (typically AED 4–7/sq ft for villas/townhouses and AED 14–32/sq ft for apartments) into your holding budget.",
+          "Foreigners can buy full freehold title in Downtown Dubai, Dubai Marina, Palm Jumeirah, Palm Jebel Ali, Dubai Islands, Business Bay, Dubai Hills Estate, JVC, Dubai Creek Harbour, Dubai South, and Dubailand.",
+          "Mortgage buyers should secure written bank pre-approval before signing RERA Form F so you do not risk the 10% security deposit cheque.",
+          "Check annual RERA Mollak service charges early — typically AED 4–7/sq ft for villas and townhouses and AED 14–30/sq ft for apartments.",
         ],
-        callout: "Always request the official DLD Title Deed or Oqood certificate and Trakheesi listing permit before placing any deposit.",
+        callout: "Always check the DLD Title Deed or Oqood number and RERA escrow account on the Dubai REST app before transferring funds.",
       },
       {
         id: "off-plan-vs-secondary",
-        heading: "2. Choosing Between Off-Plan and Ready Secondary Market",
+        heading: "2. Off-Plan Launch vs Ready Secondary Resale",
         summary:
-          "Off-plan purchases are booked directly with the developer via a Sales & Purchase Agreement (SPA) and a DLD RERA Escrow Account, whereas ready secondary purchases use RERA Form F (Contract F) via the Dubai REST app.",
+          "Off-plan units are bought directly from the developer under a Sales & Purchase Agreement (SPA) backed by a project escrow account; ready resales use RERA Form F via Dubai REST.",
         bullets: [
-          "Off-plan: Typically 10%–20% down payment + 4% DLD Oqood registration fee, followed by construction-linked or milestone payments into a project-specific RERA escrow bank account.",
-          "Ready Secondary: Buyer and seller sign RERA Form F electronically; buyer lodges a 10% security deposit cheque held by the brokerage trust/trustee until transfer.",
-          "Developer NOC: For ready properties, the seller applies for a Developer No Objection Certificate (AED 500–5,000) confirming all service charges are settled.",
+          "Off-plan: Typically 10%–20% on booking + 4% DLD Oqood fee, followed by construction-linked milestones (80/20, 70/30, 60/40, 50/50, or 1% monthly) paid strictly into the project's DLD escrow IBAN.",
+          "Ready secondary: Buyer and seller sign RERA Form F electronically and lodge the standard 10% deposit cheque until transfer day.",
+          "Developer NOC: On resales, the seller obtains a No Objection Certificate (AED 500–5,000) confirming all service charges are cleared.",
         ],
       },
       {
         id: "dld-trustee-transfer",
-        heading: "3. Valuation, NOC & DLD Registration Trustee Transfer",
+        heading: "3. Valuation, NOC & DLD Trustee Transfer",
         summary:
-          "Once the Developer NOC is issued (and bank final offer letter is signed if financed), buyer, seller, and licensed RERA broker meet at an authorised DLD Registration Trustee office.",
+          "Once the Developer NOC is ready (and your bank's final offer letter is signed if financed), buyer, seller, and licensed broker meet at an authorised DLD Registration Trustee office.",
         bullets: [
-          "Settlement is executed via UAE Central Bank Manager's Cheques (or DLD e-Payment / escrow settlement).",
-          "The new Title Deed (for ready homes) or Oqood registration (for off-plan) is issued digitally on the same day with a verifiable QR code.",
-          "Properties valued at AED 2,000,000 or above qualify the title holder to apply for the 10-year UAE Golden Visa subject to DLD and ICP rules.",
+          "Payment at transfer is settled by UAE bank manager's cheques or approved DLD e-payment.",
+          "The digital Title Deed (ready) or Oqood certificate (off-plan) is issued with a verifiable DLD QR code.",
+          "Properties valued at AED 2,000,000 or more qualify the owner to apply for the 10-year renewable UAE Golden Visa subject to DLD and ICP rules.",
         ],
       },
     ],
     comparisonTable: {
-      caption: "Typical Upfront Buyer Costs in Dubai (Indicative · Subject to Developer & DLD Schedules)",
+      caption: "Upfront Buyer Costs in Dubai (Indicative · Subject to Developer & DLD Schedules)",
       headers: ["Fee Item", "Ready Secondary Purchase", "Off-Plan Developer Purchase", "Paid To"],
       rows: [
-        ["DLD Transfer / Oqood Fee", "4% of purchase price + AED 580 Title Deed", "4% of purchase price (Oqood registration)", "Dubai Land Department (DLD)"],
-        ["Developers Admin Fees (Approx.)", "Developer NOC (AED 500–5,000, seller-paid)", "Approx. AED 4,000 – 5,500 (depends on developer)", "Master Developer"],
-        ["Trustee Fees", "Applicable on secondary transfer", "None (AED 0 — no trustee fees on off-plan)", "DLD Registration Trustee"],
-        ["Agency Brokerage Fee", "Typically 2% of purchase price + 5% VAT", "0% buyer commission on primary launches", "RERA Licensed Brokerage"],
-        ["Mortgage Registration Fee", "Subject to lender & DLD terms if financed", "None (AED 0 — no mortgage registration fees on off-plan)", "Dubai Land Department"],
+        ["DLD Transfer / Oqood Fee", "4% of price + AED 580 Title Deed", "4% of price (Oqood registration)", "Dubai Land Department (DLD)"],
+        ["Developer Admin / NOC", "Developer NOC (AED 500–5,000, seller-paid)", "Approx. AED 4,000 – 5,500 (varies by developer)", "Master Developer"],
+        ["Trustee Fee", "AED 4,000 + VAT (>= AED 500K) or AED 2,000 + VAT", "AED 0 (not applicable on primary off-plan)", "DLD Registration Trustee"],
+        ["Brokerage Commission", "2% of purchase price + 5% VAT", "0% buyer commission on primary launches", "RERA Licensed Brokerage"],
+        ["Mortgage Registration", "0.25% of loan + AED 290 (if financed)", "AED 0 during construction (only if financed at handover)", "Dubai Land Department"],
       ],
     },
     faqs: [
       {
         q: "Can a non-resident buy property in Dubai remotely?",
-        a: "Yes. Both off-plan SPAs and secondary market transfers can be completed remotely using digital verification via the Dubai REST app or a notarised Power of Attorney (POA) attested for use in the UAE.",
+        a: "Yes. Off-plan reservations, KYC, SPA signing, and escrow wires happen remotely from abroad. Ready secondary transfers can also close remotely through a notarised, attested Power of Attorney or Dubai Courts e-POA.",
       },
       {
-        q: "How do I verify that a Dubai property listing is genuine?",
-        a: "Check the listing's DLD Trakheesi Permit Number and scan the Madmoun QR code or verify the brokerage's RERA ORN (SWK Properties ORN: 51517) on dubailand.gov.ae.",
+        q: "How do I check that a Dubai listing or brokerage is licensed?",
+        a: "Check the listing's DLD Trakheesi permit and verify the brokerage's RERA ORN (SWK Properties: ORN 51517) directly on dubailand.gov.ae or the Dubai REST app.",
       },
     ],
   },
   renting: {
     slug: "renting",
     badge: "SWK Tenant & Leasing Guide · Dubai",
-    title: "Complete Guide to Renting Property in Dubai (Ejari, Cheques & Tenant Rights)",
-    subtitle: "How residential and executive leases work in Dubai—from RERA Unified Tenancy Contracts and Ejari to DEWA, chiller, and the RERA Rental Index.",
+    title: "Complete Guide to Renting Property in Dubai",
+    metaTitle: "Renting in Dubai: Ejari, Cheques & RERA Rights",
+    metaDescription:
+      "How Dubai residential leases work: Ejari registration, 1–4 cheque rent terms, DEWA & chiller deposits, 90-day renewal notices, and RERA Rental Index.",
+    subtitle: "How annual leases work in Dubai — unified tenancy contracts, Ejari, DEWA, chiller charges, and RERA renewal rules.",
     directAnswer:
-      "Residential leases in Dubai are governed by RERA and must be registered in the official Ejari system. Tenants typically pay annual rent in 1 to 4 post-dated cheques, provide a refundable security deposit (5% unfurnished or 10% furnished), pay a 5% agency commission (+5% VAT), and activate DEWA utilities (AED 2,000 refundable deposit for apartments or AED 4,000 for villas).",
-    lastUpdated: "2026-11-25",
+      "Residential leases in Dubai run under RERA and must be registered on Ejari. Tenants normally pay annual rent in 1 to 4 cheques, lodge a refundable deposit (5% unfurnished or 10% furnished), pay a 5% agency fee (+ 5% VAT, min AED 5,000), and activate DEWA (AED 2,000 apartment / AED 4,000 villa refundable deposit).",
+    heroImage: "/img/hero/banner-rent.webp",
+    lastUpdated: "2026-12-02",
     reviewedBy: "Fareed Choudhary · Senior Property Consultant (RERA ORN 51517)",
+    reviewerName: "Fareed Choudhary",
+    reviewerRole: "Senior Property Consultant",
+    reviewerSlug: "fareed-choudhary",
     readTime: "6 min read",
     sections: [
       {
         id: "documents-and-cheques",
-        heading: "1. Required Documents & Rental Payment Structure",
+        heading: "1. Documents & Rent Cheque Terms",
         summary:
-          "To sign an annual residential lease and register Ejari, tenants need valid UAE residency documentation and a UAE bank chequebook (or approved corporate/manager's transfer).",
+          "Annual residential leases require valid UAE residency paperwork and a UAE bank chequebook (or approved corporate transfer).",
         bullets: [
-          "Documents required: Passport copy, UAE Residence Visa, Emirates ID, and landlord's Title Deed + passport copy.",
-          "Rent payment: Negotiated between 1 cheque (often commands the strongest rental rate) and 2, 4, or 6 cheques.",
-          "Security deposit: 5% of annual rent for unfurnished properties or 10% for furnished properties, held by the landlord and refundable at checkout.",
+          "Required documents: Passport, UAE Residence Visa, Emirates ID, plus the landlord's Title Deed and ID.",
+          "Cheque count: Paying in 1 cheque often secures a sharper rent than 4 or 6 cheques.",
+          "Security deposit: 5% of annual rent unfurnished or 10% furnished, refundable at checkout subject to condition.",
         ],
       },
       {
         id: "ejari-dewa-chiller",
-        heading: "2. Ejari Registration, DEWA, Chiller & Move-In Permit",
+        heading: "2. Ejari, DEWA, District Cooling & Move-In",
         summary:
-          "Once the RERA Unified Tenancy Contract is signed by both parties, Ejari registration automatically triggers your DEWA water and electricity account.",
+          "Once both parties sign the RERA Unified Tenancy Contract, registering Ejari automatically opens your DEWA activation.",
         bullets: [
-          "Ejari registration: Completed online via Dubai REST (~AED 175) or at an Ejari typing centre (~AED 220).",
-          "DEWA security deposit: AED 2,000 for apartments or AED 4,000 for villas (refundable upon move-out) plus AED 130 activation fee.",
-          "District cooling (Chiller): Confirm before signing whether the building is 'Chiller-Free' (covered by landlord's service charges) or billed separately via Empower/Emicool/Tabreed.",
-          "Dubai Municipality Housing Fee: 5% of annual rent, billed automatically in 12 monthly instalments on your DEWA bill.",
+          "Ejari fee: Roughly AED 175 online via Dubai REST or ~AED 220 at an Ejari centre.",
+          "DEWA deposit: AED 2,000 for apartments or AED 4,000 for villas (refundable), plus AED 130 activation.",
+          "Chiller check: Always verify whether the tower is chiller-free or billed separately via Empower, Emicool, or Tabreed.",
+          "Dubai Municipality housing fee: 5% of annual rent, collected in 12 monthly slices on your DEWA bill.",
         ],
       },
       {
         id: "renewals-and-rera-index",
-        heading: "3. Lease Renewals, 90-Day Notice & RERA Smart Rental Index",
+        heading: "3. Renewals, 90-Day Notice & RERA Rental Index",
         summary:
-          "Dubai tenancy law protects both tenants and landlords with clear notice rules and regulated renewal caps.",
+          "Dubai tenancy law sets clear notice periods and renewal caps to protect both tenants and landlords.",
         bullets: [
-          "Any change to rent or contract terms at renewal requires at least 90 days' written notice prior to lease expiry.",
-          "Permissible rent increases at renewal are benchmarked strictly against the official DLD / RERA Smart Rental Index.",
-          "Maintenance responsibility: Typically, minor wear-and-tear under AED 500–1,000 is borne by the tenant, while major MEP/structural repairs are borne by the landlord (check the addendum).",
+          "Any change to rent or lease terms requires at least 90 days' written notice before expiry.",
+          "Permitted rent increases at renewal are checked against the official DLD RERA Smart Rental Index.",
+          "Maintenance split: Minor repairs up to AED 500–1,000 are usually tenant-paid; major MEP and structural repairs sit with the landlord.",
         ],
       },
     ],
     comparisonTable: {
-      caption: "Upfront Costs When Renting a Property in Dubai",
+      caption: "Upfront Costs When Renting in Dubai",
       headers: ["Item", "Apartment", "Villa / Townhouse", "Refundable?"],
       rows: [
-        ["Security Deposit (Unfurnished / Furnished)", "5% / 10% of annual rent", "5% / 10% of annual rent", "Yes (at end of tenancy)"],
+        ["Security Deposit (Unfurnished / Furnished)", "5% / 10% of annual rent", "5% / 10% of annual rent", "Yes (at checkout)"],
         ["Ejari Registration", "AED 175–220", "AED 175–220", "No"],
-        ["DEWA Security Deposit + Activation", "AED 2,000 + AED 130", "AED 4,000 + AED 130", "Deposit refundable"],
-        ["District Cooling Deposit (if not chiller-free)", "AED 1,000–2,000", "Usually DEWA AC", "Deposit refundable"],
-        ["Brokerage Agency Fee", "5% of annual rent + 5% VAT (min AED 5,000)", "5% of annual rent + 5% VAT", "No"],
+        ["DEWA Deposit + Activation", "AED 2,000 + AED 130", "AED 4,000 + AED 130", "Deposit refundable"],
+        ["District Cooling Deposit (if applicable)", "AED 1,000–2,000", "Usually DEWA AC", "Deposit refundable"],
+        ["Agency Commission", "5% of annual rent + 5% VAT (min AED 5,000)", "5% of annual rent + 5% VAT", "No"],
       ],
     },
     faqs: [
       {
-        q: "Can I rent a long-term apartment in Dubai before my Emirates ID is issued?",
-        a: "An Emirates ID (or official Emirates ID application receipt alongside residency processing) is required to register Ejari. If your visa is still in progress, SWK can arrange DTCM-licensed monthly residences until your Emirates ID is ready.",
+        q: "Can I sign a yearly Dubai lease before my Emirates ID arrives?",
+        a: "Ejari requires an Emirates ID (or official application receipt during visa processing). If your visa is still pending, short-term DTCM-licensed stays bridge the gap until your ID is issued.",
       },
     ],
   },
@@ -171,42 +191,49 @@ const RAW_GUIDES: Record<RealEstateGuide["slug"], RawGuide> = {
     slug: "selling",
     badge: "SWK Seller & Landlord Handbook · Dubai",
     title: "Complete Guide to Selling Your Dubai Property",
-    subtitle: "Required seller documents, RERA Form A marketing permits, accurate DLD comparable pricing, NOC timelines, and transfer day settlement.",
+    metaTitle: "How to Sell Property in Dubai: Form A & NOC",
+    metaDescription:
+      "Seller checklist for Dubai real estate: RERA Form A, DLD comparable pricing, tenanted vs vacant rules, mortgage clearance, NOC, and transfer day.",
+    subtitle: "Required seller paperwork, RERA Form A permits, DLD comparable pricing, NOC steps, and transfer-day payout.",
     directAnswer:
-      "To legally market and sell a property in Dubai, the registered owner must sign RERA Form A with a licensed brokerage (maximum 3 brokerages at any one time) via the Dubai REST app so a DLD Trakheesi marketing permit and Madmoun QR code can be issued. Sellers typically pay the Developer NOC fee (AED 500–5,000), mortgage early-settlement fee if financed (up to 1% capped at AED 10,000), and agreed agency fee.",
-    lastUpdated: "2026-11-25",
-    reviewedBy: "Issaadi Chahrazed · Off-Plan Property Consultant (RERA ORN 51517)",
+      "To market a property legally in Dubai, the owner signs RERA Form A via Dubai REST (up to 3 agencies at once) so a Trakheesi marketing permit is issued. Sellers typically budget for the Developer NOC (AED 500–5,000), early-settlement fee if mortgaged (up to 1% capped at AED 10,000), and agreed agency commission.",
+    heroImage: "/img/hero/banner-services.webp",
+    lastUpdated: "2026-12-02",
+    reviewedBy: "Fareed Choudhary · Senior Property Consultant (RERA ORN 51517)",
+    reviewerName: "Fareed Choudhary",
+    reviewerRole: "Senior Property Consultant",
+    reviewerSlug: "fareed-choudhary",
     readTime: "6 min read",
     sections: [
       {
         id: "valuation-and-form-a",
-        heading: "1. Data-Backed Valuation & Signing RERA Form A",
+        heading: "1. Price Against Closed DLD Transfers & Sign Form A",
         summary:
-          "Overpricing stalls listings in Dubai because portals display historical DLD transaction prices openly. We price properties using verified DLD transfers from the past 90 days.",
+          "Overpriced units sit stale because buyers can inspect closed DLD transfers openly on portals and Dubai REST. We anchor pricing to actual 90-day closings in your stack.",
         bullets: [
-          "Required seller documents: Title Deed (or Oqood for off-plan resale), valid Passport, Emirates ID (if resident), and latest service-charge statement.",
-          "RERA Form A is generated digitally and approved by the owner via UAE Pass or Dubai REST OTP, generating the official Trakheesi permit and Madmoun QR code.",
-          "Under DLD regulations, maximum 3 Form A permits can be active for the same unit simultaneously.",
+          "Seller paperwork: Title Deed (or Oqood for off-plan resale), passport, Emirates ID if resident, and latest Mollak service-charge receipt.",
+          "RERA Form A is approved digitally via UAE Pass or Dubai REST OTP to generate the Trakheesi permit and Madmoun QR code.",
+          "DLD rules allow at most 3 active Form A listings per unit at any time.",
         ],
       },
       {
         id: "tenanted-vs-vacant",
-        heading: "2. Selling a Tenanted vs Vacant Property",
+        heading: "2. Selling Tenanted vs Vacant on Transfer",
         summary:
-          "Vacant-on-transfer homes appeal to both end-users and investors, while tenanted homes provide immediate day-one rental cash flow.",
+          "Vacant homes pull stronger offers from end-users; tenanted units work well for yield buyers who want rent from day one.",
         bullets: [
-          "If selling to an end-user who requires vacant possession from an existing tenant, Dubai law requires a 12-month eviction notice served via Notary Public or registered post.",
-          "If selling with an active tenant in place, the security deposit and pro-rata rent cheque are reconciled on the settlement statement at DLD transfer.",
+          "If an end-user buyer needs vacant possession, Dubai law requires a 12-month notarised eviction notice served via Notary Public or registered post.",
+          "If selling with an active lease, the security deposit and unused rent period are settled pro-rata on transfer day.",
         ],
       },
       {
         id: "noc-and-settlement",
-        heading: "3. Form F, Liability Letter (if Mortgaged), Developer NOC & Transfer",
+        heading: "3. Form F, Mortgage Clearance, NOC & Payout",
         summary:
-          "A cash sale typically completes in 2 to 3 weeks; a sale involving a seller's mortgage clearance and/or buyer's mortgage typically takes 4 to 7 weeks.",
+          "Cash sales usually close in 2 to 3 weeks; mortgaged sales typically take 4 to 7 weeks depending on bank liability letters.",
         bullets: [
-          "If the property has an existing mortgage, the seller requests a Bank Liability Letter (~7–14 working days) and the buyer/buyer's bank settles the outstanding balance prior to NOC.",
-          "Developer NOC is issued once service charges are paid up to the transfer date (excess service charges paid in advance are reimbursed pro-rata by the buyer).",
+          "If mortgaged, request a Bank Liability Letter (~7–14 working days) so the buyer or their lender can block and release the loan before NOC.",
+          "Developer NOC issues once service charges are paid to date; prepaid service charges are reimbursed pro-rata by the buyer at transfer.",
         ],
       },
     ],
@@ -214,78 +241,85 @@ const RAW_GUIDES: Record<RealEstateGuide["slug"], RawGuide> = {
       caption: "Seller Document & Cost Checklist in Dubai",
       headers: ["Stage", "Requirement / Fee", "Typical Timeline", "Notes"],
       rows: [
-        ["Marketing Mandate", "Title Deed, Passport, Emirates ID + RERA Form A", "Same day", "Generates Trakheesi Permit & Madmoun QR"],
-        ["Sale Agreement", "Signed RERA Form F (MOU) + Buyer's 10% Deposit Cheque", "Day 1 of offer acceptance", "Held in escrow/trustee until transfer"],
-        ["Mortgage Clearance (if applicable)", "Bank Liability Letter + DLD Mortgage Release (AED 1,290–1,560)", "7–14 working days", "Early settlement fee capped at 1% (max AED 10,000)"],
-        ["Developer NOC", "AED 500 to AED 5,000 (+ VAT)", "3–7 working days", "Confirms zero outstanding service charges"],
-        ["DLD Trustee Transfer", "Manager's Cheque proceeds & Title Deed transfer", "45–60 minutes on transfer day", "Immediate funds release to seller"],
+        ["Marketing Permit", "Title Deed, ID + RERA Form A", "Same day", "Generates Trakheesi Permit & Madmoun QR"],
+        ["Sale Contract", "Signed RERA Form F + Buyer 10% Deposit Cheque", "Day 1 of agreed offer", "Held until transfer"],
+        ["Mortgage Clearance (if any)", "Liability Letter + DLD Mortgage Release (AED 1,290–1,560)", "7–14 working days", "Early settlement capped at 1% (max AED 10,000)"],
+        ["Developer NOC", "AED 500 to AED 5,000 (+ VAT)", "3–7 working days", "Confirms zero unpaid service charges"],
+        ["DLD Trustee Transfer", "Manager's cheque payout & Title Deed transfer", "45–60 minutes", "Proceeds released to seller at trustee desk"],
       ],
     },
     faqs: [
       {
-        q: "Can I sell an off-plan property before handover in Dubai?",
-        a: "Yes, once you have paid the developer's minimum resale threshold (typically 30% to 40% of the SPA price depending on the developer) and obtained the developer's NOC.",
+        q: "Can I resell an off-plan unit before handover?",
+        a: "Yes, once you meet the developer's minimum paid threshold (commonly 30%–40% of the SPA price) and clear their assignment NOC process.",
       },
     ],
   },
   investing: {
     slug: "investing",
-    badge: "SWK Investor Briefing · Gross vs Net Yield & Golden Visa",
-    title: "Dubai Real Estate Investment Guide (Net Yields, Payment Plans & Risk Controls)",
-    subtitle: "An analytical framework for evaluating gross vs net rental yields, off-plan payment schedules, currency peg stability, and UAE Golden Visa qualification.",
+    badge: "SWK Investor Briefing · Yields & Golden Visa",
+    title: "Dubai Real Estate Investment Guide",
+    metaTitle: "Dubai Property Investment: Net Yields & Visa",
+    metaDescription:
+      "How to underwrite Dubai real estate: real net yields after Mollak charges, off-plan payment plans, USD-pegged AED, and 10-year UAE Golden Visa.",
+    subtitle: "How to compare net rental yields, off-plan cash flow, developer escrow records, and Golden Visa thresholds without brochure hype.",
     directAnswer:
-      "Dubai residential real estate offers 0% annual property tax and 0% personal rental income tax in the UAE, with the UAE Dirham pegged to the US Dollar at 3.6725 AED/USD since 1997. However, disciplined investors always calculate Net Yield rather than Gross Yield—deducting annual RERA Mollak service charges, maintenance reserves, leasing fees, and vacancy buffers—and verify developer escrow compliance before committing capital.",
-    lastUpdated: "2026-11-25",
+      "Dubai charges 0% annual property tax and 0% personal rental income or capital gains tax, with AED pegged to USD at 3.6725. Always underwrite Net Yield — deducting Mollak service charges, maintenance, management, and upfront DLD fees — and verify every off-plan project's RERA escrow account before wiring funds.",
+    heroImage: "/img/hero/banner-communities.webp",
+    lastUpdated: "2026-12-02",
     reviewedBy: "Mohammad Haseeb · Sales & Operations Manager (RERA ORN 51517)",
+    reviewerName: "Mohammad Haseeb",
+    reviewerRole: "Sales & Operations Manager",
+    reviewerSlug: "mohammad-haseeb",
     readTime: "8 min read",
     sections: [
       {
         id: "gross-vs-net-yield",
-        heading: "1. Calculating True Net Yield (Not Headline Gross Yield)",
+        heading: "1. Always Run Net Yield, Never Brochure Gross Yield",
         summary:
-          "Headline gross yield is Annual Rent ÷ Purchase Price. True net yield deducts all upfront acquisition costs (DLD 4% + fees) and annual operating expenses.",
+          "Gross yield (Annual Rent ÷ Price) hides building service charges and upfront closing costs. True net yield tells you what actually lands in your bank account.",
         bullets: [
-          "Formula: Net Yield (%) = (Annual Gross Rent − Annual Service Charges − Maintenance/Management Reserve) ÷ (Purchase Price + DLD & Acquisition Costs) × 100.",
-          "Mid-market communities (such as JVC and Business Bay studios/1BRs) often produce higher percentage net yields, whereas prime waterfront and villa communities (Palm Jumeirah, Downtown Dubai, Dubai Hills Estate) historically exhibit stronger capital liquidity and lower tenant turnover.",
-          "Never rely on 'guaranteed return' marketing without inspecting who underwrites the guarantee and whether the purchase price was inflated to fund it.",
+          "Formula: Net Yield (%) = (Annual Rent − Annual Mollak Service Charge − Management/Maintenance) ÷ (Purchase Price + DLD & Closing Costs) × 100.",
+          "Mid-market apartment hubs (JVC, DLRC, Business Bay, Dubai South) often produce higher percentage net yields; prime villa and waterfront zones (Palm Jumeirah, Dubai Hills, Downtown) trade lower percentage yield for deeper resale liquidity.",
+          "Scrutinise any 'guaranteed return' pitch — check who backs the guarantee and whether the purchase price was marked up to pay for it.",
         ],
       },
       {
         id: "off-plan-due-diligence",
-        heading: "2. Off-Plan Investment Due Diligence & Escrow Rules",
+        heading: "2. Off-Plan Due Diligence & Escrow Rules",
         summary:
-          "Dubai Law No. 8 of 2007 mandates that every off-plan project have a dedicated DLD project escrow account where buyer instalments are released only against certified construction milestones.",
+          "Under Dubai Law No. 8 of 2007, off-plan instalments go into a project-specific DLD escrow account released only as certified construction progresses.",
         bullets: [
-          "Verify the project number and escrow account bank on the Dubai Land Department (dubailand.gov.ae) or Dubai REST app before transferring funds.",
-          "Assess the developer's historical handover record across previous cycles, not just their brochure renders.",
-          "Check the minimum payment threshold required by the developer if you plan to exit (assign/resell) before completion.",
+          "Verify the project number, escrow bank, and current build percentage on dubailand.gov.ae or Dubai REST before sending any wire.",
+          "Compare how Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz, and Azizi actually delivered past phases — not just their show apartments.",
+          "Check the developer's assignment resale threshold (usually 30%–40% paid) before assuming you can flip mid-build.",
         ],
       },
       {
         id: "golden-visa-and-currency",
-        heading: "3. 10-Year UAE Golden Visa & Overseas Investor Structuring",
+        heading: "3. 10-Year UAE Golden Visa & Currency Stability",
         summary:
-          "Property investors acquiring AED 2,000,000 or more in Dubai real estate (ready or eligible off-plan) can apply for the renewable 10-year UAE residency visa.",
+          "Owning AED 2,000,000 or more in qualifying Dubai property (ready or eligible off-plan) lets investors apply for a renewable 10-year UAE residency visa.",
         bullets: [
-          "Multiple properties in the investor's name can be combined to reach the AED 2,000,000 threshold.",
-          "Mortgaged properties are eligible subject to the current DLD / ICP equity and bank NOC rules.",
-          "Because the UAE Dirham (AED) is pegged to the USD at 3.6725, USD-linked investors face zero FX volatility between AED and USD.",
+          "Multiple properties under one owner's name can be combined to meet the AED 2,000,000 threshold.",
+          "Mortgaged units can qualify based on total purchase value subject to current DLD and bank NOC requirements.",
+          "Because AED has been pegged to USD at 3.6725 since 1997, USD-based investors face no currency drift against the dollar.",
         ],
       },
     ],
     comparisonTable: {
-      caption: "Dubai Investment Strategy Comparison Matrix",
-      headers: ["Strategy", "Typical Entry Capital", "Primary Return Driver", "Key Risk to Manage"],
+      caption: "Dubai Property Strategy Comparison",
+      headers: ["Strategy", "Typical Entry", "Main Return Driver", "Key Risk to Watch"],
       rows: [
-        ["Ready High-Yield Apartment (JVC / Business Bay / Marina)", "AED 950,000 – AED 2.5M", "Immediate annual rental cash flow", "Service charge per sq ft & tenant screening"],
-        ["Prime Family Villa / Townhouse (Dubai Hills / Palm)", "AED 4.5M – AED 40M+", "Capital preservation & long-stay family tenants", "Higher ticket size & lower percentage yield"],
-        ["Tier-1 Developer Off-Plan Launch (Emaar / Sobha / Aldar / Nakheel)", "10%–20% booking + milestone plan", "Staged capital deployment & handover appreciation", "Construction timeline & supply in surrounding sub-community"],
+        ["High-Yield Apartment (JVC / DLRC / Dubai South / Business Bay)", "AED 550K – AED 2.2M", "Strong annual rent relative to purchase price", "Service charge/sq ft and competing handovers"],
+        ["Family Villa / Townhouse (Dubai Hills / Palm / Tilal Al Ghaf)", "AED 3.5M – AED 35M+", "Long-stay family tenants & capital hold", "Larger ticket size and lower % yield"],
+        ["Tier-1 Off-Plan (Nakheel / Sobha / Emaar / DAMAC / Danube / Imtiaz / Azizi / Binghatti)", "10%–20% booking + staged plan", "Staged cash deployment & handover upside", "Handover timing and local supply pipeline"],
       ],
     },
     faqs: [
       {
         q: "Are rental income or capital gains taxed in Dubai?",
-        a: "For individual private property owners in the UAE, there is currently no personal income tax on residential rental income and no capital gains tax on property resales. Overseas investors should always consult a tax advisor in their country of tax residence regarding foreign-source income rules.",
+        a: "Individual private owners pay 0% personal income tax on residential rent and 0% capital gains tax on resale in the UAE. Overseas investors should still confirm foreign-income reporting rules in their home tax jurisdiction.",
       },
     ],
   },

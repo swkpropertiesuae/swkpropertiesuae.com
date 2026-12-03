@@ -1,77 +1,15 @@
 /**
- * Zero-Trust Defense-in-Depth Security Engine for SWK Properties (RERA ORN 51517).
+ * API Security, Rate-Limiting, CSRF, SSRF & Input Sanitization Utilities
+ * for SWK Properties (RERA ORN 51517).
  *
- * Pure Web Standards (no Node-only APIs) — runs identically across Cloudflare Workers,
- * Next.js 16 Proxy (Edge / Node), and API Route Handlers.
- *
- * Defends against:
- *  - Volumetric floods & credential/form stuffing (multi-tier bounded LRU IP + /24 subnet + global breaker + exponential penalty)
- *  - Arbitrary file uploads & MIME smuggling (strict method & Content-Type enforcement)
- *  - SQLi, XSS, SSTI, JNDI/Log4Shell, LFI, Command Injection, SSRF & automated scanner probes
- *  - Path traversal & open redirects
- *  - OOM JSON payload bombs (streaming byte-cap reader + nesting depth & key limits)
- *  - Prototype pollution (__proto__, constructor, prototype stripping)
- *  - CSRF (strict Origin / Referer / Sec-Fetch-Site validation)
- *  - Email / CRLF / Unicode bidi header injection
+ * Pure Web Standards (no Node-only APIs) — runs cleanly on Cloudflare Workers and Node.js.
+ * Edge WAF inspection for public routes lives in worker/index.js.
  */
 
-export const ALLOWED_ORIGINS = new Set<string>([
+const ALLOWED_ORIGINS = new Set<string>([
   "https://www.swkpropertiesuae.com",
   "https://swkpropertiesuae.com",
 ]);
-
-export const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,140}$/i;
-
-export const ALLOWED_HTTP_METHODS = new Set<string>(["GET", "HEAD", "POST", "OPTIONS"]);
-
-/**
- * Full defense-in-depth Content-Security-Policy.
- * Allows Next.js hydration, self-hosted next/font, Google Tag Manager / GA4 (Consent Mode v2),
- * and OpenStreetMap embeds while blocking arbitrary third-party scripts, objects, plugins, and clickjacking.
- */
-export function buildCspHeader(includeUpgradeInsecure = true, nonce?: string): string {
-  const scriptSrc = nonce
-    ? `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https://www.googletagmanager.com https://www.google-analytics.com`
-    : "script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com";
-
-  const directives = [
-    "default-src 'self'",
-    scriptSrc,
-    "script-src-attr 'none'",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
-    "font-src 'self' data:",
-    "media-src 'self' blob:",
-    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
-    "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com https://www.googletagmanager.com",
-    "frame-ancestors 'none'",
-    "base-uri 'self'",
-    "form-action 'self' https://wa.me mailto:",
-    "object-src 'none'",
-    "worker-src 'self'",
-    "manifest-src 'self'",
-  ];
-  if (includeUpgradeInsecure) {
-    directives.push("upgrade-insecure-requests");
-  }
-  return directives.join("; ");
-}
-
-export const BASE_SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
-  ["Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"],
-  ["X-Content-Type-Options", "nosniff"],
-  ["X-Frame-Options", "DENY"],
-  ["Referrer-Policy", "strict-origin-when-cross-origin"],
-  [
-    "Permissions-Policy",
-    "accelerometer=(), autoplay=(self), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()",
-  ],
-  ["Cross-Origin-Opener-Policy", "same-origin"],
-  ["Cross-Origin-Resource-Policy", "same-origin"],
-  ["Origin-Agent-Cluster", "?1"],
-  ["X-Permitted-Cross-Domain-Policies", "none"],
-  ["X-DNS-Prefetch-Control", "off"],
-];
 
 export const API_SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
@@ -86,18 +24,6 @@ export const API_SECURITY_HEADERS: Record<string, string> = {
   "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
 };
 
-export function applySecurityHeaders(headers: Headers, isProductionHttps = true): void {
-  for (const [k, v] of BASE_SECURITY_HEADERS) {
-    if (!headers.has(k)) headers.set(k, v);
-  }
-  if (!headers.has("Content-Security-Policy")) {
-    headers.set("Content-Security-Policy", buildCspHeader(isProductionHttps));
-  }
-  headers.delete("X-Powered-By");
-  headers.delete("x-powered-by");
-  headers.delete("Server");
-}
-
 /* -------------------------------------------------------------------------- */
 /* CLIENT IP & SUBNET EXTRACTION                                              */
 /* -------------------------------------------------------------------------- */
@@ -107,150 +33,44 @@ export function getClientIp(headers: Headers): string {
     return v && v.length <= 64 ? v : "";
   };
 
-  // Trust only the header the hosting platform itself sets; any other one is client-controlled.
-  // Vercel overwrites x-real-ip / x-vercel-forwarded-for but passes a client-sent cf-connecting-ip
-  // straight through, so reading cf-connecting-ip first there let attackers rotate rate-limit keys.
   if (process.env.VERCEL) {
     return pick("x-vercel-forwarded-for") || pick("x-real-ip") || pick("x-forwarded-for") || "unknown";
   }
 
-  // Cloudflare (production Worker) always sets cf-connecting-ip and strips client copies.
+  // Cloudflare production Workers always set cf-connecting-ip and strip client copies.
   const cfIp = pick("cf-connecting-ip");
   if (cfIp) return cfIp;
 
-  // Local / other hosts.
   return pick("x-real-ip") || pick("x-forwarded-for") || "unknown";
+}
+
+function expandIpv6(ip: string): string[] | null {
+  const clean = ip.toLowerCase().replace(/^\[|\]$/g, "").split("%")[0];
+  if (!clean.includes(":")) return null;
+  const halves = clean.split("::");
+  if (halves.length > 2) return null;
+  const left = halves[0] ? halves[0].split(":").filter(Boolean) : [];
+  const right = halves[1] ? halves[1].split(":").filter(Boolean) : [];
+  const missing = 8 - (left.length + right.length);
+  if (missing < 0) return null;
+  const full = [...left, ...Array<string>(missing).fill("0"), ...right];
+  if (full.length !== 8) return null;
+  return full.map((part) => part.padStart(4, "0"));
 }
 
 export function getSubnetKey(ip: string): string {
   if (!ip || ip === "unknown") return "unknown";
-  // IPv4 -> /24 prefix
   const v4 = ip.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.\d{1,3}$/);
   if (v4) return `${v4[1]}.${v4[2]}.${v4[3]}.0/24`;
-  // IPv6 -> /48 prefix (first 3 hextets)
   if (ip.includes(":")) {
-    const parts = ip.toLowerCase().split(":").slice(0, 3);
-    return `${parts.join(":")}::/48`;
+    const expanded = expandIpv6(ip);
+    if (expanded) return `${expanded.slice(0, 3).join(":")}::/48`;
   }
   return ip;
 }
 
 /* -------------------------------------------------------------------------- */
-/* EDGE WAF & ANOMALY INSPECTOR                                               */
-/* -------------------------------------------------------------------------- */
-const SCANNER_PROBE_RE =
-  /(?:^|\/)(?:\.env(?:\.|$)|\.git(?:\/|$)|\.htaccess|\.htpasswd|\.svn|\.hg|\.DS_Store|wp-admin|wp-login|wp-content|wp-includes|xmlrpc\.php|phpmyadmin|pma|adminer|cgi-bin|server-status|server-info|actuator|jmx-console|solr|vendor\/phpunit|composer\.(?:json|lock)|package-lock\.json|web\.config|etc\/passwd|proc\/self|win\.ini)|\.(?:php[0-9]?|phtml|asp|aspx|jsp|jspx|cgi|pl|bak|old|orig|sql|swp|swo|tar|gz|zip|rar|7z|sh|bat|exe|dll)$/i;
-
-const TRAVERSAL_RE = /(?:^|[\\/])\.\.(?:[\\/]|$)|%2e%2e|%252e|%5c|\\|\0|%00/i;
-
-const ATTACK_SIGNATURE_RE =
-  /(?:<\s*\/?\s*(?:script|iframe|object|embed|svg|math|applet|meta|base)\b|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|on(?:error|load|click|mouseover|focus|blur|animationstart|toggle)\s*=|document\.(?:cookie|domain|write)|window\.location|union\s+(?:all\s+)?select\b|select\s+.{1,40}\s+from\s+information_schema|;\s*(?:drop|truncate|delete|insert|update|alter|exec|execute)\s+|waitfor\s+delay|benchmark\s*\(|pg_sleep\s*\(|sleep\s*\(\s*\d|load_file\s*\(|into\s+(?:out|dump)file|'\s*(?:or|and)\s+['"]?\w+['"]?\s*=\s*['"]?\w+|\$\{\s*jndi\s*:|\{\{\s*[^}]{0,60}(?:constructor|__proto__|7\s*\*\s*7|config|self|cycler|lipsum|popen|eval|exec|import|os\.)|\{\{\s*\d+\s*[\*\/+\-]\s*\d+\s*\}\}|<%[\s\S]{0,80}%>|(?:^|[&?])(?:__proto__|constructor\[prototype\]|prototype\[)|(?:file|gopher|dict|ldap|ldaps):\/\/|169\.254\.169\.254|metadata\.google\.internal|%0d%0a|\r|\n)/i;
-
-const UPLOAD_CONTENT_TYPE_RE =
-  /(?:multipart\/form-data|application\/octet-stream|application\/x-msdownload|application\/zip|application\/x-sh)/i;
-
-export interface WafVerdict {
-  allowed: boolean;
-  status: number;
-  code: string;
-  reason: string;
-}
-
-function safeDecode(raw: string): string {
-  let current = raw;
-  for (let i = 0; i < 2; i++) {
-    try {
-      const next = decodeURIComponent(current);
-      if (next === current) break;
-      current = next;
-    } catch {
-      break;
-    }
-  }
-  return current;
-}
-
-export function inspectRequestSecurity(request: Request, url: URL): WafVerdict {
-  const method = request.method.toUpperCase();
-  const pathname = url.pathname;
-  const rawSearch = url.search;
-
-  // 1. Strict HTTP Method allowlist
-  if (!ALLOWED_HTTP_METHODS.has(method)) {
-    return { allowed: false, status: 405, code: "METHOD_NOT_ALLOWED", reason: "HTTP method not permitted." };
-  }
-
-  // POST is permitted ONLY on /api/enquiries
-  if (method === "POST" && pathname !== "/api/enquiries") {
-    return { allowed: false, status: 405, code: "POST_NOT_ALLOWED", reason: "POST is not accepted on this endpoint." };
-  }
-
-  // 2. Request Smuggling guard: simultaneous Content-Length and Transfer-Encoding
-  if (request.headers.has("content-length") && request.headers.has("transfer-encoding")) {
-    return { allowed: false, status: 400, code: "SMUGGLING_ANOMALY", reason: "Malformed framing headers." };
-  }
-
-  // 3. Block arbitrary file uploads & binary bodies everywhere
-  const contentType = request.headers.get("content-type") || "";
-  if (UPLOAD_CONTENT_TYPE_RE.test(contentType)) {
-    return { allowed: false, status: 415, code: "UPLOAD_BLOCKED", reason: "File uploads are not accepted." };
-  }
-  const contentDisposition = request.headers.get("content-disposition") || "";
-  if (contentDisposition && /filename\s*=/i.test(contentDisposition)) {
-    return { allowed: false, status: 415, code: "UPLOAD_HEADER_BLOCKED", reason: "Upload headers are not permitted." };
-  }
-
-  // 4. URL length & query-parameter flood guard
-  if (pathname.length > 512 || rawSearch.length > 1536) {
-    return { allowed: false, status: 414, code: "URI_TOO_LONG", reason: "Request URI exceeds maximum safe length." };
-  }
-  let paramCount = 0;
-  const paramIter = url.searchParams.keys();
-  while (!paramIter.next().done) {
-    paramCount++;
-    if (paramCount > 25) {
-      return { allowed: false, status: 400, code: "TOO_MANY_PARAMS", reason: "Excessive query parameters." };
-    }
-  }
-
-  // 5. Path traversal, null-byte & double-slash host confusion checks
-  if (pathname.includes("//") || TRAVERSAL_RE.test(pathname) || TRAVERSAL_RE.test(rawSearch)) {
-    return { allowed: false, status: 400, code: "PATH_TRAVERSAL_BLOCKED", reason: "Malformed path sequence." };
-  }
-
-  // 6. Scanner & secret-file probes (allow .well-known/security.txt)
-  if (!pathname.startsWith("/.well-known/") && SCANNER_PROBE_RE.test(pathname)) {
-    return { allowed: false, status: 403, code: "PROBE_BLOCKED", reason: "Forbidden resource." };
-  }
-
-  // 7. OWASP Attack Signatures in decoded path & query (including form-encoded '+' spaces from NextURL)
-  const decodedPath = safeDecode(pathname);
-  const decodedSearch = safeDecode(rawSearch);
-  const decodedSearchSpaces = safeDecode(rawSearch.replace(/\+/g, " "));
-  const rawReqQuery = request.url.includes("?") ? request.url.slice(request.url.indexOf("?")) : "";
-  const decodedRawQuery = rawReqQuery ? safeDecode(rawReqQuery.replace(/\+/g, " ")) : "";
-  if (
-    ATTACK_SIGNATURE_RE.test(decodedPath) ||
-    ATTACK_SIGNATURE_RE.test(decodedSearch) ||
-    ATTACK_SIGNATURE_RE.test(decodedSearchSpaces) ||
-    (decodedRawQuery && ATTACK_SIGNATURE_RE.test(decodedRawQuery))
-  ) {
-    return { allowed: false, status: 403, code: "WAF_SIGNATURE_BLOCKED", reason: "Request blocked by security policy." };
-  }
-
-  // 8. Oversized POST Content-Length check upfront (16 KiB max for JSON enquiries)
-  if (method === "POST") {
-    const cl = Number(request.headers.get("content-length"));
-    if (Number.isFinite(cl) && cl > 16_384) {
-      return { allowed: false, status: 413, code: "PAYLOAD_TOO_LARGE", reason: "Payload exceeds 16 KiB limit." };
-    }
-  }
-
-  return { allowed: true, status: 200, code: "OK", reason: "OK" };
-}
-
-/* -------------------------------------------------------------------------- */
-/* BOUNDED LRU MULTI-TIER RATE LIMITER + EXPONENTIAL PENALTY + BREAKER        */
+/* BOUNDED LRU MULTI-TIER RATE LIMITER WITH EXPONENTIAL PENALTY               */
 /* -------------------------------------------------------------------------- */
 interface RateBucket {
   count: number;
@@ -265,7 +85,6 @@ const rateStore = new Map<string, RateBucket>();
 function lruGet(key: string): RateBucket | undefined {
   const val = rateStore.get(key);
   if (val) {
-    // Refresh recency
     rateStore.delete(key);
     rateStore.set(key, val);
   }
@@ -282,14 +101,14 @@ function lruSet(key: string, bucket: RateBucket): void {
   }
 }
 
-export interface RateLimitPolicy {
+interface RateLimitPolicy {
   namespace: string;
   limit: number;
   windowMs: number;
   penaltyBaseMs?: number;
 }
 
-export interface RateLimitResult {
+interface RateLimitResult {
   allowed: boolean;
   limit: number;
   remaining: number;
@@ -302,7 +121,6 @@ export function checkRateLimit(key: string, policy: RateLimitPolicy): RateLimitR
   const fullKey = `${policy.namespace}:${key}`;
   const existing = lruGet(fullKey);
 
-  // Active penalty box check
   if (existing && existing.blockedUntil > now) {
     const retryAfterSec = Math.max(1, Math.ceil((existing.blockedUntil - now) / 1000));
     return {
@@ -314,7 +132,6 @@ export function checkRateLimit(key: string, policy: RateLimitPolicy): RateLimitR
     };
   }
 
-  // Fresh or expired window
   if (!existing || now >= existing.resetAt) {
     const next: RateBucket = {
       count: 1,
@@ -332,7 +149,6 @@ export function checkRateLimit(key: string, policy: RateLimitPolicy): RateLimitR
     };
   }
 
-  // Within active window
   if (existing.count >= policy.limit) {
     const nextViolations = Math.min(existing.violations + 1, 5);
     const penaltyBase = policy.penaltyBaseMs ?? Math.min(policy.windowMs, 60_000);
@@ -367,31 +183,6 @@ export function checkRateLimit(key: string, policy: RateLimitPolicy): RateLimitR
   };
 }
 
-export function recordSecurityStrike(ip: string): void {
-  if (!ip || ip === "unknown") return;
-  const now = Date.now();
-  const fullKey = `waf-strike:${ip}`;
-  const existing = lruGet(fullKey);
-  const violations = (existing?.violations ?? 0) + 1;
-  const blockedUntil = violations >= 5 ? now + Math.min(60_000 * Math.pow(2, violations - 5), 15 * 60_000) : 0;
-  lruSet(fullKey, {
-    count: violations,
-    resetAt: now + 300_000,
-    violations,
-    blockedUntil,
-  });
-}
-
-export function isIpPenalized(ip: string): number {
-  if (!ip || ip === "unknown") return 0;
-  const existing = lruGet(`waf-strike:${ip}`);
-  const now = Date.now();
-  if (existing && existing.blockedUntil > now) {
-    return Math.max(1, Math.ceil((existing.blockedUntil - now) / 1000));
-  }
-  return 0;
-}
-
 /* -------------------------------------------------------------------------- */
 /* CSRF / SAME-ORIGIN VALIDATION                                              */
 /* -------------------------------------------------------------------------- */
@@ -406,7 +197,7 @@ export function verifySameOriginRequest(request: Request, url: URL): boolean {
   }
 
   const host = (request.headers.get("host") || url.host || "").toLowerCase();
-  const allowLocal = isLocalhostHost(host);
+  const allowLocal = process.env.NODE_ENV !== "production" && isLocalhostHost(host);
 
   const origin = request.headers.get("origin")?.trim();
   if (origin) {
@@ -422,7 +213,6 @@ export function verifySameOriginRequest(request: Request, url: URL): boolean {
     }
   }
 
-  // Fallback to Referer when Origin is absent
   const referer = request.headers.get("referer")?.trim();
   if (referer) {
     try {
@@ -436,13 +226,11 @@ export function verifySameOriginRequest(request: Request, url: URL): boolean {
     }
   }
 
-  // Missing both Origin and Referer on browser POST: reject if Sec-Fetch-Mode indicates browser
   const fetchMode = request.headers.get("sec-fetch-mode")?.toLowerCase().trim();
   if (fetchMode && fetchMode !== "same-origin") {
     return false;
   }
 
-  // Allow non-browser same-host POST only in local testing; in production browsers always send Origin
   return allowLocal;
 }
 
@@ -458,7 +246,6 @@ function sanitizeJsonValue(value: unknown, depth: number, keyBudget: { remaining
     return value;
   }
   if (typeof value === "string") {
-    // Strip ASCII control chars (keep \t \n for messages) & Unicode Bidi override chars
     return value
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
       .replace(/[\u202A-\u202E\u2066-\u2069]/g, "");
@@ -548,8 +335,8 @@ export async function readJsonBodyBounded<T = Record<string, unknown>>(
 /* -------------------------------------------------------------------------- */
 /* OUTBOUND SSRF GUARD & HMAC SIGNING                                         */
 /* -------------------------------------------------------------------------- */
-const PRIVATE_IPV4_RE =
-  /^(?:127\.|10\.|0\.|169\.254\.|192\.168\.|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|172\.(?:1[6-9]|2\d|3[01])\.)/;
+const PRIVATE_OR_RESERVED_IPV4_RE =
+  /^(?:0\.|10\.|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|127\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|192\.0\.0\.|192\.0\.2\.|192\.168\.|198\.1[89]\.|198\.51\.100\.|203\.0\.113\.|22[4-9]\.|23\d\.|24\d\.|25[0-5]\.)/;
 
 export function isSafeOutboundWebhookUrl(rawUrl: string): boolean {
   try {
@@ -564,22 +351,35 @@ export function isSafeOutboundWebhookUrl(rawUrl: string): boolean {
       host.endsWith(".localhost") ||
       host.endsWith(".local") ||
       host.endsWith(".internal") ||
+      host === "localtest.me" ||
+      host.endsWith(".localtest.me") ||
       host === "metadata.google.internal" ||
       host === "metadata"
     ) {
       return false;
     }
-    if (PRIVATE_IPV4_RE.test(host)) return false;
-    if (
-      host === "::1" ||
-      host === "::" ||
-      host.startsWith("fc") ||
-      host.startsWith("fd") ||
-      host.startsWith("fe80") ||
-      host.startsWith("::ffff:")
-    ) {
-      return false;
+
+    if (PRIVATE_OR_RESERVED_IPV4_RE.test(host)) return false;
+
+    // Only apply IPv6 checks to literal IPv6 addresses so DNS hostnames like fc-crm.example.com are not blocked.
+    if (host.includes(":")) {
+      const expanded = expandIpv6(host);
+      if (!expanded) return false;
+      const firstHex = expanded[0];
+      const joined = expanded.join(":");
+      if (
+        joined === "0000:0000:0000:0000:0000:0000:0000:0001" || // ::1 loopback
+        joined === "0000:0000:0000:0000:0000:0000:0000:0000" || // :: unspecified
+        /^f[cd]/i.test(firstHex) || // fc00::/7 ULA
+        /^fe[89ab]/i.test(firstHex) || // fe80::/10 link-local
+        /^ff/i.test(firstHex) || // ff00::/8 multicast
+        joined.startsWith("0000:0000:0000:0000:0000:ffff:") || // ::ffff:0:0/96 IPv4-mapped
+        joined.startsWith("0064:ff9b:") // 64:ff9b::/96 NAT64
+      ) {
+        return false;
+      }
     }
+
     return true;
   } catch {
     return false;
@@ -630,34 +430,51 @@ export function sanitizePageUrl(value: unknown): string {
     if (ALLOWED_ORIGINS.has(`${u.protocol}//${u.host.toLowerCase()}`)) {
       return `${u.pathname}${u.search}`.slice(0, 500);
     }
+    if (process.env.NODE_ENV !== "production" && isLocalhostHost(u.host.toLowerCase())) {
+      return `${u.pathname}${u.search}`.slice(0, 500);
+    }
   } catch {
     // ignore invalid URL
   }
   return "";
 }
 
-export function normalizeInternationalPhone(countryCodeRaw: unknown, phoneRaw: unknown): { valid: boolean; formatted: string; digits: string } {
+export function normalizeInternationalPhone(
+  countryCodeRaw: unknown,
+  phoneRaw: unknown
+): { valid: boolean; formatted: string; digits: string } {
   const cc = sanitizeSingleLine(countryCodeRaw, 8).replace(/[^\d+]/g, "");
   const phone = sanitizeSingleLine(phoneRaw, 40);
-  const phoneDigits = phone.replace(/\D/g, "");
+  const rawDigits = phone.replace(/\D/g, "");
 
-  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-    return { valid: false, formatted: "", digits: phoneDigits };
+  if (!rawDigits || /^0+$/.test(rawDigits)) {
+    return { valid: false, formatted: "", digits: "" };
   }
 
-  // If user already included international '+' or '00' prefix, avoid duplicating countryCode (fixes double +971 +971)
-  if (phone.startsWith("+") || phone.startsWith("00")) {
-    const cleanE164 = `+${phoneDigits}`;
-    return { valid: phoneDigits.length >= 8 && phoneDigits.length <= 15, formatted: cleanE164, digits: phoneDigits };
+  // Handle explicit international prefixes ('+' or '00') without corrupting the E.164 value.
+  if (phone.startsWith("+")) {
+    const valid = rawDigits.length >= 8 && rawDigits.length <= 15 && !/^0+$/.test(rawDigits);
+    return { valid, formatted: valid ? `+${rawDigits}` : "", digits: rawDigits };
+  }
+  if (phone.startsWith("00")) {
+    const stripped = rawDigits.slice(2);
+    const valid = stripped.length >= 8 && stripped.length <= 15 && !/^0+$/.test(stripped);
+    return { valid, formatted: valid ? `+${stripped}` : "", digits: stripped };
+  }
+
+  if (rawDigits.length < 7 || rawDigits.length > 15) {
+    return { valid: false, formatted: "", digits: rawDigits };
   }
 
   const ccDigits = cc.replace(/\D/g, "") || "971";
-  // If local phone already starts with country code (e.g. 971564330448)
-  if (phoneDigits.startsWith(ccDigits) && phoneDigits.length >= ccDigits.length + 7) {
-    return { valid: phoneDigits.length <= 15, formatted: `+${phoneDigits}`, digits: phoneDigits };
+  if (rawDigits.startsWith(ccDigits) && rawDigits.length >= ccDigits.length + 7) {
+    return { valid: rawDigits.length <= 15, formatted: `+${rawDigits}`, digits: rawDigits };
   }
 
-  const trimmedLocal = phoneDigits.replace(/^0+/, "");
+  const trimmedLocal = rawDigits.replace(/^0+/, "");
+  if (trimmedLocal.length < 6) {
+    return { valid: false, formatted: "", digits: trimmedLocal };
+  }
   const combinedDigits = `${ccDigits}${trimmedLocal}`;
   return {
     valid: combinedDigits.length >= 8 && combinedDigits.length <= 15,

@@ -16,11 +16,11 @@ import { EnquiryForm } from "@/components/site/enquiry-form";
 import { PropertyCard } from "@/components/site/property-card";
 import { ListingDisclaimer } from "@/components/site/listing-disclaimer";
 import { usePrefs } from "@/lib/prefs";
-import { SITE } from "@/lib/swk";
+import { SITE, deskContact, deskForPurpose } from "@/lib/swk";
 import { MapEmbed } from "@/components/site/map-embed";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { SectionEyebrow, SplitHeading, CtaBanner } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 import { InvestorToolkit } from "@/components/investor/investor-toolkit";
 import { GoldenVisaMeter } from "@/components/investor/golden-visa-meter";
 import { AgentStatusCard } from "@/components/investor/agent-status-card";
@@ -59,6 +59,12 @@ export function PropertyDetailClient({
   const isSaved = savedSlugs.includes(listing.slug);
   const isCompared = compareSlugs.includes(listing.slug);
   const verified = isPermitVerified(listing);
+  const fallbackDesk = deskContact(deskForPurpose(listing.purpose));
+  const phoneRaw = listing.agentPhone || fallbackDesk.phoneRaw;
+  const waDigits = phoneRaw.replace(/[^\d]/g, "");
+  const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    `Hello SWK Properties, I am interested in ${listing.title} (Ref ${listing.reference}).`,
+  )}`;
 
   const handleShare = async () => {
     try {
@@ -67,7 +73,7 @@ export function PropertyDetailClient({
         await navigator.share({ title: listing.title, url });
       } else {
         await navigator.clipboard.writeText(url);
-        notify("Residence link copied");
+        notify("Listing link copied");
       }
     } catch {
       // cancelled
@@ -78,7 +84,6 @@ export function PropertyDetailClient({
 
   return (
     <div className="bg-transparent">
-      {/* Avenlo Centered Residence Header */}
       <AvenloPageHeader
         compact
         eyebrow={`${listing.community}, Dubai`}
@@ -99,7 +104,7 @@ export function PropertyDetailClient({
                 : ""}
             </span>
             <span className="text-[#c8d3de]">·</span>
-            <span className="font-mono text-xs text-[#7a8797]">{listing.reference}</span>
+            <span className="font-mono text-xs text-[#546272]">{listing.reference}</span>
           </>
         }
         actions={
@@ -108,17 +113,21 @@ export function PropertyDetailClient({
               Talk to an Agent
             </BracketLink>
             <BracketLink
-              href={`https://wa.me/${(listing.agentPhone || SITE.phoneRaw).replace("+", "")}?text=${encodeURIComponent(
-                `Hello SWK Properties, I am interested in ${listing.title} (Ref ${listing.reference}).`
-              )}`}
+              href={waHref}
               external
+              onClick={() =>
+                trackEvent("whatsapp_click", {
+                  location: "property_detail_header",
+                  propertyRef: listing.reference,
+                })
+              }
               variant="light"
               size="md"
             >
               WhatsApp Agent
             </BracketLink>
             <BracketLink href="/calculators" variant="light" size="md">
-              See Mortgage Details
+              Mortgage Calculator
             </BracketLink>
             <div className="flex items-center gap-2 ml-1">
               <button
@@ -126,7 +135,7 @@ export function PropertyDetailClient({
                 onClick={() => toggleSaved(listing.slug)}
                 aria-pressed={isSaved}
                 aria-label={isSaved ? "Remove property from shortlist" : "Save property"}
-                className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                   isSaved
                     ? "border-[#0e1925] bg-[#0e1925] text-[#60c6f4]"
                     : "border-black/12 bg-white text-[#0e1925] hover:bg-[#f4f8fb]"
@@ -139,7 +148,7 @@ export function PropertyDetailClient({
                 onClick={() => toggleCompare(listing.slug)}
                 aria-pressed={isCompared}
                 aria-label={isCompared ? "Remove property from comparison" : "Compare property"}
-                className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                   isCompared
                     ? "border-[#0e1925] bg-[#0e1925] text-[#60c6f4]"
                     : "border-black/12 bg-white text-[#0e1925] hover:bg-[#f4f8fb]"
@@ -151,7 +160,7 @@ export function PropertyDetailClient({
                 type="button"
                 onClick={handleShare}
                 aria-label="Share property"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/12 bg-white text-[#0e1925] hover:bg-[#f4f8fb]"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/12 bg-white text-[#0e1925] hover:bg-[#f4f8fb]"
               >
                 <Share2 className="h-4 w-4" />
               </button>
@@ -160,16 +169,16 @@ export function PropertyDetailClient({
         }
       />
 
-      {/* Full-Width Hero Residence Image + 4-Stat Architectural Bar */}
+      {/* Hero Photo + 4-Stat Bar */}
       <section className="mx-auto max-w-[1260px] px-4 py-10 sm:px-8 sm:py-14">
-        <div ref={heroRef} className="relative overflow-hidden rounded-2xl bg-[#eef4f9]">
+        <div ref={heroRef} className="scroll-mt-28 relative overflow-hidden rounded-2xl bg-[#eef4f9]">
           <img
             src={listing.images?.[activeImage] ?? listing.images?.[0] ?? "/og-default.jpg"}
             alt={listing.title}
             className="h-[340px] sm:h-[520px] md:h-[620px] w-full object-cover"
           />
           {listing.isRender ? (
-            <span className="absolute bottom-4 left-4 rounded-full bg-[#0e1925]/80 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-md">
+            <span className="absolute bottom-4 left-4 rounded-full bg-[#0e1925]/82 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-md">
               Developer Architectural Render
             </span>
           ) : null}
@@ -179,8 +188,14 @@ export function PropertyDetailClient({
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[
             {
-              label: "Bedrooms & Baths",
-              value: `${listing.bedrooms === 0 ? "Studio" : `${listing.bedrooms} BR`} · ${listing.bathrooms} Bath`,
+              label: "Layout",
+              value: `${
+                listing.propertyType === "Office"
+                  ? "Office"
+                  : listing.bedrooms === 0
+                    ? "Studio"
+                    : `${listing.bedrooms} BR`
+              } · ${listing.bathrooms} ${listing.bathrooms === 1 ? "Bath" : "Baths"}`,
             },
             { label: "Total Area", value: formatArea(listing.areaSqFt) },
             { label: "Completion", value: listing.handover },
@@ -191,9 +206,9 @@ export function PropertyDetailClient({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5"
+              className="rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-5"
             >
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7a8797]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#546272]">
                 {stat.label}
               </p>
               <p className="mt-2 text-lg font-medium tracking-[-0.02em] text-[#0e1925]">
@@ -204,15 +219,15 @@ export function PropertyDetailClient({
         </div>
       </section>
 
-      {/* Editorial Narrative & Key Highlights */}
+      {/* Narrative & Key Particulars */}
       <section className="mx-auto max-w-[1260px] px-4 py-12 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-5">
-            <SectionEyebrow>THE RESIDENCE</SectionEyebrow>
+            <SectionEyebrow>THE PROPERTY</SectionEyebrow>
             <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.035em] text-[#0e1925]">
               {listing.subtitle}
             </h2>
-            <div className="space-y-4 text-[16px] leading-[1.7] text-[#44515f]">
+            <div className="space-y-4 text-[16px] leading-[1.7] text-[#334155]">
               {listing.description.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
@@ -220,8 +235,8 @@ export function PropertyDetailClient({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+            <div className="rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8 space-y-5">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#546272]">
                 KEY PARTICULARS
               </p>
               <dl className="divide-y divide-black/[0.08] text-sm">
@@ -230,13 +245,16 @@ export function PropertyDetailClient({
                   ["Building", listing.building],
                   ["Property Type", listing.propertyType],
                   ["Furnishing", listing.furnished],
-                  ["Parking", `${listing.parkingSpaces} allocated space(s)`],
+                  [
+                    "Parking",
+                    `${listing.parkingSpaces} allocated ${listing.parkingSpaces === 1 ? "space" : "spaces"}`,
+                  ],
                   ["Pet Policy", listing.petPolicy],
                   ["Payment Plan", listing.paymentPlan || "Standard transfer / mortgage"],
                   ["DLD Permit", verified ? permitLabel(listing) || "Verified" : "Available on request"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="text-[#687586]">{k}</dt>
+                    <dt className="text-[#546272]">{k}</dt>
                     <dd className="text-right font-medium text-[#0e1925]">{v}</dd>
                   </div>
                 ))}
@@ -244,13 +262,13 @@ export function PropertyDetailClient({
 
               <div className="rounded-xl border border-black/[0.08] bg-white p-4 text-xs text-[#4a5768]">
                 <div className="flex items-center gap-2 font-medium text-[#0e1925]">
-                  <ShieldCheck className="h-4 w-4 text-[#2a92ce]" />
+                  <ShieldCheck className="h-4 w-4 text-[#1c75ab]" />
                   <span>RERA ORN {SITE.reraOrn}</span>
                 </div>
                 <p className="mt-1.5 leading-relaxed">
                   {verified
                     ? `Trakheesi Permit ${listing.dld.permitNumber} · Last verified ${listing.lastChecked}.`
-                    : "Official DLD Trakheesi permit & Title Deed / Oqood verification provided prior to viewing or deposit."}{" "}
+                    : "Official DLD Trakheesi permit and Title Deed / Oqood verification provided prior to viewing or deposit."}{" "}
                   <a
                     href={listing.dld.verificationUrl}
                     target="_blank"
@@ -273,7 +291,7 @@ export function PropertyDetailClient({
 
       <InvestorToolkit listing={listing} />
 
-      {/* Multi-Photo Gallery ("A look around, before you visit") */}
+      {/* Multi-Photo Gallery */}
       {listing.images.length > 1 ? (
         <section className="bg-white/24 backdrop-blur-[2px] py-16">
           <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
@@ -290,12 +308,13 @@ export function PropertyDetailClient({
                 <button
                   key={`${src}-${i}`}
                   type="button"
+                  aria-label={`View image ${i + 1} of ${listing.title}`}
                   onClick={() => {
                     setActiveImage(i);
                     heroRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
                   className={`group cursor-pointer overflow-hidden rounded-2xl border transition-all ${
-                    activeImage === i ? "border-[#0e1925]" : "border-black/[0.06]"
+                    activeImage === i ? "border-[#0e1925] ring-2 ring-[#0e1925]/20" : "border-black/[0.06]"
                   }`}
                 >
                   <img
@@ -311,7 +330,7 @@ export function PropertyDetailClient({
         </section>
       ) : null}
 
-      {/* 16-Item Amenities Grid */}
+      {/* Amenities Grid */}
       <section className="mx-auto max-w-[1260px] px-4 py-16 sm:px-8">
         <SectionEyebrow>AMENITIES &amp; FEATURES</SectionEyebrow>
         <SplitHeading
@@ -327,14 +346,14 @@ export function PropertyDetailClient({
               key={item}
               className="flex items-center gap-3 rounded-xl border border-black/[0.06] bg-[#f4f8fb] px-4 py-3.5 text-sm text-[#0e1925]"
             >
-              <Check className="h-4 w-4 shrink-0 text-[#2a92ce]" />
+              <Check className="h-4 w-4 shrink-0 text-[#1c75ab]" />
               <span>{item}</span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Interactive Tabbed Floor Plan & Dimensions (Avenlo Signature) */}
+      {/* Tabbed Floor Plan & Dimensions */}
       <section className="border-y border-white/60 bg-white/24 backdrop-blur-[2px] py-16">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -353,19 +372,21 @@ export function PropertyDetailClient({
                 [
                   ["layout", "Room Dimensions"],
                   ["specs", "Area Split"],
-                  ["dld", "Accessibility & Access"],
+                  ["dld", "Access & Transport"],
                 ] as const
               ).map(([key, label]) => (
                 <button
                   key={key}
+                  id={`fp-tab-${key}`}
                   type="button"
                   role="tab"
                   aria-selected={activeTab === key}
+                  aria-controls={`fp-panel-${key}`}
                   onClick={() => setActiveTab(key)}
                   className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                     activeTab === key
                       ? "bg-[#0e1925] text-white"
-                      : "border border-black/10 bg-white text-[#4a5768] hover:text-[#0e1925]"
+                      : "border border-black/12 bg-white text-[#4a5768] hover:text-[#0e1925]"
                   }`}
                 >
                   {label}
@@ -374,7 +395,12 @@ export function PropertyDetailClient({
             </div>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
+          <div
+            id={`fp-panel-${activeTab}`}
+            role="tabpanel"
+            aria-labelledby={`fp-tab-${activeTab}`}
+            className="mt-8 rounded-2xl border border-white/80 bg-white/90 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8"
+          >
             {activeTab === "layout" ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {listing.floorPlan.rooms.map((room) => (
@@ -383,41 +409,41 @@ export function PropertyDetailClient({
                     className="flex items-center justify-between rounded-xl border border-black/[0.06] bg-[#f4f8fb] px-5 py-4"
                   >
                     <span className="text-sm font-medium text-[#0e1925]">{room.name}</span>
-                    <span className="font-mono text-xs text-[#687586]">{room.dimensions}</span>
+                    <span className="font-mono text-xs text-[#4a5768]">{room.dimensions}</span>
                   </div>
                 ))}
               </div>
             ) : activeTab === "specs" ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="rounded-xl bg-[#f4f8fb] p-5">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7a8797]">Internal Area</p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#546272]">Internal Area</p>
                   <p className="mt-2 text-2xl font-medium text-[#0e1925]">
                     {formatArea(listing.floorPlan.internalSqFt)}
                   </p>
                 </div>
                 <div className="rounded-xl bg-[#f4f8fb] p-5">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7a8797]">Balcony / Terrace</p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#546272]">Balcony / Terrace</p>
                   <p className="mt-2 text-2xl font-medium text-[#0e1925]">
                     {formatArea(listing.floorPlan.balconySqFt)}
                   </p>
                 </div>
                 <div className="rounded-xl bg-[#0e1925] p-5 text-white">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7a8797]">Total Suite Area</p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#9bb2c9]">Total Suite Area</p>
                   <p className="mt-2 text-2xl font-medium text-[#60c6f4]">
                     {formatArea(listing.floorPlan.totalAreaSqFt)}
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="space-y-3 text-sm text-[#44515f]">
+              <div className="space-y-3 text-sm text-[#334155]">
                 {listing.accessibility.map((item) => (
                   <div key={item} className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 text-[#2a92ce]" />
+                    <Check className="h-4 w-4 text-[#1c75ab]" />
                     <span>{item}</span>
                   </div>
                 ))}
                 {listing.metroStation ? (
-                  <p className="pt-2 text-xs text-[#687586]">
+                  <p className="pt-2 text-xs text-[#546272]">
                     Nearest Metro: <strong className="text-[#0e1925]">{listing.metroStation}</strong>
                   </p>
                 ) : null}
@@ -428,7 +454,17 @@ export function PropertyDetailClient({
               <BracketLink href="#enquire" variant="light" size="sm">
                 Book a Viewing
               </BracketLink>
-              <BracketLink href={`tel:${listing.agentPhone || SITE.phoneRaw}`} variant="light" size="sm">
+              <BracketLink
+                href={`tel:${phoneRaw}`}
+                onClick={() =>
+                  trackEvent("phone_click", {
+                    location: "property_detail_floorplan",
+                    propertyRef: listing.reference,
+                  })
+                }
+                variant="light"
+                size="sm"
+              >
                 Call Us Now
               </BracketLink>
             </div>
@@ -449,7 +485,7 @@ export function PropertyDetailClient({
       </section>
 
       {/* Location Map + Advisor Enquiry */}
-      <section id="enquire" className="mx-auto max-w-[1260px] px-4 py-16 sm:px-8">
+      <section id="enquire" className="scroll-mt-28 mx-auto max-w-[1260px] px-4 py-16 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-6">
             <SectionEyebrow>THE NEIGHBOURHOOD</SectionEyebrow>
@@ -457,7 +493,7 @@ export function PropertyDetailClient({
               {listing.community}
             </h2>
             <p className="text-sm leading-relaxed text-[#4a5768]">
-              Inspect proximity to Sheikh Zayed Road, Metro access, schools, and dining around {listing.building}.{" "}
+              Inspect road access, Metro stations, schools, and dining around {listing.building}.{" "}
               <Link
                 href={communityHref(listing.communitySlug)}
                 className="font-medium text-[#0e1925] underline underline-offset-4"
@@ -475,7 +511,7 @@ export function PropertyDetailClient({
             <EnquiryForm
               context="property"
               heading={`Enquire about ${listing.title}`}
-              subheading="Request verified floor plans, RERA service-charge statements, and a private viewing."
+              subheading="Request current floor plans, RERA service-charge statements, and a private viewing."
               propertyRef={listing.reference}
               propertyTitle={listing.title}
               community={listing.community}
@@ -495,7 +531,7 @@ export function PropertyDetailClient({
             <SectionEyebrow>MORE ON OUR BOOKS</SectionEyebrow>
             <SplitHeading
               primary="Similar Dubai"
-              muted="residences"
+              muted="properties"
               size="md"
               inline
               className="mt-4"
@@ -508,8 +544,6 @@ export function PropertyDetailClient({
           </div>
         </section>
       ) : null}
-
-      <CtaBanner />
     </div>
   );
 }

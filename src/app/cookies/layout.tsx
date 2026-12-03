@@ -1,10 +1,12 @@
-import { buildMeta, breadcrumbLd } from "@/lib/seo";
+import { buildMeta, breadcrumbLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
+
+const PAGE_DESCRIPTION =
+  "Control essential, preference, and analytics cookies at SWK Properties under UAE PDPL and review our complete browser storage inventory.";
 
 export const metadata = buildMeta({
   title: "Cookie Policy & Settings",
-  description:
-    "How SWK Properties uses essential, preference and analytics cookies under the UAE Personal Data Protection Law, and how to change your consent at any time.",
+  description: PAGE_DESCRIPTION,
   path: "/cookies",
 });
 
@@ -12,10 +14,18 @@ export default function CookiesLayout({ children }: { children: React.ReactNode 
   return (
     <>
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Cookie Settings", path: "/cookies" },
-        ])}
+        data={[
+          webPageLd({
+            name: "Cookie Policy & Settings",
+            description: PAGE_DESCRIPTION,
+            path: "/cookies",
+            type: "WebPage",
+          }),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Cookie Settings", path: "/cookies" },
+          ]),
+        ]}
       />
       {children}
     </>

@@ -3,14 +3,15 @@ import { BracketLink } from "@/components/avenlo/bracket-button";
 import { SectionEyebrow } from "@/components/avenlo/motion";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | SWK Properties",
+  title: { absolute: "Page Not Found | SWK Properties" },
   description: "The requested Dubai property page or listing could not be found.",
-  robots: { index: false, follow: true },
+  alternates: undefined,
+  robots: { index: false, follow: false },
 };
 
 export default function NotFoundPage() {
   return (
-    <section className="flex min-h-[75vh] items-center justify-center bg-white/20 backdrop-blur-[2px] bg-arch-grid-fade px-4 py-24 sm:px-8">
+    <section className="flex min-h-[75vh] items-center justify-center bg-white/20 backdrop-blur-[2px] px-4 py-24 sm:px-8">
       <div className="mx-auto max-w-3xl text-center">
         <SectionEyebrow align="center">ERROR 404</SectionEyebrow>
         <h1 className="mt-6 text-[44px] sm:text-[68px] md:text-[84px] font-medium leading-[1.0] tracking-[-0.045em] text-[#0e1925]">

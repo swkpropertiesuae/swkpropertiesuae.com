@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/swk";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 
+const PAGE_DESCRIPTION =
+  "SWK Properties LLC (RERA ORN 51517) Privacy Policy under UAE PDPL (Federal Decree-Law No. 45 of 2021): data collected, retention, AML duties, and your rights.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Privacy Policy — UAE PDPL Personal Data Notice",
-  description:
-    "SWK Properties (RERA ORN 51517) Privacy Policy explaining what personal data we collect, why we process it under UAE Federal Decree-Law No. 45 of 2021 (PDPL), retention, and rights.",
+  title: "Privacy Policy — UAE PDPL Data Notice",
+  description: PAGE_DESCRIPTION,
   path: "/privacy",
 });
 
@@ -16,11 +18,19 @@ export default function PrivacyPolicyPage() {
   return (
     <div className="bg-transparent">
       <JsonLd
-        id="ld-privacy-breadcrumb"
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Privacy Policy", path: "/privacy" },
-        ])}
+        id="ld-privacy"
+        data={[
+          webPageLd({
+            name: "Privacy Policy — UAE PDPL Data Notice",
+            description: PAGE_DESCRIPTION,
+            path: "/privacy",
+            type: "WebPage",
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy", path: "/privacy" },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
@@ -34,12 +44,12 @@ export default function PrivacyPolicyPage() {
         ]}
         meta={
           <span>
-            Last Updated: November 2026 · Controller: {SITE.legalName} (RERA ORN {SITE.orn})
+            Last Updated: December 2026 · Controller: {SITE.legalName} (RERA ORN {SITE.orn})
           </span>
         }
       />
 
-      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-10 text-[15px] leading-[1.75] text-[#334155]">
+      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/90 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-10 text-[15px] leading-[1.75] text-[#334155]">
         <section>
           <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             1. Who We Are &amp; Regulatory Scope

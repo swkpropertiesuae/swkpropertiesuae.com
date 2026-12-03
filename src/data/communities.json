@@ -3,120 +3,126 @@
     "id": "downtown-dubai",
     "name": "Downtown Dubai",
     "image": "/img/communities/downtown-dubai-hd.webp",
-    "blurb": "Home to Burj Khalifa and Dubai Mall — the city's most iconic address."
+    "blurb": "Burj Khalifa, Dubai Mall, and Emaar's central boulevard — high liquidity with year-round global demand."
   },
   {
     "id": "dubai-marina",
     "name": "Dubai Marina",
     "image": "/img/communities/dubai-marina-hd.webp",
-    "blurb": "Waterfront towers, yacht life, and one of Dubai's liveliest promenades."
+    "blurb": "Walkable canal-front towers with two Red Line Metro stops, tram access, and steady expat tenant demand."
   },
   {
     "id": "palm-jumeirah",
     "name": "Palm Jumeirah",
     "image": "/img/communities/palm-jumeirah-hd.webp",
-    "blurb": "The world-famous man-made island of beachfront villas and resorts."
+    "blurb": "Beachfront frond villas and resort apartments with scarce coastal supply and strong long-term capital hold."
   },
   {
     "id": "business-bay",
     "name": "Business Bay",
     "image": "/img/communities/business-bay-hd.webp",
-    "blurb": "Dubai's dynamic business hub on the canal, minutes from Downtown."
+    "blurb": "Dubai Canal high-rises bordering Downtown and DIFC — strong corporate rental demand and new branded launches."
   },
   {
     "id": "dubai-hills-estate",
     "name": "Dubai Hills Estate",
     "image": "/img/communities/dubai-hills-estate-hd.webp",
-    "blurb": "Master-planned green community around an 18-hole championship golf course."
+    "blurb": "Emaar's green family district around an 18-hole golf course, Dubai Hills Mall, schools, and King's College Hospital."
   },
   {
     "id": "jvc",
     "name": "Jumeirah Village Circle",
     "image": "/img/communities/jvc-hd.webp",
-    "blurb": "Family-friendly, high-yield community at the centre of New Dubai."
+    "blurb": "Accessible entry prices and strong 1-year rental yields in central New Dubai off Al Khail and Hessa Street."
   },
   {
     "id": "dubai-creek-harbour",
     "name": "Dubai Creek Harbour",
     "image": "/img/communities/dubai-creek-harbour-hd.webp",
-    "blurb": "Waterfront masterplan facing the Ras Al Khor wildlife sanctuary."
+    "blurb": "Emaar's waterfront district facing Ras Al Khor Wildlife Sanctuary, now on the confirmed Dubai Metro Blue Line."
   },
   {
     "id": "sheikh-zayed-road",
     "name": "Sheikh Zayed Road",
     "image": "/img/communities/sheikh-zayed-road-hd.webp",
-    "blurb": "Dubai's iconic business spine, lined with landmark towers and swift metro access to every district."
+    "blurb": "Dubai's main highway and Metro spine connecting DIFC, World Trade Centre, and Downtown offices and residences."
   },
   {
     "id": "palm-jebel-ali",
     "name": "Palm Jebel Ali",
     "image": "/img/projects/nakheel/palm-jebel-ali.webp",
-    "blurb": "Nakheel's 16-frond coastal masterplan offering private beachfront villas twice the scale of Palm Jumeirah."
+    "blurb": "Nakheel's 16-frond island masterplan — twice Palm Jumeirah's footprint with private beachfront villas."
   },
   {
     "id": "damac-lagoons",
     "name": "DAMAC Lagoons",
     "image": "/img/projects/damac/damac-lagoons-hd.webp",
-    "blurb": "Mediterranean-inspired family villa and townhouse clusters encircling crystal swimmable lagoons."
+    "blurb": "Family townhouse and villa clusters built around swimmable lagoons off Hessa Street and Al Qudra Road."
   },
   {
     "id": "emaar-beachfront",
     "name": "Emaar Beachfront",
     "image": "/img/projects/emaar/rashid-yachts-and-marina.webp",
-    "blurb": "Gated private island inside Dubai Harbour with 1.5 km of white sandy beach and yacht berths."
+    "blurb": "Gated private island inside Dubai Harbour with 1.5 km of resident-only beach and direct Marina views."
   },
   {
     "id": "difc",
     "name": "DIFC",
     "image": "/img/listings/sheikh-zayed-road-executive-1br-difc-corridor-rent.webp",
-    "blurb": "The Middle East's premier financial hub combining Grade-A offices, art galleries, and luxury towers."
+    "blurb": "Dubai's financial free zone pairing Grade-A offices, restaurants, and walkable executive apartments."
   },
   {
     "id": "mbr-city",
     "name": "MBR City",
-    "image": "/img/projects/azizi/riviera-hd.webp",
-    "blurb": "Lagoon-framed villa enclaves and modern apartment boulevards minutes from Downtown Dubai."
+    "image": "/img/projects/sobha/sobha-one.webp",
+    "blurb": "Home to Sobha Hartland, District One, and Azizi Riviera — crystal lagoons 10 minutes from Downtown."
   },
   {
     "id": "tilal-al-ghaf",
     "name": "Tilal Al Ghaf",
     "image": "/img/projects/lunaya/lunaya-the-bloom-villa.webp",
-    "blurb": "Resort-style family sanctuary centred on Lagoon Al Ghaf, shaded parks, and flagship international schooling."
+    "blurb": "Low-density family villa and townhouse district centred on Lagoon Al Ghaf and Royal Grammar School Guildford."
   },
   {
     "id": "arabian-ranches",
     "name": "Arabian Ranches",
     "image": "/img/projects/emaar/dubai-hills-estate-residences.webp",
-    "blurb": "Dubai's quintessential green desert-golf villa neighbourhood prized by long-term families."
+    "blurb": "Established Emaar villa neighbourhood prized by long-term families for mature trees, parks, and schools."
   },
   {
     "id": "dubai-south",
     "name": "Dubai South",
     "image": "/img/projects/azizi/azizi-venice.webp",
-    "blurb": "Aviation, Expo City, and crystal-lagoon growth corridor anchored by Al Maktoum International Airport."
+    "blurb": "Dubai's highest-volume off-plan apartment zone next to Al Maktoum International Airport and Expo City."
   },
   {
     "id": "al-furjan",
     "name": "Al Furjan",
     "image": "/img/projects/azizi/azizi-raffi.webp",
-    "blurb": "Metro-connected family villas, townhouses, and mid-rise residences bordering Discovery Gardens and Jebel Ali."
+    "blurb": "Metro-linked family villas, townhouses, and mid-rise apartments minutes from Jebel Ali and Marina."
   },
   {
     "id": "jlt",
     "name": "Jumeirah Lake Towers",
     "image": "/img/projects/danube/diamondz.webp",
-    "blurb": "Vibrant lakefront live-work clusters opposite Dubai Marina with two Red Line Metro stations and DMCC offices."
+    "blurb": "Lakefront mixed-use clusters opposite Dubai Marina with two Red Line Metro stops and DMCC commercial hubs."
   },
   {
     "id": "bluewaters-island",
     "name": "Bluewaters Island",
     "image": "/img/projects/meraas/bluewaters-bay.webp",
-    "blurb": "Pedestrian coastal island off JBR offering low-rise sea-facing apartments and boutique hospitality."
+    "blurb": "Pedestrian coastal island off JBR with low-rise sea-facing apartments and direct footbridge access."
   },
   {
     "id": "dubai-islands",
     "name": "Dubai Islands",
     "image": "/img/projects/nakheel/dubai-islands.webp",
-    "blurb": "Five-island coastal destination blending resort beaches, marinas, and architectural low-rise residences."
+    "blurb": "Nakheel's five-island northern coastline with resort beaches, marinas, and new low-rise launches from Imtiaz and Ellington."
+  },
+  {
+    "id": "dubailand",
+    "name": "Dubailand",
+    "image": "/img/projects/emaar/emaar-the-oasis.webp",
+    "blurb": "Major villa and apartment growth belt along E311 and E611 — home to Emaar The Oasis, DAMAC Islands, Sobha Sanctuary, and DLRC."
   }
 ]

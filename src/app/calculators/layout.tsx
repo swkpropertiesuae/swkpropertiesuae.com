@@ -1,13 +1,18 @@
-import { buildMeta, KW, breadcrumbLd, webPageLd } from "@/lib/seo"
-import { JsonLd } from "@/components/seo/json-ld"
+import { buildMeta, KW, breadcrumbLd, webPageLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata = buildMeta({
-  title: "Dubai Property Calculators — Mortgage, DLD Fees & Rental Yield",
+  title: "Dubai Mortgage, DLD Fee & Rental Yield Calculators",
   description:
-    "Free Dubai property calculators: UAE mortgage repayments, DLD 4% transfer fee and total purchase costs, rental yield and off-plan payment plans. Estimates by SWK Properties (RERA ORN 51517).",
+    "Calculate UAE mortgage repayments, Dubai 4% DLD upfront costs, off-plan payment plans, net rental yield, and 5-year buy-vs-rent outcomes in AED.",
   path: "/calculators",
-  keywords: ["Dubai mortgage calculator", "DLD fee calculator", "rental yield calculator Dubai", ...KW.invest].slice(0, 16),
-})
+  keywords: [
+    "Dubai mortgage calculator",
+    "DLD fee calculator",
+    "Dubai rental yield calculator",
+    ...KW.invest,
+  ].slice(0, 16),
+});
 
 export default function CalculatorsLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -20,8 +25,8 @@ export default function CalculatorsLayout({ children }: { children: React.ReactN
           ]),
           {
             ...webPageLd({
-              name: "Dubai property calculators",
-              description: "Mortgage, DLD transfer fee and rental yield calculators for Dubai property.",
+              name: "Dubai Property Calculators",
+              description: "UAE mortgage, DLD 4% fee, off-plan schedule, rental yield, and buy-vs-rent calculators.",
               path: "/calculators",
             }),
             mainEntity: {
@@ -36,5 +41,5 @@ export default function CalculatorsLayout({ children }: { children: React.ReactN
       />
       {children}
     </>
-  )
+  );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Phone } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
@@ -9,6 +9,10 @@ import { deskContact, deskForContext, SITE } from "@/lib/swk";
 import { resolveDesk } from "@/lib/use-desk";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { BracketButton } from "@/components/avenlo/bracket-button";
+
+const emptySubscribe = () => () => {};
+const getClientTodayIso = () => new Date().toISOString().slice(0, 10);
+const getServerTodayIso = () => "";
 
 export type EnquiryContextType =
   | "property"
@@ -26,6 +30,7 @@ export type EnquiryContextType =
 export interface EnquiryFormProps {
   context?: EnquiryContextType;
   subject?: string;
+  initialMessage?: string;
   heading?: string;
   subheading?: string;
   propertyRef?: string;
@@ -53,10 +58,10 @@ const COUNTRY_CODES = [
 ];
 
 const INQUIRY_OPTIONS: { value: EnquiryContextType; label: string }[] = [
-  { value: "general", label: "General Advisory & Shortlist" },
-  { value: "advisory", label: "Specialist Property Advisory" },
-  { value: "property", label: "Specific Residence Enquiry" },
-  { value: "brochure", label: "Project Brochure & Floor Plans" },
+  { value: "general", label: "General Enquiry & Shortlist" },
+  { value: "advisory", label: "Area & Project Guidance" },
+  { value: "property", label: "Specific Listing Enquiry" },
+  { value: "brochure", label: "Floor Plans & Payment Schedule" },
   { value: "investment", label: "Off-Plan Developer Launches" },
   { value: "buying", label: "Buying Ready Property" },
   { value: "renting", label: "Annual Leasing / Renting" },
@@ -77,8 +82,9 @@ const GST_SLOTS = [
 export function EnquiryForm({
   context = "general",
   subject,
+  initialMessage,
   heading = "Send us an enquiry",
-  subheading = "Your note goes directly to the specialist covering your target Dubai community or developer.",
+  subheading = "Your note goes directly to the advisor covering your target Dubai community or developer.",
   propertyRef,
   propertyTitle,
   community,
@@ -91,8 +97,15 @@ export function EnquiryForm({
 }: EnquiryFormProps) {
   const { attribution, trackEvent } = usePrefs();
   const uid = useId();
-  const [formLoadedAt] = useState<number>(() => Date.now());
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const formLoadedAtRef = useRef<number>(0);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const todayIso = useSyncExternalStore(emptySubscribe, getClientTodayIso, getServerTodayIso);
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
 
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+971");
@@ -103,8 +116,15 @@ export function EnquiryForm({
   const desk = deskContact(deskForContext(inquiryType, pageDesk));
   const [preferredContact, setPreferredContact] = useState<"WhatsApp" | "Phone" | "Email">("WhatsApp");
   const [message, setMessage] = useState(
-    subject ? `Enquiry regarding: ${subject}` : ""
+    initialMessage || (subject ? `Enquiry regarding: ${subject}` : ""),
   );
+  const [syncedInitialMessage, setSyncedInitialMessage] = useState(initialMessage);
+  if (initialMessage !== syncedInitialMessage) {
+    setSyncedInitialMessage(initialMessage);
+    if (initialMessage && !message) {
+      setMessage(initialMessage);
+    }
+  }
   const [showViewing, setShowViewing] = useState(defaultViewingPicker);
   const [viewingDate, setViewingDate] = useState("");
   const [viewingTimeGst, setViewingTimeGst] = useState(GST_SLOTS[1]);
@@ -115,6 +135,7 @@ export function EnquiryForm({
   const [started, setStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [invalidField, setInvalidField] = useState<"name" | "phone" | "email" | null>(null);
   const [result, setResult] = useState<{
     enquiryId: string;
     submittedAtGst?: string;
@@ -131,18 +152,25 @@ export function EnquiryForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setInvalidField(null);
 
     if (name.trim().length < 2) {
+      setInvalidField("name");
       setError("Please enter your full name.");
+      nameRef.current?.focus();
       return;
     }
     const phoneDigits = phone.replace(/\D/g, "");
     if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setInvalidField("phone");
       setError("Please enter a valid phone or WhatsApp number (at least 7 digits).");
+      phoneRef.current?.focus();
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+      setInvalidField("email");
       setError("Please enter a valid email address.");
+      emailRef.current?.focus();
       return;
     }
 
@@ -171,7 +199,7 @@ export function EnquiryForm({
           pageUrl: typeof window !== "undefined" ? window.location.pathname : "/",
           attribution,
           companyWebsite,
-          formLoadedAt,
+          formLoadedAt: formLoadedAtRef.current,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -184,11 +212,11 @@ export function EnquiryForm({
       if (!res.ok || !data.ok) {
         setError(
           data.error ||
-            `We could not submit right now. Message us directly on WhatsApp at ${desk.phone}.`
+            `We could not submit right now. Message us directly on WhatsApp at ${desk.phone}.`,
         );
       } else {
         setResult({
-          enquiryId: data.enquiryId || "SWK-LOGGED",
+          enquiryId: data.enquiryId || "Logged",
           submittedAtGst: data.submittedAtGst,
           primaryAgent: data.routing?.primaryAgent || agentName,
         });
@@ -199,7 +227,7 @@ export function EnquiryForm({
       }
     } catch {
       setError(
-        `Connection error. Please reach us directly on WhatsApp at ${desk.phone} or ${SITE.email}.`
+        `Connection error. Please reach us directly on WhatsApp at ${desk.phone} or ${SITE.email}.`,
       );
     } finally {
       setSubmitting(false);
@@ -207,13 +235,15 @@ export function EnquiryForm({
   };
 
   const waFallback = `${desk.whatsappUrl}?text=${encodeURIComponent(
-    `Hello SWK Properties, I am enquiring about ${propertyTitle || subject || community || "Dubai property advisory"}.`
+    `Hello SWK Properties, I am enquiring about ${propertyTitle || subject || community || "Dubai property advisory"}.`,
   )}`;
+
+  const errorId = `${uid}-error`;
 
   if (result) {
     return (
       <div
-        className={`rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] p-6 sm:p-8 ${className}`}
+        className={`rounded-2xl border border-white/80 bg-white/92 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] p-6 sm:p-8 ${className}`}
       >
         <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0e1925] text-[#60c6f4]">
           <CheckCircle2 className="h-5 w-5" />
@@ -223,8 +253,8 @@ export function EnquiryForm({
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-[#4a5768]">
           Reference <strong className="font-mono text-[#0e1925]">{result.enquiryId}</strong>
-          {result.primaryAgent ? ` has been routed to ${result.primaryAgent}` : " has been logged"}
-          {result.submittedAtGst ? ` (${result.submittedAtGst})` : ""}. Expect a clear response within one Dubai business day.
+          {result.primaryAgent ? ` has been assigned to ${result.primaryAgent}` : " has been logged"}
+          {result.submittedAtGst ? ` (${result.submittedAtGst})` : ""}. Expect a reply within 2 hours during Dubai business hours.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -232,6 +262,7 @@ export function EnquiryForm({
             href={waFallback}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { location: "enquiry_success", desk: desk.desk })}
             className="inline-flex items-center gap-2 rounded-full bg-[#0e1925] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#22344a]"
           >
             <WhatsAppIcon className="h-4 w-4 text-[#60c6f4]" />
@@ -257,7 +288,7 @@ export function EnquiryForm({
 
   return (
     <div
-      className={`rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] ${
+      className={`rounded-2xl border border-white/80 bg-white/92 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] ${
         compact ? "p-5 sm:p-6" : "p-6 sm:p-8 md:p-10"
       } ${className}`}
     >
@@ -266,7 +297,7 @@ export function EnquiryForm({
           {heading}
         </h3>
         {subheading ? (
-          <p className="mt-2 text-sm leading-relaxed text-[#687586]">{subheading}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#4a5768]">{subheading}</p>
         ) : null}
       </div>
 
@@ -287,24 +318,30 @@ export function EnquiryForm({
         {/* Name & Phone Row */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={`${uid}-name`} className="mb-1.5 block text-xs font-medium text-[#4a5768]">
+            <label htmlFor={`${uid}-name`} className="mb-1.5 block text-xs font-medium text-[#334155]">
               Full name <span className="text-[#0e1925]">*</span>
             </label>
             <input
+              ref={nameRef}
               id={`${uid}-name`}
               type="text"
               required
               maxLength={120}
+              aria-invalid={invalidField === "name" ? true : undefined}
+              aria-describedby={invalidField === "name" ? errorId : undefined}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (invalidField === "name") setInvalidField(null);
+              }}
               placeholder="Your name"
               autoComplete="name"
-              className="w-full rounded-lg border border-[#cdd7e1] bg-white px-4 py-3 text-sm text-[#0e1925] placeholder:text-[#9ba7b4] focus:border-[#0e1925] focus:outline-none"
+              className="w-full rounded-lg border border-[#b9c6d4] bg-white px-4 py-3 text-base sm:text-sm text-[#0e1925] placeholder:text-[#64748b] focus:border-[#0e1925] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor={`${uid}-phone`} className="mb-1.5 block text-xs font-medium text-[#4a5768]">
+            <label htmlFor={`${uid}-phone`} className="mb-1.5 block text-xs font-medium text-[#334155]">
               Phone / WhatsApp <span className="text-[#0e1925]">*</span>
             </label>
             <div className="flex gap-2">
@@ -312,7 +349,7 @@ export function EnquiryForm({
                 aria-label="Country code"
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
-                className="w-[106px] shrink-0 rounded-lg border border-[#cdd7e1] bg-[#f4f8fb] px-2.5 py-3 text-xs font-medium text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
+                className="w-[108px] shrink-0 rounded-lg border border-[#b9c6d4] bg-[#f4f8fb] px-2.5 py-3 text-base sm:text-xs font-medium text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
               >
                 {COUNTRY_CODES.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -321,15 +358,21 @@ export function EnquiryForm({
                 ))}
               </select>
               <input
+                ref={phoneRef}
                 id={`${uid}-phone`}
                 type="tel"
                 required
                 maxLength={32}
+                aria-invalid={invalidField === "phone" ? true : undefined}
+                aria-describedby={invalidField === "phone" ? errorId : undefined}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (invalidField === "phone") setInvalidField(null);
+                }}
                 placeholder="50 000 0000"
                 autoComplete="tel-national"
-                className="min-w-0 flex-1 rounded-lg border border-[#cdd7e1] bg-white px-3.5 py-3 text-sm text-[#0e1925] placeholder:text-[#9ba7b4] focus:border-[#0e1925] focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-[#b9c6d4] bg-white px-3.5 py-3 text-base sm:text-sm text-[#0e1925] placeholder:text-[#64748b] focus:border-[#0e1925] focus:outline-none"
               />
             </div>
           </div>
@@ -338,31 +381,37 @@ export function EnquiryForm({
         {/* Email & Inquiry Type */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={`${uid}-email`} className="mb-1.5 block text-xs font-medium text-[#4a5768]">
+            <label htmlFor={`${uid}-email`} className="mb-1.5 block text-xs font-medium text-[#334155]">
               Email address <span className="text-[#0e1925]">*</span>
             </label>
             <input
+              ref={emailRef}
               id={`${uid}-email`}
               type="email"
               required
               maxLength={254}
+              aria-invalid={invalidField === "email" ? true : undefined}
+              aria-describedby={invalidField === "email" ? errorId : undefined}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (invalidField === "email") setInvalidField(null);
+              }}
               placeholder="name@domain.com"
               autoComplete="email"
-              className="w-full rounded-lg border border-[#cdd7e1] bg-white px-4 py-3 text-sm text-[#0e1925] placeholder:text-[#9ba7b4] focus:border-[#0e1925] focus:outline-none"
+              className="w-full rounded-lg border border-[#b9c6d4] bg-white px-4 py-3 text-base sm:text-sm text-[#0e1925] placeholder:text-[#64748b] focus:border-[#0e1925] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor={`${uid}-type`} className="mb-1.5 block text-xs font-medium text-[#4a5768]">
-              Inquiry type
+            <label htmlFor={`${uid}-type`} className="mb-1.5 block text-xs font-medium text-[#334155]">
+              Topic
             </label>
             <select
               id={`${uid}-type`}
               value={inquiryType}
               onChange={(e) => setInquiryType(e.target.value as EnquiryContextType)}
-              className="w-full rounded-lg border border-[#cdd7e1] bg-white px-3.5 py-3 text-sm text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
+              className="w-full rounded-lg border border-[#b9c6d4] bg-white px-3.5 py-3 text-base sm:text-sm text-[#0e1925] focus:border-[#0e1925] focus:outline-none"
             >
               {INQUIRY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -375,16 +424,17 @@ export function EnquiryForm({
 
         {/* Preferred Channel + Optional Viewing Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Preferred contact channel">
             {(["WhatsApp", "Phone", "Email"] as const).map((ch) => (
               <button
                 key={ch}
                 type="button"
+                aria-pressed={preferredContact === ch}
                 onClick={() => setPreferredContact(ch)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`min-h-[38px] cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   preferredContact === ch
                     ? "bg-[#0e1925] text-white"
-                    : "border border-black/10 bg-[#f4f8fb] text-[#4a5768] hover:text-[#0e1925]"
+                    : "border border-black/12 bg-[#f4f8fb] text-[#334155] hover:text-[#0e1925]"
                 }`}
               >
                 {ch}
@@ -394,8 +444,9 @@ export function EnquiryForm({
 
           <button
             type="button"
+            aria-expanded={showViewing}
             onClick={() => setShowViewing((v) => !v)}
-            className="cursor-pointer text-xs font-medium text-[#4a5768] underline underline-offset-4 hover:text-[#0e1925]"
+            className="cursor-pointer text-xs font-medium text-[#334155] underline underline-offset-4 hover:text-[#0e1925]"
           >
             {showViewing ? "Hide viewing slot" : "+ Request viewing slot"}
           </button>
@@ -404,27 +455,27 @@ export function EnquiryForm({
         {showViewing ? (
           <div className="grid grid-cols-1 gap-3 rounded-xl border border-black/[0.08] bg-[#f4f8fb] p-4 sm:grid-cols-3">
             <div>
-              <label htmlFor={`${uid}-vdate`} className="mb-1 block text-[11px] font-medium text-[#4a5768]">
+              <label htmlFor={`${uid}-vdate`} className="mb-1 block text-[11px] font-medium text-[#334155]">
                 Preferred date
               </label>
               <input
                 id={`${uid}-vdate`}
                 type="date"
-                min={todayIso}
+                min={todayIso || undefined}
                 value={viewingDate}
                 onChange={(e) => setViewingDate(e.target.value)}
-                className="w-full rounded-lg border border-[#cdd7e1] bg-white px-3 py-2 text-xs text-[#0e1925]"
+                className="w-full rounded-lg border border-[#b9c6d4] bg-white px-3 py-2 text-base sm:text-xs text-[#0e1925]"
               />
             </div>
             <div>
-              <label htmlFor={`${uid}-vtime`} className="mb-1 block text-[11px] font-medium text-[#4a5768]">
+              <label htmlFor={`${uid}-vtime`} className="mb-1 block text-[11px] font-medium text-[#334155]">
                 Time (Dubai GST)
               </label>
               <select
                 id={`${uid}-vtime`}
                 value={viewingTimeGst}
                 onChange={(e) => setViewingTimeGst(e.target.value)}
-                className="w-full rounded-lg border border-[#cdd7e1] bg-white px-3 py-2 text-xs text-[#0e1925]"
+                className="w-full rounded-lg border border-[#b9c6d4] bg-white px-3 py-2 text-base sm:text-xs text-[#0e1925]"
               >
                 {GST_SLOTS.map((slot) => (
                   <option key={slot} value={slot}>
@@ -434,14 +485,14 @@ export function EnquiryForm({
               </select>
             </div>
             <div>
-              <label htmlFor={`${uid}-vmode`} className="mb-1 block text-[11px] font-medium text-[#4a5768]">
+              <label htmlFor={`${uid}-vmode`} className="mb-1 block text-[11px] font-medium text-[#334155]">
                 Format
               </label>
               <select
                 id={`${uid}-vmode`}
                 value={viewingMode}
                 onChange={(e) => setViewingMode(e.target.value)}
-                className="w-full rounded-lg border border-[#cdd7e1] bg-white px-3 py-2 text-xs text-[#0e1925]"
+                className="w-full rounded-lg border border-[#b9c6d4] bg-white px-3 py-2 text-base sm:text-xs text-[#0e1925]"
               >
                 <option value="In-person viewing (Dubai)">In-person (Dubai)</option>
                 <option value="Live video walkthrough">Live video tour</option>
@@ -453,7 +504,7 @@ export function EnquiryForm({
 
         {/* Message */}
         <div>
-          <label htmlFor={`${uid}-msg`} className="mb-1.5 block text-xs font-medium text-[#4a5768]">
+          <label htmlFor={`${uid}-msg`} className="mb-1.5 block text-xs font-medium text-[#334155]">
             Brief or notes
           </label>
           <textarea
@@ -463,12 +514,12 @@ export function EnquiryForm({
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Share target community, budget in AED, bedroom count, or timeline..."
-            className="w-full resize-y rounded-lg border border-[#cdd7e1] bg-white px-4 py-3 text-sm text-[#0e1925] placeholder:text-[#9ba7b4] focus:border-[#0e1925] focus:outline-none"
+            className="w-full resize-y rounded-lg border border-[#b9c6d4] bg-white px-4 py-3 text-base sm:text-sm text-[#0e1925] placeholder:text-[#64748b] focus:border-[#0e1925] focus:outline-none"
           />
         </div>
 
-        {/* Unticked UAE PDPL Marketing Opt-In (Mandatory Separation) */}
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#687586]">
+        {/* Unticked UAE PDPL Marketing Opt-In */}
+        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#4a5768]">
           <input
             type="checkbox"
             checked={marketingConsent}
@@ -476,7 +527,7 @@ export function EnquiryForm({
             className="mt-1 h-4 w-4 shrink-0 accent-[#0e1925]"
           />
           <span>
-            Optional: keep me updated on new Dubai developer launches and market briefings. Submitting this form authorizes SWK Properties LLC to respond to your enquiry under our{" "}
+            Optional: send me new Dubai developer launches and market briefings. Submitting this form lets SWK Properties LLC respond to your enquiry under our{" "}
             <Link href="/privacy" className="text-[#0e1925] underline underline-offset-2">
               UAE PDPL Privacy Policy
             </Link>
@@ -486,6 +537,7 @@ export function EnquiryForm({
 
         {error ? (
           <div
+            id={errorId}
             role="alert"
             className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800"
           >
@@ -506,7 +558,7 @@ export function EnquiryForm({
           </BracketButton>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-[#7a8797]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-[#546272]">
           <span>Prefer direct contact?</span>
           <div className="flex items-center gap-4">
             <a
@@ -514,9 +566,9 @@ export function EnquiryForm({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("whatsapp_click", { location: "enquiry_form", desk: desk.desk })}
-              className="inline-flex items-center gap-1.5 font-medium text-[#0e1925] hover:text-[#2a92ce]"
+              className="inline-flex items-center gap-1.5 font-medium text-[#0e1925] hover:text-[#1c75ab]"
             >
-              <WhatsAppIcon className="h-3.5 w-3.5 text-[#2a92ce]" />
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#1c75ab]" />
               <span>WhatsApp</span>
             </a>
             <a

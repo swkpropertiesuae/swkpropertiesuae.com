@@ -1,13 +1,33 @@
-import { buildMeta, KW } from "@/lib/seo";
+import { buildMeta, KW, breadcrumbLd, webPageLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata = buildMeta({
-  title: "Off-Plan Projects in Dubai & UAE — Payment Plans & New Launches",
+  title: "Dubai & UAE Off-Plan Projects | Payment Plans 2026",
   description:
-    "Compare premier off-plan launches from Nakheel, Binghatti, Emaar, DAMAC, Azizi, Tarrad, Sobha, Aldar and more. Escrow-registered projects, payment plans, and Oqood guidance from RERA-licensed SWK Properties (ORN 51517).",
+    "Compare Dubai off-plan launches from Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz & Azizi — 0% buyer fee and RERA escrow checks.",
   path: "/off-plan",
   keywords: KW.offPlan,
 });
 
 export default function OffPlanLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Off-Plan Projects", path: "/off-plan" },
+          ]),
+          webPageLd({
+            name: "Dubai & UAE Off-Plan Projects",
+            description:
+              "Direct developer off-plan launches across Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz, and Azizi with 0% buyer fee.",
+            path: "/off-plan",
+            type: "CollectionPage",
+          }),
+        ]}
+      />
+      {children}
+    </>
+  );
 }

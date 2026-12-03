@@ -1,4 +1,4 @@
-// Military-grade Edge WAF, Rate Limiter, Safe Redirects & Media Gateway in front of OpenNext.
+// Edge WAF, rate limiting, canonical redirects and media streaming in front of OpenNext.
 import nextWorker from "../.open-next/worker.js";
 export * from "../.open-next/worker.js";
 
@@ -44,37 +44,14 @@ function generateCspNonce() {
   return btoa(binary);
 }
 
-function buildStrictHtmlCsp(nonce) {
-  return [
-    "default-src 'self'",
-    `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https://www.googletagmanager.com https://www.google-analytics.com`,
-    "script-src-attr 'none'",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
-    "font-src 'self' data:",
-    "media-src 'self' blob:",
-    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
-    "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com https://www.googletagmanager.com",
-    "frame-ancestors 'none'",
-    "base-uri 'self'",
-    "form-action 'self' https://wa.me mailto:",
-    "object-src 'none'",
-    "worker-src 'self'",
-    "manifest-src 'self'",
-    "upgrade-insecure-requests",
-  ].join("; ");
-}
-
-const STATIC_ASSET_CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
+const SHARED_CSP_TAIL = [
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com",
   "font-src 'self' data:",
   "media-src 'self' blob:",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
-  "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com https://www.googletagmanager.com",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com https://www.googletagmanager.com https://www.youtube-nocookie.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://wa.me mailto:",
@@ -82,6 +59,20 @@ const STATIC_ASSET_CSP = [
   "worker-src 'self'",
   "manifest-src 'self'",
   "upgrade-insecure-requests",
+];
+
+function buildStrictHtmlCsp(nonce) {
+  return [
+    "default-src 'self'",
+    `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https://www.googletagmanager.com https://www.google-analytics.com`,
+    ...SHARED_CSP_TAIL,
+  ].join("; ");
+}
+
+const STATIC_ASSET_CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  ...SHARED_CSP_TAIL,
 ].join("; ");
 
 const SECURITY_HEADERS = [
@@ -91,7 +82,7 @@ const SECURITY_HEADERS = [
   ["Referrer-Policy", "strict-origin-when-cross-origin"],
   [
     "Permissions-Policy",
-    "accelerometer=(), autoplay=(self), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()",
+    'accelerometer=(), autoplay=(self "https://www.youtube-nocookie.com"), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self "https://maps.google.com" "https://www.google.com" "https://www.youtube-nocookie.com"), geolocation=(), gyroscope=(), hid=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()',
   ],
   ["Cross-Origin-Opener-Policy", "same-origin"],
   ["Cross-Origin-Resource-Policy", "same-origin"],

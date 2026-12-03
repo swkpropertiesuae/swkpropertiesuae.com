@@ -12,7 +12,7 @@ import { EnquiryForm } from "@/components/site/enquiry-form";
 import { Faq } from "@/components/site/faq";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
 import { ListingDisclaimer } from "@/components/site/listing-disclaimer";
 
 export function generateStaticParams() {
@@ -36,10 +36,10 @@ export async function generateMetadata({
     });
   }
   return buildMeta({
-    title: `Off-Plan Projects in ${area.name} (${area.projects.length} Launches)`,
-    description: `${area.projects.length} off-plan projects in ${area.name} from ${area.developers
+    title: `Off-Plan Projects in ${area.name}`,
+    description: `Compare ${area.projects.length} off-plan launches in ${area.name} from ${area.developers
       .slice(0, 3)
-      .join(", ")}. Compare payment plans and handover with SWK Properties, RERA ORN ${SITE.orn}.`,
+      .join(", ")}. Payment plans & 0% buyer fee via SWK (ORN ${SITE.orn}).`,
     path: `/off-plan/in/${area.slug}`,
     image: area.projects[0]?.image,
     keywords: [
@@ -61,21 +61,26 @@ export default async function OffPlanAreaPage({
 
   const primaryEmirate = area.projects[0]?.emirate ?? "Dubai";
   const isDubaiArea = primaryEmirate === "Dubai";
+  const authorityLabel = isDubaiArea
+    ? "RERA escrow"
+    : primaryEmirate === "Abu Dhabi"
+      ? "Abu Dhabi DMT / ADM escrow"
+      : `${primaryEmirate} land-authority escrow`;
 
   const areaFaqs = [
     {
       q: `How many off-plan projects in ${area.name} does SWK track?`,
-      a: `SWK Properties tracks ${area.projects.length} off-plan launches in ${area.name} from ${area.developers.length} developer${area.developers.length > 1 ? "s" : ""}: ${area.developers.join(", ")}. All prices, availability, and payment terms depend on the respective developer and current market conditions.`,
+      a: `SWK Properties tracks ${area.projects.length} off-plan launches in ${area.name} from ${area.developers.length} developer${area.developers.length > 1 ? "s" : ""}: ${area.developers.join(", ")}. Prices, stock, and payment plans depend on the developer and current release phase.`,
     },
     {
       q: `Do I pay commission or trustee fees when buying off-plan in ${area.name}?`,
       a: isDubaiArea
         ? "On primary developer sales, buyer brokerage commission is 0% (developer-paid). Buyers pay 4% DLD Oqood registration plus approximately AED 4,000–5,500 in developer admin fees. On off-plan purchases, no mortgage registration fees and no trustee fees apply."
-        : `On primary developer sales in ${primaryEmirate}, buyer brokerage commission is 0% (developer-paid). Buyers pay the applicable ${primaryEmirate} land-authority registration fee plus approximately AED 4,000–5,500 in developer admin fees, with no mortgage registration or trustee fees on off-plan bookings.`,
+        : `On primary developer sales in ${primaryEmirate}, buyer brokerage commission is 0% (developer-paid). Buyers pay the applicable ${primaryEmirate} land-authority registration fee plus approximately AED 4,000–5,500 in developer admin fees, with no mortgage registration or trustee fees at booking.`,
     },
     {
       q: `Can foreign buyers purchase off-plan in ${area.name}?`,
-      a: `Foreign nationals can acquire freehold property in designated UAE freehold zones. SWK confirms title status and official ${isDubaiArea ? "RERA" : primaryEmirate} escrow registration before any booking.`,
+      a: `Foreign nationals can acquire freehold property in designated UAE freehold zones. SWK confirms title status and official ${authorityLabel} registration before any booking.`,
     },
   ];
 
@@ -90,7 +95,7 @@ export default async function OffPlanAreaPage({
           ]),
           itemListLd(
             `Off-plan projects in ${area.name}`,
-            area.projects.map((p) => ({ name: p.name, path: `/off-plan/${p.slug}` }))
+            area.projects.map((p) => ({ name: p.name, path: `/off-plan/${p.slug}` })),
           ),
           faqLd(areaFaqs),
         ]}
@@ -100,7 +105,7 @@ export default async function OffPlanAreaPage({
         eyebrow={`${area.projects.length} TRACKED LAUNCHES · ${area.developers.length} DEVELOPERS`}
         title="Off-plan projects in"
         italic={area.name}
-        lead={`Compare active releases in ${area.name} from ${area.developers.join(", ")}—each verified for RERA escrow registration and official payment plans.`}
+        lead={`Compare active releases in ${area.name} from ${area.developers.join(", ")} — verified for ${authorityLabel} registration and official developer payment schedules.`}
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Off-Plan", href: "/off-plan" },
@@ -123,7 +128,7 @@ export default async function OffPlanAreaPage({
               <Link
                 key={p.slug}
                 href={`/off-plan/${p.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/84 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/88 backdrop-blur-xl shadow-[0_16px_44px_rgba(12,56,96,0.08)] transition-all hover:border-black/20 hover:shadow-[0_20px_50px_rgba(14,25,37,0.08)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e4ecf3]">
                   <img
@@ -132,9 +137,6 @@ export default async function OffPlanAreaPage({
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-[#0e1925]">
-                    Architectural Visual
-                  </span>
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
@@ -146,20 +148,20 @@ export default async function OffPlanAreaPage({
                           className="h-6 w-auto max-w-[108px] object-contain"
                         />
                       ) : (
-                        <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7a8797]">
+                        <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#546272]">
                           {p.devName}
                         </span>
                       )}
-                      <span className="text-[11px] text-[#7a8797]">{p.community}</span>
+                      <span className="text-[11px] text-[#546272]">{p.community}</span>
                     </div>
                     <h2 className="mt-3 text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
                       {p.name}
                     </h2>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5d6a7a]">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#475569]">
                       {p.summary || p.blurb}
                     </p>
                   </div>
-                  <div className="mt-5 flex items-center justify-end border-t border-black/[0.06] pt-4 text-xs font-medium text-[#0e1925] group-hover:text-[#2a92ce]">
+                  <div className="mt-5 flex items-center justify-end border-t border-black/[0.06] pt-4 text-xs font-medium text-[#0e1925] group-hover:text-[#1c75ab]">
                     <span>Inspect Launch</span>
                     <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
                   </div>
@@ -198,7 +200,7 @@ export default async function OffPlanAreaPage({
                   <Link
                     key={a.slug}
                     href={`/off-plan/in/${a.slug}`}
-                    className="rounded-full border border-black/10 bg-[#f4f8fb] px-3.5 py-2 text-xs font-medium text-[#0e1925] hover:bg-[#0e1925] hover:text-white transition-colors"
+                    className="rounded-full border border-black/12 bg-[#f4f8fb] px-3.5 py-2 text-xs font-medium text-[#0e1925] hover:bg-[#0e1925] hover:text-white transition-colors"
                   >
                     {a.name} ({a.projects.length})
                   </Link>
@@ -211,13 +213,11 @@ export default async function OffPlanAreaPage({
               context="investment"
               community={area.name}
               heading={`Shortlist ${area.name} launches`}
-              subheading="Receive side-by-side payment schedules, floor plates, and expected handover timelines."
+              subheading="Receive side-by-side payment schedules, floor plans, and expected handover timelines."
             />
           </div>
         </div>
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

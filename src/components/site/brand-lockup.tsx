@@ -1,28 +1,18 @@
 /**
- * SWK Properties brand identity — official 8K brand kit artwork.
+ * SWK Properties brand identity artwork.
  *
- * - BrandIcon:   the SWK skyline-ribbon emblem
+ * - BrandIcon:   the SWK skyline emblem
  * - BrandLockup: horizontal lockup — [Emblem] SWK / PROPERTIES
  *
- * Palette (SWK Brand Specs): Deep Navy #0E1925 · Midnight Slate #162436 ·
+ * Palette: Deep Navy #0E1925 · Midnight Slate #162436 ·
  * Cerulean Blue #2A92CE · Sky Blue #60C6F4 · Ice #D8F1FD · White #FFFFFF.
- *
- * Tones:
- * - light: full-colour artwork for white / ice surfaces
- * - dark:  metallic artwork for navy / dark surfaces
- * - white / black: pure-vector monochrome emblem (knockouts, tiny sizes)
- *
- * Sizes are expressed in `em`, so a Tailwind font-size class on the lockup
- * (e.g. `text-[14px] xl:text-[16px]`) scales the whole mark proportionally.
  */
 
-export type BrandTone = "light" | "dark" | "white" | "black";
+export type BrandTone = "light" | "dark";
 
 const ICON_SRC: Record<BrandTone, { src: string; w: number; h: number }> = {
   light: { src: "/brand/swk-icon-light.webp", w: 320, h: 317 },
   dark: { src: "/brand/swk-icon-dark.webp", w: 320, h: 318 },
-  white: { src: "/brand/swk-icon-mono-white.svg", w: 1024, h: 1024 },
-  black: { src: "/brand/swk-icon-mono-navy.svg", w: 1024, h: 1024 },
 };
 
 type IconProps = {
@@ -47,15 +37,16 @@ export function BrandIcon({ tone = "light", className = "h-8 w-auto" }: IconProp
 }
 
 type LockupProps = {
-  tone?: "light" | "dark" | "white";
+  tone?: BrandTone;
   className?: string;
   priority?: boolean;
-  /** Enables a liquid-glass specular shine sweep & spire glint across the skyline icon. */
-  shine?: boolean;
 };
 
-export function BrandLockup({ tone = "light", className = "", priority = false, shine = false }: LockupProps) {
-  const src = tone === "light" ? "/brand/swk-logo-horizontal-light.webp" : "/brand/swk-logo-horizontal-dark.webp";
+export function BrandLockup({ tone = "light", className = "", priority = false }: LockupProps) {
+  const src =
+    tone === "light"
+      ? "/brand/swk-logo-horizontal-light.webp"
+      : "/brand/swk-logo-horizontal-dark.webp";
 
   return (
     <span className={`relative inline-flex items-center leading-none select-none ${className}`}>
@@ -68,36 +59,8 @@ export function BrandLockup({ tone = "light", className = "", priority = false, 
         draggable={false}
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? "eager" : undefined}
-        className={`block h-[3.6em] w-auto max-w-none transition-[filter] duration-300 ${
-          shine ? "swk-icon-gloss-img" : ""
-        }`}
+        className="block h-[3.6em] w-auto max-w-none"
       />
-      {shine ? (
-        <>
-          <span
-            aria-hidden="true"
-            className="swk-icon-gloss-mask"
-            style={{
-              WebkitMaskImage: `url(${src})`,
-              maskImage: `url(${src})`,
-            }}
-          />
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="swk-icon-glint"
-            fill="none"
-          >
-            <path
-              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
-              fill="#FFFFFF"
-              stroke="#60C6F4"
-              strokeWidth="1.2"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </>
-      ) : null}
     </span>
   );
 }

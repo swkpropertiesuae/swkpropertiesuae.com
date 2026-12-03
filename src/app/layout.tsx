@@ -7,7 +7,6 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { FloatingChrome } from "@/components/site/floating-chrome";
 import { TrendingProjectPopups } from "@/components/site/trending-project-popups";
-import { AvenloPreloader } from "@/components/avenlo/preloader";
 import { ShaderBackground } from "@/components/ui/shader-background";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics } from "@/components/seo/analytics";
@@ -15,7 +14,6 @@ import { GA_ID, GTM_ID, USE_DIRECT_GA } from "@/lib/analytics-config";
 import { KEYWORDS, OG_DEFAULT, languageAlternates, organizationLd, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/swk";
 
-// Brand spec — Digital UI typography: Inter (Segoe UI / Helvetica Neue fallbacks).
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -45,8 +43,8 @@ export const metadata: Metadata = {
     template: "%s | SWK Properties",
   },
   description:
-    "SWK Properties LLC (RERA ORN 51517): Dubai real estate brokerage on Sheikh Zayed Road for off-plan launches, ready homes, leasing and property management.",
-  keywords: KEYWORDS.home,
+    "SWK Properties LLC (RERA ORN 51517): Dubai brokerage on Sheikh Zayed Road for Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz & Azizi launches and ready homes.",
+  keywords: [...KEYWORDS.home],
   alternates: {
     canonical: SITE.url,
     languages: languageAlternates("/"),
@@ -84,17 +82,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.svg?v=11", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=11", sizes: "any" },
-      { url: "/favicon-16x16.png?v=11", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png?v=11", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-48x48.png?v=11", sizes: "48x48", type: "image/png" },
-      { url: "/favicon-96x96.png?v=11", sizes: "96x96", type: "image/png" },
-      { url: "/android-chrome-192x192.png?v=11", sizes: "192x192", type: "image/png" },
-      { url: "/android-chrome-512x512.png?v=11", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=11", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/favicon.ico?v=11"],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico"],
   },
   openGraph: {
     type: "website",
@@ -103,7 +101,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: "SWK Properties | RERA-Licensed Dubai Real Estate Broker",
     description:
-      "Verified off-plan developer launches, DLD Trakheesi-permitted secondary properties, and Ejari leasing from Sheikh Zayed Road, Dubai.",
+      "Direct Dubai off-plan launches across Nakheel, Sobha, Emaar, Binghatti, DAMAC, Danube, Imtiaz & Azizi, ready homes, and Ejari leasing from Sheikh Zayed Road.",
     images: [
       {
         url: `${SITE.url}${OG_DEFAULT}`,
@@ -117,21 +115,21 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SWK Properties | RERA-Licensed Dubai Real Estate Broker",
     description:
-      "Off-plan launches, secondary market sales, and leasing across Downtown Dubai, Palm Jumeirah, Dubai Marina & Dubai Hills.",
+      "Off-plan launches, ready Title Deed resales, and Ejari leasing across Downtown Dubai, Palm Jumeirah, Dubai Marina, Dubai Hills & Dubai Islands.",
     images: [`${SITE.url}${OG_DEFAULT}`],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="overflow-x-clip">
+    <html lang="en" data-scroll-behavior="smooth" className="overflow-x-clip">
       <head>
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         <link rel="alternate" type="text/plain" title="LLMs Full Corpus" href="/llms-full.txt" />
         <meta name="geo.region" content="AE-DU" />
         <meta name="geo.placename" content="Dubai, United Arab Emirates" />
-        <meta name="geo.position" content="25.213925;55.277978" />
-        <meta name="ICBM" content="25.213925, 55.277978" />
+        <meta name="geo.position" content={`${SITE.geo.lat};${SITE.geo.lng}`} />
+        <meta name="ICBM" content={`${SITE.geo.lat}, ${SITE.geo.lng}`} />
       </head>
       <body
         className={`${inter.variable} ${geistMono.variable} min-h-screen overflow-x-clip bg-transparent text-[#0e1925] antialiased selection:bg-[#0e1925] selection:text-[#60c6f4]`}
@@ -141,6 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="/scripts/consent-init.js"
           strategy="beforeInteractive"
           data-ga-id={USE_DIRECT_GA ? GA_ID : undefined}
+          data-gtm-id={GTM_ID || undefined}
         />
         {GTM_ID ? (
           <Script
@@ -155,7 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             strategy="afterInteractive"
           />
         ) : null}
-        {/* Global 21st.dev Mesh Drift WebGL Wave Canvas — Active Across Every Route */}
+
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 h-full w-full overflow-hidden"
@@ -168,11 +167,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="relative z-10 flex min-h-screen flex-col">
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:rounded-full focus:bg-[#0e1925] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[140] focus:rounded-full focus:bg-[#0e1925] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
             >
               Skip to main content
             </a>
-            <AvenloPreloader />
             <SiteHeader />
             <main id="main-content" className="min-h-[70vh] flex-1">
               {children}

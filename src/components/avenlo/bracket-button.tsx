@@ -173,7 +173,8 @@ export function BracketButton({
       onClick={onClick}
       aria-label={ariaLabel}
       className={cn(
-        "group/brk relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium uppercase whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e1925]",
+        "group/brk relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium uppercase whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4",
+        variant === "light" ? "focus-visible:outline-[#0e1925]" : "focus-visible:outline-[#60c6f4]",
         SIZE_CLASSES[size],
         SURFACE_CLASSES[variant],
         fullWidth && "w-full",

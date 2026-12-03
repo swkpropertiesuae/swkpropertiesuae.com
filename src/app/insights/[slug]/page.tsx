@@ -6,13 +6,28 @@ import { Check, ExternalLink } from "lucide-react";
 import { blogArticles, getBlogArticle } from "@/lib/blog";
 import { listings } from "@/lib/listings";
 import { team } from "@/lib/swk";
-import { buildMetadata, articleSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, articleLd, faqLd, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PropertyCard } from "@/components/site/property-card";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { Faq } from "@/components/site/faq";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+
+const GENERIC_TOKENS = new Set([
+  "dubai",
+  "abu",
+  "dhabi",
+  "the",
+  "al",
+  "properties",
+  "property",
+  "developments",
+  "real",
+  "realty",
+  "group",
+  "holding",
+]);
 
 export function generateStaticParams() {
   return blogArticles.map((a) => ({ slug: a.slug }));
@@ -62,14 +77,32 @@ export default async function InsightArticlePage({
 
   const needle = `${article.title} ${article.category} ${article.keywords.join(" ")}`.toLowerCase();
   const matchedListings = listings.filter((l) => {
-    const commHit = needle.includes(l.community.toLowerCase()) || needle.includes(l.communitySlug.replace(/-/g, " "));
-    const devHit = needle.includes(l.developer.toLowerCase().split(" ")[0]);
+    const commLower = l.community.toLowerCase();
+    const commSlugText = l.communitySlug.replace(/-/g, " ").toLowerCase();
+    const commHit =
+      commLower !== "dubai" &&
+      commLower.length > 3 &&
+      (needle.includes(commLower) || (commSlugText.length > 3 && needle.includes(commSlugText)));
+
+    const devLower = l.developer.toLowerCase();
+    const devLeadToken = devLower.split(/\s+/)[0] ?? "";
+    const devHit =
+      needle.includes(devLower) ||
+      (devLeadToken.length >= 4 &&
+        devLeadToken !== "dubai" &&
+        !GENERIC_TOKENS.has(devLeadToken) &&
+        needle.includes(devLeadToken));
+
     const purposeHit =
-      (needle.includes("rent") || needle.includes("ejari")) && l.purpose === "rent"
+      (needle.includes("rent") || needle.includes("ejari") || needle.includes("landlord")) &&
+      l.purpose === "rent"
         ? true
-        : (needle.includes("off-plan") || needle.includes("launch")) && l.purpose === "off-plan";
+        : (needle.includes("off-plan") || needle.includes("off plan") || needle.includes("launch")) &&
+            l.purpose === "off-plan";
+
     return commHit || devHit || purposeHit;
   });
+
   const relatedListings = (matchedListings.length >= 3 ? matchedListings : [...matchedListings, ...listings])
     .filter((item, idx, arr) => arr.findIndex((x) => x.slug === item.slug) === idx)
     .slice(0, 3);
@@ -77,28 +110,44 @@ export default async function InsightArticlePage({
   const safeSources = article.sources.filter((src) => /^https?:\/\//i.test(src.url));
   const showDistinctBody = article.content.trim() !== article.directAnswer.trim();
 
+  const wordCount = [
+    article.directAnswer,
+    article.content,
+    ...article.sections.map((s) => `${s.title} ${s.text}`),
+  ]
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
   return (
     <div className="bg-transparent">
       <JsonLd
         id="ld-article"
-        data={articleSchema({
-          title: article.title,
-          description: article.directAnswer,
-          slug: article.slug,
-          datePublished: article.date,
-          dateModified: article.updatedAt,
-          image: article.image,
-          authorName: article.author.name,
-        })}
-      />
-      {article.faqs.length > 0 ? <JsonLd id="ld-article-faq" data={faqSchema(article.faqs)} /> : null}
-      <JsonLd
-        id="ld-article-breadcrumb"
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Insights", path: "/insights" },
-          { name: article.title, path: `/insights/${article.slug}` },
-        ])}
+        data={[
+          articleLd({
+            schemaType: "BlogPosting",
+            title: article.title,
+            description: article.directAnswer,
+            slug: article.slug,
+            datePublished: article.date,
+            dateModified: article.updatedAt,
+            image: article.image,
+            category: article.category,
+            authorName: article.author.name,
+            authorRole: article.author.role,
+            authorSlug: authorInTeam ? article.author.slug : undefined,
+            reviewerName: article.reviewer.name,
+            keywords: article.keywords,
+            wordCount,
+          }),
+          ...(article.faqs.length > 0 ? [faqLd(article.faqs)] : []),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/insights" },
+            { name: article.title, path: `/insights/${article.slug}` },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
@@ -108,7 +157,7 @@ export default async function InsightArticlePage({
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Insights", href: "/insights" },
-          { label: article.category },
+          { label: article.title },
         ]}
         meta={
           <>
@@ -121,7 +170,7 @@ export default async function InsightArticlePage({
             {authorInTeam ? (
               <Link
                 href={`/agents/${article.author.slug}`}
-                className="font-medium text-[#0e1925] underline underline-offset-4"
+                className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#156ea1]"
               >
                 {article.author.name}
               </Link>
@@ -132,8 +181,8 @@ export default async function InsightArticlePage({
         }
       />
 
-      {/* Avenlo Single-Column Frosted Glass Editorial Reading Flow */}
-      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/86 px-6 py-10 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-10">
+      {/* Single-Column Frosted Glass Editorial Reading Flow */}
+      <article className="mx-auto my-12 max-w-3xl rounded-3xl border border-white/80 bg-white/90 px-6 py-10 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-10">
         <div className="overflow-hidden rounded-2xl bg-[#eef4f9]">
           <img
             src={article.image}
@@ -143,15 +192,17 @@ export default async function InsightArticlePage({
         </div>
 
         {/* Direct Summary Callout (AEO/GEO Speakable Direct Answer) */}
-        <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1c75ab]">
+        <div className="rounded-2xl border border-[#0e1925]/10 bg-[#f4f8fb] p-6 sm:p-8">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#156ea1]">
             KEY SUMMARY · DIRECT ANSWER
           </p>
-          <p data-speakable className="mt-3 text-[16px] leading-[1.7] text-[#0e1925]">{article.directAnswer}</p>
+          <p data-speakable className="mt-3 text-[16px] leading-[1.7] text-[#0e1925]">
+            {article.directAnswer}
+          </p>
         </div>
 
         {showDistinctBody ? (
-          <p className="text-[17px] leading-[1.75] text-[#44515f]">{article.content}</p>
+          <p className="text-[17px] leading-[1.75] text-[#3a4756]">{article.content}</p>
         ) : null}
 
         {/* Long-Form Sections */}
@@ -160,20 +211,20 @@ export default async function InsightArticlePage({
             <h2 className="text-2xl sm:text-[30px] font-medium tracking-[-0.03em] text-[#0e1925]">
               {sec.title}
             </h2>
-            <p className="text-[16px] leading-[1.75] text-[#44515f]">{sec.text}</p>
+            <p className="text-[16px] leading-[1.75] text-[#3a4756]">{sec.text}</p>
           </section>
         ))}
 
         {/* Key Takeaways */}
         {article.keyTakeaways.length > 0 ? (
-          <div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl shadow-[0_14px_40px_rgba(12,56,96,0.08)] p-6 sm:p-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7a8797]">
+          <div className="rounded-2xl border border-[#0e1925]/10 bg-[#f4f8fb] p-6 sm:p-8">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#526071]">
               TAKEAWAYS
-            </p>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm text-[#0e1925]">
               {article.keyTakeaways.map((kt) => (
                 <li key={kt} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2a92ce]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#156ea1]" aria-hidden="true" />
                   <span>{kt}</span>
                 </li>
               ))}
@@ -183,8 +234,8 @@ export default async function InsightArticlePage({
 
         {/* Sources */}
         {safeSources.length > 0 ? (
-          <div className="border-t border-black/[0.08] pt-6 text-xs text-[#687586]">
-            <p className="font-medium uppercase tracking-[0.18em] text-[#7a8797]">
+          <div className="border-t border-black/[0.08] pt-6 text-xs text-[#475569]">
+            <p className="font-semibold uppercase tracking-[0.18em] text-[#526071]">
               Official References
             </p>
             <ul className="mt-3 space-y-1.5">
@@ -194,10 +245,10 @@ export default async function InsightArticlePage({
                     href={src.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#0e1925] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[#0e1925] hover:text-[#156ea1] hover:underline"
                   >
                     <span>{src.title}</span>
-                    <ExternalLink className="h-3 w-3" />
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </li>
               ))}
@@ -220,7 +271,7 @@ export default async function InsightArticlePage({
       <section className="mx-auto max-w-[1260px] px-4 py-16 sm:px-8">
         <SectionEyebrow>ON OUR BOOKS</SectionEyebrow>
         <SplitHeading
-          primary="Selected Dubai"
+          primary="Related Dubai"
           muted="residences"
           size="md"
           inline
@@ -238,11 +289,9 @@ export default async function InsightArticlePage({
           context="advisory"
           subject={article.title}
           heading="Discuss this briefing with our desk"
-          subheading="Request building comparables or a bespoke cost sheet."
+          subheading="Request recent DLD comparables or an itemized AED cost breakdown for a specific building."
         />
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

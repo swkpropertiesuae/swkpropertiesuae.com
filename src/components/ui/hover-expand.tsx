@@ -108,7 +108,9 @@ export function HoverExpand({
       aria-label="Expandable Dubai advisory panels"
       className={cn(
         "flex w-full gap-2.5 sm:gap-3",
-        isHorizontal ? "h-[440px] flex-row" : "h-[590px] sm:h-[540px] flex-col",
+        orientation === "horizontal"
+          ? "h-[590px] flex-col md:h-[440px] md:flex-row"
+          : "h-[590px] sm:h-[540px] flex-col",
         className
       )}
       role="group"
@@ -131,7 +133,9 @@ export function HoverExpand({
             aria-label={item.title}
             className={cn(
               "relative min-h-0 flex-1 overflow-hidden rounded-2xl border bg-[#101c2b] text-left transition-colors",
-              isHorizontal ? "min-w-[64px]" : "min-h-[56px] w-full",
+              orientation === "horizontal"
+                ? "min-h-[56px] w-full md:min-h-0 md:w-auto md:min-w-[64px]"
+                : "min-h-[56px] w-full",
               isActive ? "border-[#60c6f4]/60" : "border-white/15"
             )}
             initial={false}

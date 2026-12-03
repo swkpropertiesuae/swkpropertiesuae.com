@@ -14,13 +14,6 @@ const TRACKER_INVENTORY = [
     retention: "Until changed or cleared",
   },
   {
-    name: "swk_intro_seen",
-    category: "Essential",
-    storage: "sessionStorage",
-    purpose: "Prevents the brief architectural page-load reveal from repeating during the same browser session.",
-    retention: "Current browser tab session",
-  },
-  {
     name: "swk_currency, swk_area_unit",
     category: "Preferences",
     storage: "localStorage",
@@ -49,10 +42,10 @@ const TRACKER_INVENTORY = [
     retention: "Up to 13 months (per Google)",
   },
   {
-    name: "Google Maps embeds",
+    name: "Google Maps & YouTube (nocookie) embeds",
     category: "Third-party",
     storage: "Third-party cookies",
-    purpose: "Displays Dubai office, community, and property locations when a map iframe loads.",
+    purpose: "Loads interactive maps on location sections and privacy-enhanced 3D walkthrough videos only after you click play.",
     retention: "Per Google's policy",
   },
 ];
@@ -107,27 +100,31 @@ export default function CookieSettingsPage() {
 
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-8 space-y-12">
         {/* Interactive Consent Panel */}
-        <section className="rounded-2xl border border-white/80 bg-white/86 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] p-6 sm:p-8 space-y-6">
+        <section className="rounded-2xl border border-white/85 bg-white/92 backdrop-blur-xl shadow-[0_18px_48px_rgba(12,56,96,0.09)] p-6 sm:p-8 space-y-6">
+          <h2 className="text-xl font-medium tracking-[-0.025em] text-[#0e1925]">
+            Consent Categories
+          </h2>
+
           <div className="flex items-start justify-between gap-4 border-b border-black/[0.08] pb-5">
             <div>
-              <h2 className="text-base font-medium text-[#0e1925]">
+              <h3 className="text-base font-medium text-[#0e1925]">
                 1. Strictly Necessary &amp; Security Storage
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                 Required for form spam protection, duplicate-submission prevention, and saving your privacy consent choice.
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-[#0e1925] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#60c6f4]">
+            <span className="shrink-0 rounded-full bg-[#0e1925] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#7ad1f7]">
               Always Active
             </span>
           </div>
 
           <div className="flex items-start justify-between gap-4 border-b border-black/[0.08] pb-5">
             <div>
-              <h2 className="text-base font-medium text-[#0e1925]">
+              <h3 className="text-base font-medium text-[#0e1925]">
                 2. Functional Preferences (Currency, sq ft/sq m &amp; Shortlist)
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                 Remembers your preferred reference currency, area unit, saved searches, and shortlisted residences.
               </p>
             </div>
@@ -142,10 +139,10 @@ export default function CookieSettingsPage() {
 
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-medium text-[#0e1925]">
+              <h3 className="text-base font-medium text-[#0e1925]">
                 3. Analytics &amp; Enquiry Attribution (Google Consent Mode v2)
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5d6a7a]">
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                 Measures anonymous search, calculator, and UTM performance without sharing personal contact details.
               </p>
             </div>
@@ -176,15 +173,17 @@ export default function CookieSettingsPage() {
             <button
               type="button"
               onClick={() => persist(false, false)}
-              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#4a5768] hover:text-[#0e1925]"
+              className="cursor-pointer rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#3a4756] hover:text-[#0e1925]"
             >
               Essential Only
             </button>
-            {savedToast ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2a92ce]">
-                <Check className="h-4 w-4" /> Preferences saved
-              </span>
-            ) : null}
+            <span role="status" aria-live="polite" className="min-h-[1.25rem] inline-flex items-center">
+              {savedToast ? (
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#156ea1]">
+                  <Check className="h-4 w-4" aria-hidden="true" /> Preferences saved
+                </span>
+              ) : null}
+            </span>
           </div>
         </section>
 
@@ -193,18 +192,18 @@ export default function CookieSettingsPage() {
           <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0e1925]">
             Complete Cookie &amp; Browser Storage Inventory
           </h2>
-          <div className="overflow-x-auto rounded-2xl border border-black/[0.08]">
+          <div className="overflow-x-auto rounded-2xl border border-black/[0.08] bg-white shadow-[0_14px_40px_rgba(12,56,96,0.06)]">
             <table className="w-full text-left text-xs">
               <thead className="bg-[#f4f8fb] text-[#0e1925]">
                 <tr>
-                  <th className="p-4 font-medium">Key / Identifier</th>
-                  <th className="p-4 font-medium">Category</th>
-                  <th className="p-4 font-medium">Mechanism</th>
-                  <th className="p-4 font-medium">Purpose</th>
-                  <th className="p-4 font-medium">Retention</th>
+                  <th scope="col" className="p-4 font-medium">Key / Identifier</th>
+                  <th scope="col" className="p-4 font-medium">Category</th>
+                  <th scope="col" className="p-4 font-medium">Mechanism</th>
+                  <th scope="col" className="p-4 font-medium">Purpose</th>
+                  <th scope="col" className="p-4 font-medium">Retention</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.06] text-[#4a5768]">
+              <tbody className="divide-y divide-black/[0.06] bg-white text-[#3a4756]">
                 {TRACKER_INVENTORY.map((row) => (
                   <tr key={row.name}>
                     <td className="p-4 font-mono text-[#0e1925]">{row.name}</td>

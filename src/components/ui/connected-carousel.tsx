@@ -284,8 +284,9 @@ export function CalendlyCarousel({
       <div
         id={`${uid}-panel`}
         role="tabpanel"
+        aria-labelledby={`${uid}-tab-${activeIndex}`}
         aria-live="polite"
-        className="relative w-full flex items-center justify-center"
+        className="relative w-full flex items-center justify-center min-h-[550px] md:min-h-[440px] lg:min-h-[513px]"
         style={{ height: activeDimensions.height }}
       >
         {VISIBLE_OFFSETS.map((offset) => {
@@ -800,5 +801,5 @@ export function CalendlyCarousel({
   );
 }
 
-export { CalendlyCarousel as ConnectedCarousel };
+export { CalendlyCarousel as AdvisoryCarousel };
 export default CalendlyCarousel;

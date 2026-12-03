@@ -4,15 +4,17 @@ import { ArrowRight } from "lucide-react";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { servicePages } from "@/lib/services";
-import { breadcrumbLd, buildMeta, itemListLd, KEYWORDS } from "@/lib/seo";
+import { breadcrumbLd, buildMeta, itemListLd, KEYWORDS, webPageLd } from "@/lib/seo";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 import { BracketLink } from "@/components/avenlo/bracket-button";
-import { CtaBanner, SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+import { SectionEyebrow, SplitHeading } from "@/components/avenlo/motion";
+
+const PAGE_DESCRIPTION =
+  "Full-cycle Dubai real estate services from SWK Properties (ORN 51517): off-plan launches, ready resales, Ejari leasing, mortgages, and property management.";
 
 export const metadata: Metadata = buildMeta({
-  title: "Dubai Real Estate Services | Off-Plan, Resale & Management",
-  description:
-    "SWK Properties full-cycle UAE real estate services: Off-Plan Advisory, Secondary Sales, Leasing & Ejari, Investment Advisory, Property Management, Mortgages & Legal.",
+  title: "Dubai Real Estate Services | Advisory & Management",
+  description: PAGE_DESCRIPTION,
   path: "/services",
   image: "/img/hero/banner-services.webp",
   keywords: KEYWORDS.services,
@@ -32,6 +34,12 @@ export default function ServicesPage() {
     <div className="bg-transparent">
       <JsonLd
         data={[
+          webPageLd({
+            name: "Dubai Real Estate Services | Advisory & Management",
+            description: PAGE_DESCRIPTION,
+            path: "/services",
+            type: "CollectionPage",
+          }),
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
@@ -47,7 +55,7 @@ export default function ServicesPage() {
         eyebrow="ADVISORY SERVICES · SHEIKH ZAYED ROAD"
         title="Eight desks, one"
         italic="point of contact"
-        lead="Every SWK mandate defines exact scope, process milestones, fee structure, and required DLD paperwork upfront—whether acquiring off-plan, reselling, or letting."
+        lead="Every SWK mandate defines exact scope, process milestones, fee structure, and required DLD paperwork upfront — whether buying off-plan, reselling, or letting."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Services" },
@@ -59,7 +67,7 @@ export default function ServicesPage() {
         }
       />
 
-      {/* Avenlo Dark Numbered 01-08 Interactive List */}
+      {/* Dark Numbered 01-08 Interactive List */}
       <section className="bg-[#0e1925] py-20 sm:py-24 text-white">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -73,7 +81,7 @@ export default function ServicesPage() {
               />
             </div>
             <div className="text-left sm:text-right">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7a8797]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9fb2c5]">
                 DESKS
               </p>
               <p className="mt-1 text-3xl font-medium tracking-[-0.04em] text-white tabular-nums">
@@ -87,32 +95,32 @@ export default function ServicesPage() {
               <Link
                 key={svc.slug}
                 href={`/services/${svc.slug}`}
-                className="group grid grid-cols-1 items-center gap-6 py-8 sm:py-10 md:grid-cols-12 transition-colors hover:bg-white/[0.02]"
+                className="group grid grid-cols-1 items-center gap-6 py-8 sm:py-10 md:grid-cols-12 transition-colors hover:bg-white/[0.03]"
               >
                 <div className="md:col-span-5 flex items-baseline gap-6">
-                  <span className="font-mono text-sm text-[#7a8797]">
+                  <span className="font-mono text-sm text-[#9fb2c5]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#60c6f4]">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#7ad1f7]">
                       {svc.eyebrow}
                     </p>
-                    <h2 className="mt-1 text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white group-hover:text-[#60c6f4] transition-colors">
+                    <h3 className="mt-1 text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-white group-hover:text-[#7ad1f7] transition-colors">
                       {svc.title}
-                    </h2>
+                    </h3>
                   </div>
                 </div>
-                <ul className="md:col-span-5 space-y-1.5 text-sm text-[#9ba7b4]">
+                <ul className="md:col-span-5 space-y-1.5 text-sm text-[#b9c7d6]">
                   {svc.scope.slice(0, 3).map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="text-[#7a8797]">+</span>
+                      <span className="text-[#7ad1f7]" aria-hidden="true">+</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="md:col-span-2 flex md:justify-end">
                   <span className="inline-flex h-14 w-12 items-center justify-center rounded-xl bg-[#162436] text-white transition-colors group-hover:bg-[#60c6f4] group-hover:text-[#0e1925]">
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
@@ -129,7 +137,7 @@ export default function ServicesPage() {
               key={tag}
               className="rounded-full border border-black/10 bg-[#f4f8fb] px-4 py-2 text-xs font-medium text-[#0e1925]"
             >
-              <span className="mr-2 font-mono text-[#7a8797]">0{i + 1}</span>
+              <span className="mr-2 font-mono text-[#526071]">0{i + 1}</span>
               {tag}
             </span>
           ))}
@@ -143,8 +151,6 @@ export default function ServicesPage() {
           />
         </div>
       </section>
-
-      <CtaBanner />
     </div>
   );
 }

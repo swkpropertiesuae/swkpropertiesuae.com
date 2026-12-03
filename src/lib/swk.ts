@@ -2,7 +2,6 @@ import communitiesJson from "@/data/communities.json";
 import teamJson from "@/data/team.json";
 import faqJson from "@/data/faq.json";
 import testimonialsJson from "@/data/testimonials.json";
-import siteUpdatesJson from "@/data/site-updates.json";
 
 export const SITE = {
   name: "SWK Properties",
@@ -36,27 +35,17 @@ export const SITE = {
   hours: {
     weekdays: "Mon–Fri 10:00 AM – 7:00 PM GST",
     saturday: "Sat 10:00 AM – 4:00 PM GST",
+    sunday: "Sun Closed",
     full: "Mon–Fri 10:00–19:00 · Sat 10:00–16:00 GST · Sun closed",
   },
   founded: 2008,
   orn: "51517",
   reraOrn: "51517",
   rera: "RERA ORN 51517",
-  announcement:
-    siteUpdatesJson.announcement ||
-    "18+ Years UAE Experience · Direct Master Developer Access · Nakheel, Emaar, Binghatti, DAMAC, Azizi, Tarrad & More Across the UAE",
-  liveUpdates: siteUpdatesJson,
   geo: {
     lat: 25.213925,
     lng: 55.277978,
   },
-  instagram: "https://www.instagram.com/swk_properties_dubai/",
-  linkedin: "https://www.linkedin.com/company/swk-properties-llc/",
-  facebook: "https://www.facebook.com/p/SWK-Properties-61578332025615/",
-  /**
-   * Official profiles. Empty values are hidden everywhere; fill them in as profiles go live so they
-   * flow into the footer and Organization `sameAs` (entity signals for Google, Bing and AI answers).
-   */
   socials: {
     instagram: "https://www.instagram.com/swk_properties_dubai/",
     linkedin: "https://www.linkedin.com/company/swk-properties-llc/",
@@ -70,13 +59,14 @@ export const SITE = {
     dubizzle: "https://uae.dubizzle.com/property-agencies/s-w-k-properties-300493/",
     topBrokers: "https://top-real-estate-brokers.com/dubai-agency/s-w-k-properties-l-l-c-51517",
   },
-  /** Dubai Economy & Tourism (DET/DED) commercial licence number. Shown in the footer once set. */
   tradeLicense: "",
-  tagline: "Property advisory across Dubai & the UAE",
+  tagline: "Dubai & UAE property brokerage",
 } as const;
 
+export const YEARS_IN_MARKET = Math.max(18, new Date().getUTCFullYear() - SITE.founded);
+
 export const stats = [
-  { label: "Years Advising UAE Buyers & Investors", value: 18, suffix: "+" },
+  { label: "Years Advising UAE Buyers & Investors", value: YEARS_IN_MARKET, suffix: "+" },
   { label: "UAE Emirates Covered", value: 5, suffix: "" },
   { label: "Primary Launch Buyer Fee", value: 0, suffix: "%" },
   { label: "RERA Licensed Brokerage ORN", value: 51517, suffix: "" },
@@ -114,8 +104,6 @@ const TEAM_LANGUAGES: Record<string, string[]> = {
   "mohd-shahid-khan": ["English", "Hindi", "Urdu", "Malayalam", "Arabic"],
 };
 
-const TEAM_ADDON_LANGUAGES: Record<string, string[]> = {};
-
 type RawTeamMember = (typeof teamJson)[number] & {
   phone?: string;
   phoneDisplay?: string;
@@ -132,7 +120,7 @@ export const team = (teamJson as RawTeamMember[]).map((m) => {
     .trim()
     .replace(/\s+/g, "-");
   const primaryLanguages = m.languages ?? TEAM_LANGUAGES[slug] ?? ["English", "Arabic"];
-  const addonLanguages = m.addonLanguages ?? TEAM_ADDON_LANGUAGES[slug] ?? [];
+  const addonLanguages = m.addonLanguages ?? [];
   const allLanguages = [
     ...primaryLanguages,
     ...addonLanguages.map((l) => `${l} (Add-on)`),
@@ -155,33 +143,38 @@ export const team = (teamJson as RawTeamMember[]).map((m) => {
 
 export type Desk = "sales" | "general";
 
-/** Paths whose enquiries belong to the sales desk (off-plan, secondary/resale, handover, mortgages). */
-const SALES_PATH = /^\/(off-plan|buy|developers|calculators|mortgage|services\/(off-plan-advisory|secondary-market|investment-advisory|handover[^/]*|mortgage[^/]*))(\/|$)/;
-const SALES_CONTEXTS = new Set(["buying", "off-plan", "mortgage", "hot-project", "brochure", "selling", "advisory"]);
+const SALES_PATH =
+  /^\/(off-plan|buy|developers|calculators|services\/(off-plan-advisory|secondary-market|investment-advisory|mortgage-assistance))(\/|$)/;
+const SALES_CONTEXTS = new Set([
+  "buying",
+  "off-plan",
+  "investment",
+  "viewing",
+  "mortgage",
+  "hot-project",
+  "brochure",
+  "selling",
+  "advisory",
+  "exit-intent-brief",
+  "saved-search",
+]);
 
-/** Which desk a page path belongs to. Rent, leasing, landlords and general pages use the general desk. */
 export function deskForPath(pathname: string | null | undefined): Desk {
   return pathname && SALES_PATH.test(pathname) ? "sales" : "general";
 }
 
 const GENERAL_CONTEXTS = new Set(["renting", "renting-out", "management", "commercial"]);
 
-/**
- * Which desk an enquiry context (enquiry form `context`) belongs to, or `fallback` when the context
- * does not decide it (e.g. "general", "callback", "property").
- */
 export function deskForContext(context: string | null | undefined, fallback: Desk = "general"): Desk {
   if (context && SALES_CONTEXTS.has(context)) return "sales";
   if (context && GENERAL_CONTEXTS.has(context)) return "general";
   return fallback;
 }
 
-/** Which desk a listing belongs to: sale and off-plan to sales, rentals to general. */
 export function deskForPurpose(purpose: string | null | undefined): Desk {
   return purpose === "rent" ? "general" : "sales";
 }
 
-/** Phone, tel: value and WhatsApp link for a desk. */
 export function deskContact(desk: Desk) {
   return desk === "sales"
     ? {
@@ -202,20 +195,27 @@ export function deskContact(desk: Desk) {
       };
 }
 
-/** Every language the advisory team speaks, English first (drives schema, llms.txt and page copy). */
 export const TEAM_LANGUAGES_ALL: string[] = Array.from(
   new Set(["English", "Arabic", ...team.flatMap((m) => [...m.languages, ...m.addonLanguages])])
 );
 
 const LANGUAGE_CODES: Record<string, string> = {
-  English: "en", Arabic: "ar", Hindi: "hi", Bengali: "bn", Urdu: "ur", Punjabi: "pa", Pashto: "ps",
-  Marathi: "mr", French: "fr", Dutch: "nl", Turkish: "tr", Malayalam: "ml",
+  English: "en",
+  Arabic: "ar",
+  Hindi: "hi",
+  Bengali: "bn",
+  Urdu: "ur",
+  Punjabi: "pa",
+  Pashto: "ps",
+  Marathi: "mr",
+  French: "fr",
+  Dutch: "nl",
+  Turkish: "tr",
+  Malayalam: "ml",
 };
 
-/** ISO 639-1 codes for TEAM_LANGUAGES_ALL (languages without a mapped code are skipped). */
 export const TEAM_LANGUAGE_CODES: string[] = TEAM_LANGUAGES_ALL.map((l) => LANGUAGE_CODES[l]).filter(Boolean);
 
-/** "A, B, C and D" */
 export const teamLanguagesSentence = (sep = ", ", last = " and ") =>
   TEAM_LANGUAGES_ALL.slice(0, -1).join(sep) + last + TEAM_LANGUAGES_ALL[TEAM_LANGUAGES_ALL.length - 1];
 
@@ -230,14 +230,13 @@ export const faqs = faqJson.map((f) => ({
 }));
 
 const COORDS: Record<string, { city: string; code: string; lat: number; lng: number }> = {
-  "South Asia": { city: "South Asia", code: "SA", lat: 23.81, lng: 90.41 },
-  "United Kingdom": { city: "United Kingdom", code: "GB", lat: 51.51, lng: -0.13 },
+  "South Asia": { city: "South Asia", code: "IN / BD", lat: 23.81, lng: 90.41 },
+  "United Kingdom": { city: "United Kingdom", code: "UK", lat: 51.51, lng: -0.13 },
   Mauritius: { city: "Mauritius", code: "MU", lat: -20.16, lng: 57.5 },
   Singapore: { city: "Singapore", code: "SG", lat: 1.35, lng: 103.82 },
   UAE: { city: "UAE", code: "AE", lat: 25.2, lng: 55.27 },
 };
 
-/** 5 international client stories — zero personal names, realistic bespoke non-generic portraits. */
 export const testimonials = testimonialsJson
   .filter((t) => t.approved)
   .map((t, i) => {
@@ -254,8 +253,3 @@ export const testimonials = testimonialsJson
       rating: t.rating,
     };
   });
-
-/** Architectural photography paths (unique per section — zero repetition). */
-export const officeImage = img("about/al-saqr-suite.webp");
-export const skylineImage = img("hero/cta-dubai-banner.webp");
-export const cinematicImage = img("hero/banner-services.webp");

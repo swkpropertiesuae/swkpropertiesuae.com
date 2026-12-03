@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/swk";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AvenloPageHeader } from "@/components/avenlo/page-header";
 
+const PAGE_DESCRIPTION =
+  "Terms & Conditions of SWK Properties LLC (RERA ORN 51517): developer pricing disclosures, off-plan escrow and DLD fees, calculator notices, and Dubai law.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Terms & Conditions and Regulatory Disclosures — SWK Properties",
-  description:
-    "Comprehensive Terms & Conditions of SWK Properties LLC (RERA ORN 51517): developer-dependent property pricing and availability, off-plan escrow and fee rules, UAE mortgage calculator disclaimers, AML/PDPL compliance, and Dubai governing law.",
+  title: "Terms & Conditions | RERA Disclosures",
+  description: PAGE_DESCRIPTION,
   path: "/terms",
 });
 
@@ -19,7 +21,7 @@ const TERMS_SECTIONS = [
   },
   {
     h: "2. All Properties, Availability & Developer-Dependent Pricing (Current Market Conditions)",
-    p: "ALL PROPERTIES, UNITS, FLOOR PLANS, PAYMENT PLANS, PROMOTIONAL OFFERS, LAUNCH ALLOCATIONS, AND PRICES DISPLAYED ON THIS WEBSITE DEPEND STRICTLY ON THE RESPECTIVE MASTER DEVELOPER, PROPERTY OWNER, AND PREVAILING REAL-TIME MARKET CONDITIONS. Developer price lists, unit inventory, bedroom sizes, handover schedules, post-handover terms, and incentives are dynamic and may be revised, repriced, reallocated, suspended, or sold out at any moment without prior notice. Featured starting prices (including Hot Projects such as Azizi Venice Studios, Binghatti Studios, Tarrad Residences, and all other UAE projects) are indicative reference figures only as of publication and do NOT constitute a binding legal offer, reservation, price guarantee, or contract. Final pricing, availability, and payment obligations are confirmed solely in writing via an official developer booking form, Reservation Agreement, Sale & Purchase Agreement (SPA), or signed RERA Form F.",
+    p: "ALL PROPERTIES, UNITS, FLOOR PLANS, PAYMENT PLANS, PROMOTIONAL OFFERS, LAUNCH ALLOCATIONS, AND PRICES DISPLAYED ON THIS WEBSITE DEPEND STRICTLY ON THE RESPECTIVE MASTER DEVELOPER, PROPERTY OWNER, AND PREVAILING REAL-TIME MARKET CONDITIONS. Developer price lists, unit inventory, bedroom sizes, handover schedules, post-handover terms, and incentives are dynamic and may be revised, repriced, reallocated, suspended, or sold out at any moment without prior notice. Featured starting prices across Nakheel, Sobha Realty, Emaar, Binghatti, DAMAC, Danube, Imtiaz, Azizi, and all other UAE projects are indicative reference figures only as of publication and do NOT constitute a binding legal offer, reservation, price guarantee, or contract. Final pricing, availability, and payment obligations are confirmed solely in writing via an official developer booking form, Reservation Agreement, Sale & Purchase Agreement (SPA), or signed RERA Form F.",
   },
   {
     h: "3. Informational Purpose — No Financial, Investment, Legal, Tax, or Mortgage Advice",
@@ -27,7 +29,7 @@ const TERMS_SECTIONS = [
   },
   {
     h: "4. Off-Plan Purchases, RERA Escrow (Law No. 8 of 2007) & Statutory Fees",
-    p: "All Dubai off-plan developments are subject to Dubai Law No. 8 of 2007 concerning Escrow Accounts for Real Estate Development and Dubai Land Department (DLD) Oqood registration. Payments for Dubai off-plan units must be deposited exclusively into the project-specific RERA-approved escrow account stated in the official SPA—never to personal accounts or unauthorized intermediaries. On direct primary off-plan purchases in Dubai: (a) there are NO mortgage registration fees and NO DLD Registration Trustee fees; (b) primary developer launches typically carry 0% buyer brokerage commission (unless agreed otherwise in writing); and (c) buyers pay the statutory 4% DLD Oqood registration fee (or applicable Emirate land department fee outside Dubai, such as ADM in Abu Dhabi or SRERD in Sharjah) plus approximate Developers Admin fees of AED 4,000 to AED 5,500, subject to the individual developer's official fee schedule.",
+    p: "All Dubai off-plan developments are subject to Dubai Law No. 8 of 2007 concerning Escrow Accounts for Real Estate Development and Dubai Land Department (DLD) Oqood registration. Payments for Dubai off-plan units must be deposited exclusively into the project-specific RERA-approved escrow account stated in the official SPA — never to personal accounts or unauthorized intermediaries. On direct primary off-plan purchases in Dubai: (a) there are NO mortgage registration fees and NO DLD Registration Trustee fees; (b) primary developer launches typically carry 0% buyer brokerage commission (unless agreed otherwise in writing); and (c) buyers pay the statutory 4% DLD Oqood registration fee (or applicable Emirate land department fee outside Dubai, such as ADM in Abu Dhabi or SRERD in Sharjah) plus approximate Developers Admin fees of AED 4,000 to AED 5,500, subject to the individual developer's official fee schedule.",
   },
   {
     h: "5. Secondary Market Resales, Ready Homes & Leasing (RERA Forms, Trakheesi & Ejari)",
@@ -39,7 +41,7 @@ const TERMS_SECTIONS = [
   },
   {
     h: "7. Architectural Renders, Specifications & Mollak Service Charges",
-    p: "Visuals, exterior/interior renders, photography, lifestyle descriptions, and floor-plan sketches displayed for off-plan and ready developments are supplied for illustrative purposes only and may depict upgrades, views, or landscaping not included in standard handovers. Actual unit dimensions (sq ft / sq m), finishes, views, parking allocations, and annual RERA Mollak service charges are governed solely by the official SPA, Title Deed, and Owners Association / Mollak budgets approved by RERA.",
+    p: "Visuals, exterior/interior renders, photography, 3D walkthrough films, lifestyle descriptions, and floor-plan sketches displayed for off-plan and ready developments are supplied for illustrative purposes only and may depict upgrades, views, or landscaping not included in standard handovers. Actual unit dimensions (sq ft / sq m), finishes, views, parking allocations, and annual RERA Mollak service charges are governed solely by the official SPA, Title Deed, and Owners Association / Mollak budgets approved by RERA.",
   },
   {
     h: "8. Primary Currency (AED) & Foreign Exchange / Area Conversions",
@@ -63,7 +65,7 @@ const TERMS_SECTIONS = [
   },
   {
     h: "13. Intellectual Property, Developer Trademarks & Acceptable Cyber Use",
-    p: `The SWK Properties name, emblem, logos, editorial research, calculators, and original photography are the intellectual property of ${SITE.legalName}. Third-party developer names, logos, and project titles (including Nakheel, Emaar, Binghatti, DAMAC, Azizi, Tarrad Development, Sobha Realty, Omniyat, Aldar, Ellington, Arada, Meraas, and others) remain the exclusive property of their respective owners and are referenced strictly to identify UAE developments without implying exclusive agency unless confirmed in writing. You strictly agree not to engage in automated scraping, denial-of-service floods, vulnerability probing, injection attacks, unauthorized file uploads, credential stuffing, or form spam against ${SITE.domain}; automated abuse is actively blocked and logged under UAE Cybercrime Law (Federal Decree-Law No. 34 of 2021).`,
+    p: `The SWK Properties name, emblem, logos, editorial research, calculators, and original photography are the intellectual property of ${SITE.legalName}. Third-party developer names, logos, and project titles (including Nakheel, Sobha Realty, Emaar, Binghatti, DAMAC, Danube Properties, Imtiaz Developments, Azizi, Omniyat, Aldar, Ellington, Arada, Meraas, and others) remain the exclusive property of their respective owners and are referenced strictly to identify UAE developments without implying exclusive agency unless confirmed in writing. You strictly agree not to engage in automated scraping, denial-of-service floods, vulnerability probing, injection attacks, unauthorized file uploads, credential stuffing, or form spam against ${SITE.domain}; automated abuse is actively blocked and logged under UAE Cybercrime Law (Federal Decree-Law No. 34 of 2021).`,
   },
   {
     h: "14. Limitation of Liability, Amendments & Governing Law (Dubai, UAE)",
@@ -75,11 +77,19 @@ export default function TermsPage() {
   return (
     <div className="bg-transparent">
       <JsonLd
-        id="ld-terms-breadcrumb"
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Terms & Conditions", path: "/terms" },
-        ])}
+        id="ld-terms"
+        data={[
+          webPageLd({
+            name: "Terms & Conditions | RERA Disclosures",
+            description: PAGE_DESCRIPTION,
+            path: "/terms",
+            type: "WebPage",
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Terms & Conditions", path: "/terms" },
+          ]),
+        ]}
       />
 
       <AvenloPageHeader
@@ -93,15 +103,15 @@ export default function TermsPage() {
         ]}
         meta={
           <span>
-            Effective Date: November 2026 · {SITE.legalName}, {SITE.address.full}
+            Effective Date: December 2026 · {SITE.legalName}, {SITE.address.full}
           </span>
         }
       />
 
-      <article className="mx-auto my-12 max-w-4xl rounded-3xl border border-white/80 bg-white/88 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-9 text-[15px] leading-[1.75] text-[#334155]">
+      <article className="mx-auto my-12 max-w-4xl rounded-3xl border border-white/80 bg-white/92 px-6 py-12 sm:px-10 shadow-[0_20px_54px_rgba(12,56,96,0.09)] backdrop-blur-2xl space-y-9 text-[15px] leading-[1.75] text-[#334155]">
         {/* Prominent Executive Notice Box */}
-        <div className="rounded-2xl border border-[#2a92ce]/30 bg-[#2a92ce]/[0.06] p-5 sm:p-6 text-sm text-[#0f172a]">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c75ab]">
+        <div className="rounded-2xl border border-[#156ea1]/30 bg-[#156ea1]/[0.06] p-5 sm:p-6 text-sm text-[#0f172a]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#156ea1]">
             IMPORTANT MANDATORY NOTICE · DEVELOPER PRICING &amp; MARKET CONDITIONS
           </p>
           <p className="mt-2 leading-relaxed">
@@ -121,20 +131,20 @@ export default function TermsPage() {
           </section>
         ))}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-8 text-xs text-[#64748b]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-8 text-xs text-[#475569]">
           <span>
             Related legal documents:{" "}
-            <Link href="/privacy" className="font-medium text-[#0e1925] underline underline-offset-4">
+            <Link href="/privacy" className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#156ea1]">
               Privacy Policy (UAE PDPL)
             </Link>{" "}
             ·{" "}
-            <Link href="/cookies" className="font-medium text-[#0e1925] underline underline-offset-4">
+            <Link href="/cookies" className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#156ea1]">
               Cookie Settings
             </Link>
           </span>
           <a
             href={`mailto:${SITE.email}`}
-            className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#2a92ce]"
+            className="font-medium text-[#0e1925] underline underline-offset-4 hover:text-[#156ea1]"
           >
             Legal &amp; Compliance Desk: {SITE.email}
           </a>
