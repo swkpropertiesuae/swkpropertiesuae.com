@@ -190,6 +190,19 @@ function isLocalhostHost(host: string): boolean {
   return /^(?:localhost|127\.0\.0\.1)(?::\d{1,5})?$/i.test(host);
 }
 
+function getRuntimeVercelOrigins(): Set<string> {
+  const origins = new Set<string>();
+  for (const raw of [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    process.env.VERCEL_BRANCH_URL,
+  ]) {
+    const clean = raw?.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "").toLowerCase();
+    if (clean) origins.add(`https://${clean}`);
+  }
+  return origins;
+}
+
 export function verifySameOriginRequest(request: Request, url: URL): boolean {
   const secFetchSite = request.headers.get("sec-fetch-site")?.toLowerCase().trim();
   if (secFetchSite && secFetchSite !== "same-origin" && secFetchSite !== "same-site" && secFetchSite !== "none") {
@@ -198,16 +211,23 @@ export function verifySameOriginRequest(request: Request, url: URL): boolean {
 
   const host = (request.headers.get("host") || url.host || "").toLowerCase();
   const allowLocal = process.env.NODE_ENV !== "production" && isLocalhostHost(host);
+  const vercelOrigins = getRuntimeVercelOrigins();
+
+  const isTrusted = (normalized: string, parsedHost: string): boolean => {
+    if (ALLOWED_ORIGINS.has(normalized)) return true;
+    if (vercelOrigins.has(normalized)) return true;
+    if (allowLocal && isLocalhostHost(parsedHost)) return true;
+    return false;
+  };
 
   const origin = request.headers.get("origin")?.trim();
   if (origin) {
     if (origin === "null") return false;
     try {
       const parsed = new URL(origin);
-      const normalized = `${parsed.protocol}//${parsed.host.toLowerCase()}`;
-      if (ALLOWED_ORIGINS.has(normalized)) return true;
-      if (allowLocal && isLocalhostHost(parsed.host.toLowerCase())) return true;
-      return false;
+      const parsedHost = parsed.host.toLowerCase();
+      const normalized = `${parsed.protocol}//${parsedHost}`;
+      return isTrusted(normalized, parsedHost);
     } catch {
       return false;
     }
@@ -217,10 +237,9 @@ export function verifySameOriginRequest(request: Request, url: URL): boolean {
   if (referer) {
     try {
       const parsed = new URL(referer);
-      const normalized = `${parsed.protocol}//${parsed.host.toLowerCase()}`;
-      if (ALLOWED_ORIGINS.has(normalized)) return true;
-      if (allowLocal && isLocalhostHost(parsed.host.toLowerCase())) return true;
-      return false;
+      const parsedHost = parsed.host.toLowerCase();
+      const normalized = `${parsed.protocol}//${parsedHost}`;
+      return isTrusted(normalized, parsedHost);
     } catch {
       return false;
     }
